@@ -1,0 +1,101 @@
+{
+  "metadata": {
+    "title": "Portal del Cliente | Interasis AI",
+    "description": "Accede al portal de Interasis AI para conectar el WhatsApp de tu negocio."
+  },
+  "login": {
+    "heading": "Portal del Cliente",
+    "subtitle": "Ingresa con el correo y la contraseña que recibiste de Interasis AI.",
+    "email": "Correo",
+    "password": "Contraseña",
+    "submit": "Ingresar",
+    "submitting": "Ingresando...",
+    "forgot": "Olvidé mi contraseña"
+  },
+  "errors": {
+    "invalidCredentials": "Correo o contraseña inválidos.",
+    "locked": "Demasiados intentos. Inténtalo de nuevo en 15 minutos.",
+    "inactive": "Tu acceso está desactivado. Contacta a Interasis AI.",
+    "unavailable": "El servicio no está disponible en este momento. Inténtalo en unos instantes.",
+    "generic": "No fue posible completar la acción. Inténtalo de nuevo.",
+    "sessionExpired": "Tu sesión expiró. Ingresa nuevamente."
+  },
+  "validation": {
+    "emailRequired": "Ingresa el correo.",
+    "emailInvalid": "Correo inválido.",
+    "passwordRequired": "Ingresa la contraseña.",
+    "passwordWeak": "La contraseña debe tener al menos 8 caracteres, con letras y números.",
+    "passwordMismatch": "Las contraseñas no coinciden."
+  },
+  "changePassword": {
+    "heading": "Crea tu contraseña",
+    "subtitle": "Por seguridad, cambia la contraseña temporal antes de continuar.",
+    "current": "Contraseña temporal (actual)",
+    "new": "Nueva contraseña",
+    "confirm": "Confirma la nueva contraseña",
+    "hint": "Mínimo 8 caracteres, con letras y números.",
+    "submit": "Guardar nueva contraseña",
+    "submitting": "Guardando...",
+    "wrongCurrent": "La contraseña actual es incorrecta."
+  },
+  "forgot": {
+    "heading": "Olvidé mi contraseña",
+    "subtitle": "Ingresa tu correo. Si está registrado, te enviaremos un enlace para crear una nueva contraseña.",
+    "email": "Correo",
+    "submit": "Enviar enlace",
+    "submitting": "Enviando...",
+    "sent": "¡Listo! Si el correo está registrado, recibirás el enlace en unos instantes. Es válido por 1 hora.",
+    "backToLogin": "Volver al inicio de sesión"
+  },
+  "reset": {
+    "heading": "Nueva contraseña",
+    "subtitle": "Crea una nueva contraseña para acceder al portal.",
+    "new": "Nueva contraseña",
+    "confirm": "Confirma la nueva contraseña",
+    "submit": "Guardar nueva contraseña",
+    "submitting": "Guardando...",
+    "success": "¡Contraseña cambiada! Ahora ingresa con la nueva contraseña.",
+    "invalidLink": "Este enlace es inválido o expiró. Solicita uno nuevo en \"Olvidé mi contraseña\".",
+    "goToLogin": "Ir al inicio de sesión"
+  },
+  "shell": {
+    "greeting": "Hola, {name}",
+    "logout": "Salir",
+    "menu": "Menú"
+  },
+  "whatsapp": {
+    "menu": "Conectar WhatsApp",
+    "heading": "Conectar WhatsApp",
+    "subtitle": "Vincula el WhatsApp de tu negocio para que Interasis AI atienda a tus clientes.",
+    "loading": "Verificando la conexión...",
+    "state": {
+      "not_created": "No conectado",
+      "connecting": "Esperando la lectura del código QR",
+      "open": "Conectado",
+      "close": "Desconectado"
+    },
+    "connectedAs": "Número conectado: {phone}",
+    "connectButton": "Generar código QR",
+    "generating": "Generando código QR...",
+    "autoRefresh": "El código QR se actualiza automáticamente. Si expira, cambia solo.",
+    "qrAlt": "Código QR para conectar WhatsApp",
+    "steps": {
+      "one": "Abre WhatsApp en el celular del negocio.",
+      "two": "Toca Dispositivos vinculados > Vincular un dispositivo.",
+      "three": "Apunta la cámara al código QR en esta pantalla."
+    },
+    "connectedTitle": "¡Listo! Tu WhatsApp está conectado.",
+    "connectedHint": "Interasis AI ya puede responder los mensajes que lleguen a este número.",
+    "disconnect": "Desconectar",
+    "disconnectConfirm": "Confirmar desconexión",
+    "disconnectCancel": "Cancelar",
+    "disconnecting": "Desconectando...",
+    "error": "No fue posible comunicarse con WhatsApp ahora.",
+    "retry": "Intentar de nuevo"
+  },
+  "official": {
+    "title": "WhatsApp Oficial (Meta)",
+    "badge": "Próximamente",
+    "description": "Pronto podrás conectar el WhatsApp Oficial de Meta aquí, con un paso a paso guiado."
+  }
+}

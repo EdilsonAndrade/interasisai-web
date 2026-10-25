@@ -13,6 +13,7 @@ import type { TenantPromptBindingState } from "@/hooks/useTenantPromptBinding";
 import type { TenantNodePromptEntry } from "@/hooks/useTenantNodePrompts";
 import type { Prompt, TenantPromptDetail } from "@/services/promptManager.types";
 import { TenantSnippet } from "./TenantSnippet";
+import { TenantUsersCard } from "./TenantUsersCard";
 
 type TenantDetailsProps = {
   tenant: Tenant;
@@ -173,6 +174,7 @@ export function TenantDetails({
           <ReadOnlyNodePromptCard label={READ_ONLY_NODE_LABELS.chitchat} entry={chitchatPrompt} />
         </div>
       )}
+      {active && <TenantUsersCard key={tenant.id} tenantId={tenant.id} />}
       {active && <TenantSnippet tenant={tenant} />}
     </article>
   );

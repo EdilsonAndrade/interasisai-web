@@ -1,0 +1,101 @@
+{
+  "metadata": {
+    "title": "Portal do Cliente | Interasis AI",
+    "description": "Acesse o portal da Interasis AI para conectar o WhatsApp do seu negócio."
+  },
+  "login": {
+    "heading": "Portal do Cliente",
+    "subtitle": "Entre com o e-mail e a senha que você recebeu da Interasis AI.",
+    "email": "E-mail",
+    "password": "Senha",
+    "submit": "Entrar",
+    "submitting": "Entrando...",
+    "forgot": "Esqueci minha senha"
+  },
+  "errors": {
+    "invalidCredentials": "E-mail ou senha inválidos.",
+    "locked": "Muitas tentativas. Tente novamente em 15 minutos.",
+    "inactive": "Seu acesso está desativado. Fale com a Interasis AI.",
+    "unavailable": "O serviço está indisponível no momento. Tente novamente em instantes.",
+    "generic": "Não foi possível concluir. Tente novamente.",
+    "sessionExpired": "Sua sessão expirou. Entre novamente."
+  },
+  "validation": {
+    "emailRequired": "Informe o e-mail.",
+    "emailInvalid": "E-mail inválido.",
+    "passwordRequired": "Informe a senha.",
+    "passwordWeak": "A senha deve ter ao menos 8 caracteres, com letras e números.",
+    "passwordMismatch": "As senhas não conferem."
+  },
+  "changePassword": {
+    "heading": "Crie sua senha",
+    "subtitle": "Por segurança, troque a senha temporária antes de continuar.",
+    "current": "Senha temporária (atual)",
+    "new": "Nova senha",
+    "confirm": "Confirme a nova senha",
+    "hint": "Mínimo de 8 caracteres, com letras e números.",
+    "submit": "Salvar nova senha",
+    "submitting": "Salvando...",
+    "wrongCurrent": "A senha atual está incorreta."
+  },
+  "forgot": {
+    "heading": "Esqueci minha senha",
+    "subtitle": "Informe seu e-mail. Se ele estiver cadastrado, enviaremos um link para criar uma nova senha.",
+    "email": "E-mail",
+    "submit": "Enviar link",
+    "submitting": "Enviando...",
+    "sent": "Pronto! Se o e-mail estiver cadastrado, você vai receber o link em instantes. Ele vale por 1 hora.",
+    "backToLogin": "Voltar para o login"
+  },
+  "reset": {
+    "heading": "Nova senha",
+    "subtitle": "Crie uma nova senha para acessar o portal.",
+    "new": "Nova senha",
+    "confirm": "Confirme a nova senha",
+    "submit": "Salvar nova senha",
+    "submitting": "Salvando...",
+    "success": "Senha alterada! Agora é só entrar com a nova senha.",
+    "invalidLink": "Este link é inválido ou expirou. Peça um novo em \"Esqueci minha senha\".",
+    "goToLogin": "Ir para o login"
+  },
+  "shell": {
+    "greeting": "Olá, {name}",
+    "logout": "Sair",
+    "menu": "Menu"
+  },
+  "whatsapp": {
+    "menu": "Conectar WhatsApp",
+    "heading": "Conectar WhatsApp",
+    "subtitle": "Ligue o WhatsApp do seu negócio para a Interasis AI atender seus clientes.",
+    "loading": "Verificando a conexão...",
+    "state": {
+      "not_created": "Não conectado",
+      "connecting": "Aguardando leitura do QR Code",
+      "open": "Conectado",
+      "close": "Desconectado"
+    },
+    "connectedAs": "Número conectado: {phone}",
+    "connectButton": "Gerar QR Code",
+    "generating": "Gerando QR Code...",
+    "autoRefresh": "O QR Code é atualizado automaticamente. Se expirar, ele muda sozinho.",
+    "qrAlt": "QR Code para conectar o WhatsApp",
+    "steps": {
+      "one": "Abra o WhatsApp no celular do negócio.",
+      "two": "Toque em Aparelhos conectados > Conectar um aparelho.",
+      "three": "Aponte a câmera para o QR Code nesta tela."
+    },
+    "connectedTitle": "Tudo certo! Seu WhatsApp está conectado.",
+    "connectedHint": "A Interasis AI já pode responder as mensagens que chegarem neste número.",
+    "disconnect": "Desconectar",
+    "disconnectConfirm": "Confirmar desconexão",
+    "disconnectCancel": "Cancelar",
+    "disconnecting": "Desconectando...",
+    "error": "Não foi possível falar com o WhatsApp agora.",
+    "retry": "Tentar novamente"
+  },
+  "official": {
+    "title": "WhatsApp Oficial (Meta)",
+    "badge": "Em breve",
+    "description": "Em breve você poderá conectar o WhatsApp Oficial da Meta por aqui, com um passo a passo guiado."
+  }
+}

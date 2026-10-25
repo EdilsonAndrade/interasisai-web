@@ -1,0 +1,107 @@
+// ============================================================================
+// Portal do cliente (EDI-131) — chamadas do navegador para o proxy /api/portal/*.
+// O JWT fica em cookie httpOnly; nada aqui manipula token.
+// ============================================================================
+
+export type ClientUser = {
+  id: string;
+  name: string;
+  email: string;
+  tenant_id: string;
+  tenant_name: string | null;
+  must_change_password: boolean;
+};
+
+export type WhatsAppQrState = "not_created" | "connecting" | "open" | "close";
+
+export type WhatsAppQrStatus = {
+  instance_name: string | null;
+  state: WhatsAppQrState;
+  phone_number: string | null;
+  profile_name: string | null;
+};
+
+export type WhatsAppQrCode = {
+  instance_name: string | null;
+  state: WhatsAppQrState;
+  qrcode_base64: string | null;
+};
+
+export type PortalResult<T> =
+  | { ok: true; status: number; data: T }
+  | { ok: false; status: number; detail: string | null };
+
+async function request<T>(path: string, init?: RequestInit): Promise<PortalResult<T>> {
+  let response: Response;
+  try {
+    response = await fetch(path, {
+      ...init,
+      headers: init?.body ? { "Content-Type": "application/json" } : undefined,
+      cache: "no-store",
+    });
+  } catch {
+    return { ok: false, status: 0, detail: null };
+  }
+
+  const payload = response.status === 204 ? null : await response.json().catch(() => null);
+  if (!response.ok) {
+    const detail =
+      payload && typeof payload === "object" && "detail" in payload && typeof payload.detail === "string"
+        ? payload.detail
+        : null;
+    return { ok: false, status: response.status, detail };
+  }
+  return { ok: true, status: response.status, data: payload as T };
+}
+
+export function loginClient(email: string, password: string) {
+  return request<{ user: ClientUser }>("/api/portal/session", {
+    method: "POST",
+    body: JSON.stringify({ email, password }),
+  });
+}
+
+export function logoutClient() {
+  return request<null>("/api/portal/session", { method: "DELETE" });
+}
+
+export function getClientMe() {
+  return request<ClientUser>("/api/portal/client-auth/me");
+}
+
+export function changeClientPassword(currentPassword: string, newPassword: string) {
+  return request<{ user: ClientUser }>("/api/portal/client-auth/change-password", {
+    method: "POST",
+    body: JSON.stringify({ current_password: currentPassword, new_password: newPassword }),
+  });
+}
+
+export function requestClientPasswordReset(email: string) {
+  return request<unknown>("/api/portal/client-auth/forgot-password", {
+    method: "POST",
+    body: JSON.stringify({ email }),
+  });
+}
+
+export function resetClientPassword(token: string, newPassword: string) {
+  return request<null>("/api/portal/client-auth/reset-password", {
+    method: "POST",
+    body: JSON.stringify({ token, new_password: newPassword }),
+  });
+}
+
+export function getWhatsAppQrStatus() {
+  return request<WhatsAppQrStatus>("/api/portal/client/whatsapp-qr/status");
+}
+
+export function connectWhatsAppQr() {
+  return request<WhatsAppQrCode>("/api/portal/client/whatsapp-qr/connect", { method: "POST", body: "{}" });
+}
+
+export function getWhatsAppQrCode() {
+  return request<WhatsAppQrCode>("/api/portal/client/whatsapp-qr/qrcode");
+}
+
+export function logoutWhatsAppQr() {
+  return request<null>("/api/portal/client/whatsapp-qr/logout", { method: "POST", body: "{}" });
+}

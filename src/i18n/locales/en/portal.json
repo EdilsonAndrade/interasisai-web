@@ -1,0 +1,101 @@
+{
+  "metadata": {
+    "title": "Client Portal | Interasis AI",
+    "description": "Access the Interasis AI portal to connect your business WhatsApp."
+  },
+  "login": {
+    "heading": "Client Portal",
+    "subtitle": "Sign in with the email and password you received from Interasis AI.",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "forgot": "Forgot my password"
+  },
+  "errors": {
+    "invalidCredentials": "Invalid email or password.",
+    "locked": "Too many attempts. Try again in 15 minutes.",
+    "inactive": "Your access is disabled. Please contact Interasis AI.",
+    "unavailable": "The service is unavailable right now. Please try again shortly.",
+    "generic": "Something went wrong. Please try again.",
+    "sessionExpired": "Your session has expired. Please sign in again."
+  },
+  "validation": {
+    "emailRequired": "Enter your email.",
+    "emailInvalid": "Invalid email.",
+    "passwordRequired": "Enter your password.",
+    "passwordWeak": "The password must have at least 8 characters, with letters and numbers.",
+    "passwordMismatch": "Passwords do not match."
+  },
+  "changePassword": {
+    "heading": "Create your password",
+    "subtitle": "For security, replace the temporary password before continuing.",
+    "current": "Temporary (current) password",
+    "new": "New password",
+    "confirm": "Confirm new password",
+    "hint": "At least 8 characters, with letters and numbers.",
+    "submit": "Save new password",
+    "submitting": "Saving...",
+    "wrongCurrent": "The current password is incorrect."
+  },
+  "forgot": {
+    "heading": "Forgot my password",
+    "subtitle": "Enter your email. If it is registered, we will send you a link to create a new password.",
+    "email": "Email",
+    "submit": "Send link",
+    "submitting": "Sending...",
+    "sent": "Done! If the email is registered, you will receive the link shortly. It is valid for 1 hour.",
+    "backToLogin": "Back to sign in"
+  },
+  "reset": {
+    "heading": "New password",
+    "subtitle": "Create a new password to access the portal.",
+    "new": "New password",
+    "confirm": "Confirm new password",
+    "submit": "Save new password",
+    "submitting": "Saving...",
+    "success": "Password changed! You can now sign in with the new password.",
+    "invalidLink": "This link is invalid or has expired. Request a new one in \"Forgot my password\".",
+    "goToLogin": "Go to sign in"
+  },
+  "shell": {
+    "greeting": "Hello, {name}",
+    "logout": "Sign out",
+    "menu": "Menu"
+  },
+  "whatsapp": {
+    "menu": "Connect WhatsApp",
+    "heading": "Connect WhatsApp",
+    "subtitle": "Link your business WhatsApp so Interasis AI can serve your customers.",
+    "loading": "Checking the connection...",
+    "state": {
+      "not_created": "Not connected",
+      "connecting": "Waiting for the QR code scan",
+      "open": "Connected",
+      "close": "Disconnected"
+    },
+    "connectedAs": "Connected number: {phone}",
+    "connectButton": "Generate QR code",
+    "generating": "Generating QR code...",
+    "autoRefresh": "The QR code refreshes automatically. If it expires, it changes by itself.",
+    "qrAlt": "QR code to connect WhatsApp",
+    "steps": {
+      "one": "Open WhatsApp on the business phone.",
+      "two": "Tap Linked devices > Link a device.",
+      "three": "Point the camera at the QR code on this screen."
+    },
+    "connectedTitle": "All set! Your WhatsApp is connected.",
+    "connectedHint": "Interasis AI can now reply to messages sent to this number.",
+    "disconnect": "Disconnect",
+    "disconnectConfirm": "Confirm disconnection",
+    "disconnectCancel": "Cancel",
+    "disconnecting": "Disconnecting...",
+    "error": "We could not reach WhatsApp right now.",
+    "retry": "Try again"
+  },
+  "official": {
+    "title": "Official WhatsApp (Meta)",
+    "badge": "Coming soon",
+    "description": "Soon you will be able to connect Meta's Official WhatsApp here, with a guided step-by-step flow."
+  }
+}

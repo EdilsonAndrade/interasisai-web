@@ -19,6 +19,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
       terms: (await import(`@/i18n/locales/${locale}/terms.json`)).default,
       chat: (await import(`@/i18n/locales/${locale}/chat.json`)).default,
       admin: (await import(`@/i18n/locales/${locale}/admin.json`)).default,
+      portal: (await import(`@/i18n/locales/${locale}/portal.json`)).default,
       validation: (await import(`@/i18n/locales/${locale}/validation.json`)).default,
     },
   };

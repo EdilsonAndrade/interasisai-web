@@ -8,6 +8,10 @@ jest.mock("next-intl", () => ({
 }));
 
 jest.mock("@/services/clientPortal");
+jest.mock("@/lib/metaEmbeddedSignup", () => ({
+  loadFacebookSdk: jest.fn(() => new Promise(() => {})),
+  runEmbeddedSignup: jest.fn(),
+}));
 
 const services = clientPortal as jest.Mocked<typeof clientPortal>;
 
@@ -26,6 +30,24 @@ describe("ClientPortal", () => {
       ok: true,
       status: 200,
       data: { instance_name: "clinica", state: "close", phone_number: null, profile_name: null },
+    });
+    services.getWhatsAppOfficialStatus.mockResolvedValue({
+      ok: true,
+      status: 200,
+      data: {
+        provider: "evolution",
+        status: "not_connected",
+        display_phone_number: null,
+        verified_name: null,
+        quality_rating: null,
+        connected_at: null,
+        error_message: null,
+      },
+    });
+    services.getWhatsAppOfficialConfig.mockResolvedValue({
+      ok: true,
+      status: 200,
+      data: { app_id: "app", config_id: "cfg", graph_api_version: "v23.0" },
     });
   });
 
@@ -62,13 +84,13 @@ describe("ClientPortal", () => {
     expect(screen.queryByText("portal.whatsapp.menu")).not.toBeInTheDocument();
   });
 
-  it("shows the WhatsApp menu and the official WhatsApp as coming soon", async () => {
+  it("shows the WhatsApp menu with the QR and the official WhatsApp panels", async () => {
     services.getClientMe.mockResolvedValue({ ok: true, status: 200, data: user });
 
     render(<ClientPortal />);
 
     expect(await screen.findByText("portal.whatsapp.menu")).toBeInTheDocument();
-    expect(screen.getByText("portal.official.badge")).toBeInTheDocument();
+    expect(screen.getByText("portal.official.title")).toBeInTheDocument();
     expect(await screen.findByText("portal.whatsapp.state.close")).toBeInTheDocument();
   });
 

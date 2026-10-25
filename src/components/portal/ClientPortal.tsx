@@ -5,10 +5,10 @@ import { useTranslations } from "next-intl";
 import { useClientPortalSession } from "@/hooks/useClientPortalSession";
 import { PortalChangePasswordForm } from "./PortalChangePasswordForm";
 import { PortalLoginForm } from "./PortalLoginForm";
-import { PortalOfficialWhatsAppCard } from "./PortalOfficialWhatsAppCard";
+import { PortalOfficialWhatsAppPanel } from "./PortalOfficialWhatsAppPanel";
 import { PortalWhatsAppQrPanel } from "./PortalWhatsAppQrPanel";
 
-/** Portal do cliente (EDI-131): login → troca obrigatória de senha → menu "Conectar WhatsApp". */
+/** Portal do cliente (EDI-131/EDI-133): login → troca obrigatória de senha → menu "Conectar WhatsApp" (QR e Oficial). */
 export function ClientPortal() {
   const t = useTranslations("portal");
   const { session, login, changePassword, logout, expire } = useClientPortalSession();
@@ -66,7 +66,7 @@ export function ClientPortal() {
       </nav>
 
       <PortalWhatsAppQrPanel onSessionExpired={expire} />
-      <PortalOfficialWhatsAppCard />
+      <PortalOfficialWhatsAppPanel onSessionExpired={expire} />
     </section>
   );
 }

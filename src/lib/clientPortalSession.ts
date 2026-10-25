@@ -13,14 +13,23 @@ export const clientSessionCookieOptions = {
 
 /** Rotas do backend que o navegador pode alcançar pelo proxy, por método. */
 const PORTAL_ROUTES: Record<string, readonly string[]> = {
-  GET: ["client-auth/me", "client/whatsapp-qr/status", "client/whatsapp-qr/qrcode"],
+  GET: [
+    "client-auth/me",
+    "client/whatsapp-qr/status",
+    "client/whatsapp-qr/qrcode",
+    "client/whatsapp-official/config",
+    "client/whatsapp-official/status",
+  ],
   POST: [
     "client-auth/change-password",
     "client-auth/forgot-password",
     "client-auth/reset-password",
     "client/whatsapp-qr/connect",
     "client/whatsapp-qr/logout",
+    "client/whatsapp-official/connect",
+    "client/whatsapp-official/test-message",
   ],
+  DELETE: ["client/whatsapp-official"],
 };
 
 export function isAllowedPortalRoute(method: string, path: string): boolean {

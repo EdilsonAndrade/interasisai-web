@@ -95,7 +95,69 @@
   },
   "official": {
     "title": "Official WhatsApp (Meta)",
-    "badge": "Coming soon",
-    "description": "Soon you will be able to connect Meta's Official WhatsApp here, with a guided step-by-step flow."
+    "subtitle": "Connect WhatsApp through Meta's official API: more stable and with no risk of being blocked for automation. Conversations started by the business are billed by Meta to your card.",
+    "loading": "Checking the official connection...",
+    "retry": "Try again",
+    "lastError": "The last connection attempt was not completed:",
+    "wizard": {
+      "before": {
+        "title": "1. Before you start, have at hand:",
+        "facebook": "A personal Facebook account (you sign in to Meta's window with it).",
+        "phone": "Your business WhatsApp number, with the phone nearby to receive the code.",
+        "card": "A credit card for Meta to bill conversations started by the business.",
+        "company": "Your company details (name, tax ID, website or address).",
+        "noFacebook": "I don't have Facebook → create an account"
+      },
+      "type": {
+        "title": "2. Which number will you connect?",
+        "coexistence": {
+          "label": "The number I already use in the WhatsApp Business app (recommended)",
+          "description": "You keep using the app on your phone and WhatsApp Web. Interasis AI replies through the official API."
+        },
+        "cloud_api": {
+          "label": "A new number, API only",
+          "description": "The number must not be active in any WhatsApp app. It will work only through the API."
+        },
+        "qrWarning": "If this number is connected through the QR Code above, disconnect it first so the AI doesn't reply twice."
+      },
+      "connect": "3. Connect with Meta",
+      "inProgress": "Complete the steps in Meta's window. If it didn't open, allow pop-ups in your browser.",
+      "finishing": "Finishing the connection..."
+    },
+    "connected": {
+      "title": "Official WhatsApp connected!",
+      "phone": "Number: {phone}",
+      "name": "Display name: {name}",
+      "quality": "Number quality: {quality}",
+      "hint": "Interasis AI is already replying to messages sent to this number."
+    },
+    "quality": {
+      "GREEN": "High",
+      "YELLOW": "Medium",
+      "RED": "Low"
+    },
+    "test": {
+      "label": "Send a test message",
+      "hint": "Number with country and area code, digits only (e.g. 5511999998888). We send Meta's \"hello_world\" template.",
+      "submit": "Send test",
+      "sent": "Test message sent!"
+    },
+    "disconnect": {
+      "button": "Disconnect Official WhatsApp",
+      "warning": "The AI will stop replying from this number. If it uses the WhatsApp Business app, the app keeps working normally.",
+      "confirm": "Confirm disconnection",
+      "cancel": "Cancel"
+    },
+    "errors": {
+      "cancelled": "Meta's window was closed before finishing. Try again whenever you're ready.",
+      "noPhone": "The connection finished without a WhatsApp number. Start again and select/add the number.",
+      "metaError": "Meta reported an error during signup.",
+      "sdkFailed": "Couldn't load Meta's window. Disable ad blockers and reload the page.",
+      "unavailable": "Official WhatsApp is unavailable right now. Try again later or contact support.",
+      "conflict": "Couldn't connect: this number or this account already has an Official WhatsApp connected.",
+      "connectFailed": "Couldn't finish the connection.",
+      "testFailed": "Couldn't send the test message.",
+      "generic": "Couldn't complete. Please try again."
+    }
   }
 }

@@ -25,16 +25,22 @@ function getPythonBackendOrigin(): string {
 
 const bffOrigin = getBffOrigin();
 const pythonOrigin = getPythonBackendOrigin();
-const connectSrc = ["'self'", bffOrigin, pythonOrigin].filter(Boolean).join(" ");
+// Portal do cliente (EDI-133): SDK do Facebook e janela do Embedded Signup da Meta.
+const facebookScriptSrc = "https://connect.facebook.net";
+const facebookFrameSrc = "https://www.facebook.com https://web.facebook.com https://staticxx.facebook.com";
+const connectSrc = ["'self'", bffOrigin, pythonOrigin, "https://graph.facebook.com https://www.facebook.com"]
+  .filter(Boolean)
+  .join(" ");
 
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+  `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${facebookScriptSrc}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://*.facebook.com https://*.fbcdn.net",
   "media-src 'self' blob:",
   "font-src 'self' data:",
   `connect-src ${connectSrc}`,
+  `frame-src ${facebookFrameSrc}`,
   "frame-ancestors 'none'",
 ].join("; ");
 

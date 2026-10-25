@@ -69,3 +69,4 @@ async function proxy(request: NextRequest, context: RouteContext): Promise<NextR
 
 export const GET = proxy;
 export const POST = proxy;
+export const DELETE = proxy;

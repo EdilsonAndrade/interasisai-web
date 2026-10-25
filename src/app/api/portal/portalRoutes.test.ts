@@ -2,7 +2,7 @@
 
 import { NextRequest } from "next/server";
 import { DELETE as logout, POST as login } from "./session/route";
-import { GET as proxyGet, POST as proxyPost } from "./[...path]/route";
+import { DELETE as proxyDelete, GET as proxyGet, POST as proxyPost } from "./[...path]/route";
 
 const ORIGINAL_ENV = process.env;
 const fetchMock = jest.fn();
@@ -86,6 +86,34 @@ describe("portal session and proxy routes", () => {
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toBe("http://backend.test/api/v1/client/whatsapp-qr/status");
     expect(init.headers.Authorization).toBe("Bearer jwt-abc");
+  });
+
+  it("forwards the official WhatsApp disconnect as DELETE", async () => {
+    fetchMock.mockResolvedValue(new Response(null, { status: 204 }));
+    const request = new NextRequest("http://localhost/api/portal/client/whatsapp-official", {
+      method: "DELETE",
+      headers: { cookie: "client_session=jwt-abc" },
+    });
+
+    const response = await proxyDelete(request, context("client/whatsapp-official"));
+
+    expect(response.status).toBe(204);
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe("http://backend.test/api/v1/client/whatsapp-official");
+    expect(init.method).toBe("DELETE");
+    expect(init.headers.Authorization).toBe("Bearer jwt-abc");
+  });
+
+  it("blocks DELETE on routes outside the allowlist", async () => {
+    const request = new NextRequest("http://localhost/api/portal/client/whatsapp-qr/status", {
+      method: "DELETE",
+      headers: { cookie: "client_session=jwt-abc" },
+    });
+
+    const response = await proxyDelete(request, context("client/whatsapp-qr/status"));
+
+    expect(response.status).toBe(404);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("blocks routes outside the allowlist", async () => {

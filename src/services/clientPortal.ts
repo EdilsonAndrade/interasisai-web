@@ -105,3 +105,58 @@ export function getWhatsAppQrCode() {
 export function logoutWhatsAppQr() {
   return request<null>("/api/portal/client/whatsapp-qr/logout", { method: "POST", body: "{}" });
 }
+
+// ---------------------------------------------------------------------------
+// WhatsApp Oficial — Meta Cloud API (EDI-133)
+// ---------------------------------------------------------------------------
+
+export type WhatsAppOfficialConfig = {
+  app_id: string;
+  config_id: string;
+  graph_api_version: string;
+};
+
+export type WhatsAppOfficialStatus = {
+  provider: "evolution" | "meta_cloud";
+  status: "not_connected" | "connected" | "error";
+  display_phone_number: string | null;
+  verified_name: string | null;
+  quality_rating: string | null;
+  connected_at: string | null;
+  error_message: string | null;
+};
+
+export type WhatsAppOnboardingType = "coexistence" | "cloud_api";
+
+export type WhatsAppOfficialConnectInput = {
+  code: string;
+  waba_id: string;
+  phone_number_id: string;
+  onboarding_type: WhatsAppOnboardingType;
+};
+
+export function getWhatsAppOfficialConfig() {
+  return request<WhatsAppOfficialConfig>("/api/portal/client/whatsapp-official/config");
+}
+
+export function getWhatsAppOfficialStatus() {
+  return request<WhatsAppOfficialStatus>("/api/portal/client/whatsapp-official/status");
+}
+
+export function connectWhatsAppOfficial(input: WhatsAppOfficialConnectInput) {
+  return request<{ status: "connected"; display_phone_number: string | null; verified_name: string | null }>(
+    "/api/portal/client/whatsapp-official/connect",
+    { method: "POST", body: JSON.stringify(input) },
+  );
+}
+
+export function sendWhatsAppOfficialTestMessage(to: string) {
+  return request<unknown>("/api/portal/client/whatsapp-official/test-message", {
+    method: "POST",
+    body: JSON.stringify({ to }),
+  });
+}
+
+export function disconnectWhatsAppOfficial() {
+  return request<null>("/api/portal/client/whatsapp-official", { method: "DELETE" });
+}

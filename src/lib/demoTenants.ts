@@ -7,7 +7,14 @@
 // ============================================================================
 
 import type { LucideIcon } from "lucide-react";
-import { Building2, GraduationCap, Stethoscope, UsersRound, UtensilsCrossed } from "lucide-react";
+import {
+  Building2,
+  GraduationCap,
+  Stethoscope,
+  University,
+  UsersRound,
+  UtensilsCrossed,
+} from "lucide-react";
 
 export interface DemoTenant {
   tenantId: string;
@@ -21,6 +28,7 @@ export const DEMO_TENANTS: Record<string, DemoTenant> = {
   buffet: { tenantId: "demo-buffet", Icon: UtensilsCrossed },
   clinica: { tenantId: "demo-clinica", Icon: Stethoscope },
   escola: { tenantId: "demo-escola", Icon: GraduationCap },
+  estacio: { tenantId: "demo-estacio", Icon: University },
   imob: { tenantId: "demo-imobiliaria", Icon: Building2 },
   rh: { tenantId: "demo-rh", Icon: UsersRound },
 };

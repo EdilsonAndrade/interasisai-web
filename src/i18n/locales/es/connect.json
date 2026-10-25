@@ -88,6 +88,18 @@
       "connectVerdict": "La secretaría ni tuvo que intervenir."
     },
     {
+      "id": "estacio",
+      "tabLabel": "Universidad",
+      "customerQuestion": "Hola, ¿hasta cuándo puedo inscribirme al examen de admisión?",
+      "followUpQuestion": "¿Hay becas para la carrera de Derecho?",
+      "commonReply1": "¡Hola! Elija una opción:\n1 · Admisión\n2 · Secretaría\n3 · Hablar con un agente",
+      "commonReply2": "No entendí. Elija una opción:\n1 · Admisión\n2 · Secretaría\n3 · Hablar con un agente",
+      "connectReply1": "¡Hola! Las inscripciones van hasta el 30/11, directo en el sitio web. El examen puede ser en línea o presencial.",
+      "connectReply2": "¡Sí! Para Derecho hay becas de hasta 40% según el puntaje de ingreso. ¿Quiere que simule la mensualidad?",
+      "commonVerdict": "El candidato se inscribe en otra universidad.",
+      "connectVerdict": "El candidato sale con la inscripción hecha."
+    },
+    {
       "id": "imob",
       "tabLabel": "Inmobiliaria",
       "customerQuestion": "¿Ese departamento del centro acepta mascotas?",

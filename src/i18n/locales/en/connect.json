@@ -88,6 +88,18 @@
       "connectVerdict": "The front office never had to get involved."
     },
     {
+      "id": "estacio",
+      "tabLabel": "University",
+      "customerQuestion": "Hi, until when can I apply for admission?",
+      "followUpQuestion": "Are there scholarships for the Law program?",
+      "commonReply1": "Hello! Choose an option:\n1 · Admissions\n2 · Registrar\n3 · Talk to an agent",
+      "commonReply2": "I didn't understand. Choose an option:\n1 · Admissions\n2 · Registrar\n3 · Talk to an agent",
+      "connectReply1": "Hi! Applications are open until 11/30, straight on the website. The exam can be online or in person.",
+      "connectReply2": "Yes! Law has scholarships of up to 40% based on your entrance score. Want me to simulate the tuition?",
+      "commonVerdict": "The applicant signs up at another university.",
+      "connectVerdict": "The applicant leaves already enrolled."
+    },
+    {
       "id": "imob",
       "tabLabel": "Real estate",
       "customerQuestion": "Does that downtown apartment allow pets?",

@@ -88,6 +88,18 @@
       "connectVerdict": "A secretaria nem precisou entrar."
     },
     {
+      "id": "estacio",
+      "tabLabel": "Faculdade",
+      "customerQuestion": "Oi, até quando posso me inscrever no vestibular?",
+      "followUpQuestion": "Tem bolsa para o curso de Direito?",
+      "commonReply1": "Olá! Escolha uma opção:\n1 · Vestibular\n2 · Secretaria\n3 · Falar com atendente",
+      "commonReply2": "Não entendi. Escolha uma opção:\n1 · Vestibular\n2 · Secretaria\n3 · Falar com atendente",
+      "connectReply1": "Oi! As inscrições vão até dia 30/11, direto pelo site. A prova pode ser online ou presencial.",
+      "connectReply2": "Tem sim! Para Direito há bolsa de até 40% pela nota do Enem. Quer que eu simule a mensalidade?",
+      "commonVerdict": "O candidato se inscreve em outra faculdade.",
+      "connectVerdict": "O candidato já sai com a inscrição feita."
+    },
+    {
       "id": "imob",
       "tabLabel": "Imobiliária",
       "customerQuestion": "Esse apartamento do Centro aceita pet?",

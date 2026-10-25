@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type VerticalScenarioId = "buffet" | "clinica" | "escola" | "imob" | "rh";
+export type VerticalScenarioId = "buffet" | "clinica" | "escola" | "estacio" | "imob" | "rh";
 
 export type VerticalScenario = {
   id: VerticalScenarioId;

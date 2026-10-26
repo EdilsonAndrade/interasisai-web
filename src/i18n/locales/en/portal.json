@@ -159,5 +159,37 @@
       "testFailed": "Couldn't send the test message.",
       "generic": "Couldn't complete. Please try again."
     }
+  },
+  "handoff": {
+    "menu": "Human handoff",
+    "title": "Human handoff",
+    "explanation": "When you reply to a contact from your phone, the AI pauses for {pause} minutes for that contact. If the contact writes and nobody replies within {grace} minutes, the AI takes over again.",
+    "loading": "Loading settings...",
+    "retry": "Try again",
+    "save": "Save",
+    "saved": "Settings saved.",
+    "fields": {
+      "human_takeover_pause_minutes": {
+        "label": "AI pause (minutes)",
+        "hint": "Renewed on each of your messages. From {min} to {max}."
+      },
+      "human_takeover_grace_minutes": {
+        "label": "AI returns if nobody replies within (minutes)",
+        "hint": "From {min} to {max}."
+      }
+    },
+    "readOnly": {
+      "title": "Other protections",
+      "antiLoop": "Anti-bot: if the AI sends {count} replies to the same contact within {window} minutes, it pauses for that contact for {hours} hours.",
+      "externalOn": "Messages sent by other tools on your number are added to the AI history.",
+      "externalOff": "Messages sent by other tools on your number are not added to the AI history.",
+      "optOut": "If the contact asks to leave (e.g. \"stop\"), the AI no longer replies to that contact.",
+      "adminOnly": "To change these options, contact support."
+    },
+    "errors": {
+      "load": "Could not load the settings.",
+      "save": "Could not save. Please try again.",
+      "range": "{field}: use a value between {min} and {max}."
+    }
   }
 }

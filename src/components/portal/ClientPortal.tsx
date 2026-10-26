@@ -1,17 +1,30 @@
 "use client";
 
-import { Loader2, LogOut, MessageCircle } from "lucide-react";
+import { Hand, Loader2, LogOut, MessageCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { useClientPortalSession } from "@/hooks/useClientPortalSession";
 import { PortalChangePasswordForm } from "./PortalChangePasswordForm";
+import { PortalHumanHandoffPanel } from "./PortalHumanHandoffPanel";
 import { PortalLoginForm } from "./PortalLoginForm";
 import { PortalOfficialWhatsAppPanel } from "./PortalOfficialWhatsAppPanel";
 import { PortalWhatsAppQrPanel } from "./PortalWhatsAppQrPanel";
 
-/** Portal do cliente (EDI-131/EDI-133): login → troca obrigatória de senha → menu "Conectar WhatsApp" (QR e Oficial). */
+type PortalSection = "whatsapp" | "handoff";
+
+const MENU: { id: PortalSection; icon: typeof MessageCircle; label: string }[] = [
+  { id: "whatsapp", icon: MessageCircle, label: "whatsapp.menu" },
+  { id: "handoff", icon: Hand, label: "handoff.menu" },
+];
+
+/**
+ * Portal do cliente (EDI-131/133/134): login → troca obrigatória de senha → menu
+ * "Conectar WhatsApp" (QR e Oficial) e "Atendimento humano".
+ */
 export function ClientPortal() {
   const t = useTranslations("portal");
   const { session, login, changePassword, logout, expire } = useClientPortalSession();
+  const [section, setSection] = useState<PortalSection>("whatsapp");
 
   if (session.status === "loading") {
     return (
@@ -52,21 +65,33 @@ export function ClientPortal() {
       </header>
 
       <nav aria-label={t("shell.menu")}>
-        <ul className="flex gap-2">
-          <li>
-            <span
-              aria-current="page"
-              className="inline-flex items-center gap-2 rounded-card bg-brand-primary/15 px-4 py-2 text-sm font-semibold text-brand-primary"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              {t("whatsapp.menu")}
-            </span>
-          </li>
+        <ul className="flex flex-wrap gap-2">
+          {MENU.map(({ id, icon: Icon, label }) => (
+            <li key={id}>
+              <button
+                type="button"
+                aria-current={section === id ? "page" : undefined}
+                onClick={() => setSection(id)}
+                className={`inline-flex items-center gap-2 rounded-card px-4 py-2 text-sm font-semibold ${
+                  section === id ? "bg-brand-primary/15 text-brand-primary" : "text-text-body hover:bg-surface-subtle"
+                }`}
+              >
+                <Icon className="h-4 w-4" aria-hidden="true" />
+                {t(label)}
+              </button>
+            </li>
+          ))}
         </ul>
       </nav>
 
-      <PortalWhatsAppQrPanel onSessionExpired={expire} />
-      <PortalOfficialWhatsAppPanel onSessionExpired={expire} />
+      {section === "whatsapp" ? (
+        <>
+          <PortalWhatsAppQrPanel onSessionExpired={expire} />
+          <PortalOfficialWhatsAppPanel onSessionExpired={expire} />
+        </>
+      ) : (
+        <PortalHumanHandoffPanel onSessionExpired={expire} />
+      )}
     </section>
   );
 }

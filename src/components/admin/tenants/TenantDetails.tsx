@@ -13,6 +13,7 @@ import type { TenantPromptBindingState } from "@/hooks/useTenantPromptBinding";
 import type { TenantNodePromptEntry } from "@/hooks/useTenantNodePrompts";
 import type { Prompt, TenantPromptDetail } from "@/services/promptManager.types";
 import { TenantSnippet } from "./TenantSnippet";
+import { TenantConversationControlCard } from "./TenantConversationControlCard";
 import { TenantUsersCard } from "./TenantUsersCard";
 
 type TenantDetailsProps = {
@@ -175,6 +176,7 @@ export function TenantDetails({
         </div>
       )}
       {active && <TenantUsersCard key={tenant.id} tenantId={tenant.id} />}
+      {active && <TenantConversationControlCard key={`conv-${tenant.id}`} tenantId={tenant.id} />}
       {active && <TenantSnippet tenant={tenant} />}
     </article>
   );

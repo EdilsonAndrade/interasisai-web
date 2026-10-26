@@ -2,7 +2,7 @@
 
 import { NextRequest } from "next/server";
 import { DELETE as logout, POST as login } from "./session/route";
-import { DELETE as proxyDelete, GET as proxyGet, POST as proxyPost } from "./[...path]/route";
+import { DELETE as proxyDelete, GET as proxyGet, PATCH as proxyPatch, POST as proxyPost } from "./[...path]/route";
 
 const ORIGINAL_ENV = process.env;
 const fetchMock = jest.fn();
@@ -102,6 +102,36 @@ describe("portal session and proxy routes", () => {
     expect(url).toBe("http://backend.test/api/v1/client/whatsapp-official");
     expect(init.method).toBe("DELETE");
     expect(init.headers.Authorization).toBe("Bearer jwt-abc");
+  });
+
+  it("forwards the human handoff settings update as PATCH with its body", async () => {
+    fetchMock.mockResolvedValue(jsonResponse(200, { human_takeover_pause_minutes: 45 }));
+    const request = new NextRequest("http://localhost/api/portal/client/conversation-settings", {
+      method: "PATCH",
+      headers: { cookie: "client_session=jwt-abc" },
+      body: JSON.stringify({ human_takeover_pause_minutes: 45 }),
+    });
+
+    const response = await proxyPatch(request, context("client/conversation-settings"));
+
+    expect(response.status).toBe(200);
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe("http://backend.test/api/v1/client/conversation-settings");
+    expect(init.method).toBe("PATCH");
+    expect(init.body).toBe(JSON.stringify({ human_takeover_pause_minutes: 45 }));
+  });
+
+  it("blocks PATCH on routes outside the allowlist", async () => {
+    const request = new NextRequest("http://localhost/api/portal/client-auth/me", {
+      method: "PATCH",
+      headers: { cookie: "client_session=jwt-abc" },
+      body: "{}",
+    });
+
+    const response = await proxyPatch(request, context("client-auth/me"));
+
+    expect(response.status).toBe(404);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("blocks DELETE on routes outside the allowlist", async () => {

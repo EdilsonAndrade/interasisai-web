@@ -159,5 +159,37 @@
       "testFailed": "No se pudo enviar el mensaje de prueba.",
       "generic": "No se pudo completar. Inténtalo de nuevo."
     }
+  },
+  "handoff": {
+    "menu": "Atención humana",
+    "title": "Atención humana",
+    "explanation": "Cuando respondas a un contacto desde el celular, la IA se pausa {pause} minutos para ese contacto. Si el contacto escribe y nadie responde en {grace} minutos, la IA vuelve a atender.",
+    "loading": "Cargando configuración...",
+    "retry": "Intentar de nuevo",
+    "save": "Guardar",
+    "saved": "Configuración guardada.",
+    "fields": {
+      "human_takeover_pause_minutes": {
+        "label": "Pausa de la IA (minutos)",
+        "hint": "Se renueva con cada mensaje tuyo. De {min} a {max}."
+      },
+      "human_takeover_grace_minutes": {
+        "label": "La IA vuelve si nadie responde en (minutos)",
+        "hint": "De {min} a {max}."
+      }
+    },
+    "readOnly": {
+      "title": "Otras protecciones",
+      "antiLoop": "Anti-robot: si la IA envía {count} respuestas al mismo contacto en {window} minutos, se pausa para ese contacto durante {hours} horas.",
+      "externalOn": "Los mensajes enviados por otras herramientas en tu número entran en el historial de la IA.",
+      "externalOff": "Los mensajes enviados por otras herramientas en tu número no entran en el historial de la IA.",
+      "optOut": "Si el contacto pide salir (ej.: \"salir\", \"parar\"), la IA ya no responde a ese contacto.",
+      "adminOnly": "Para cambiar estas opciones, habla con soporte."
+    },
+    "errors": {
+      "load": "No se pudo cargar la configuración.",
+      "save": "No se pudo guardar. Inténtalo de nuevo.",
+      "range": "{field}: usa un valor entre {min} y {max}."
+    }
   }
 }

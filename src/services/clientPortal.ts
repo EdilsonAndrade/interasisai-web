@@ -157,6 +157,33 @@ export function sendWhatsAppOfficialTestMessage(to: string) {
   });
 }
 
+export type ClientConversationSettings = {
+  human_takeover_pause_minutes: number;
+  human_takeover_grace_minutes: number;
+  save_external_messages: boolean;
+  auto_reply_max_count: number;
+  auto_reply_window_minutes: number;
+  auto_reply_pause_hours: number;
+  editable_fields: string[];
+};
+
+export type ClientConversationSettingsUpdate = Pick<
+  ClientConversationSettings,
+  "human_takeover_pause_minutes" | "human_takeover_grace_minutes"
+>;
+
+/** Atendimento humano (EDI-134): o cliente define os tempos da pausa; o resto é só leitura. */
+export function getClientConversationSettings() {
+  return request<ClientConversationSettings>("/api/portal/client/conversation-settings");
+}
+
+export function updateClientConversationSettings(changes: ClientConversationSettingsUpdate) {
+  return request<ClientConversationSettings>("/api/portal/client/conversation-settings", {
+    method: "PATCH",
+    body: JSON.stringify(changes),
+  });
+}
+
 export function disconnectWhatsAppOfficial() {
   return request<null>("/api/portal/client/whatsapp-official", { method: "DELETE" });
 }

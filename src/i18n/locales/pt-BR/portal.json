@@ -159,5 +159,37 @@
       "testFailed": "Não foi possível enviar a mensagem de teste.",
       "generic": "Não foi possível concluir. Tente novamente."
     }
+  },
+  "handoff": {
+    "menu": "Atendimento humano",
+    "title": "Atendimento humano",
+    "explanation": "Quando você responder um contato pelo celular, a IA pausa por {pause} minutos naquele contato. Se o contato mandar mensagem e ninguém responder em {grace} minutos, a IA volta a atender.",
+    "loading": "Carregando configurações...",
+    "retry": "Tentar novamente",
+    "save": "Salvar",
+    "saved": "Configurações salvas.",
+    "fields": {
+      "human_takeover_pause_minutes": {
+        "label": "Pausa da IA (minutos)",
+        "hint": "Renovada a cada mensagem sua. De {min} a {max}."
+      },
+      "human_takeover_grace_minutes": {
+        "label": "IA volta se ninguém responder em (minutos)",
+        "hint": "De {min} a {max}."
+      }
+    },
+    "readOnly": {
+      "title": "Outras proteções",
+      "antiLoop": "Anti-robô: se a IA enviar {count} respostas ao mesmo contato em {window} minutos, ela pausa naquele contato por {hours} horas.",
+      "externalOn": "Mensagens enviadas por outras ferramentas no seu número entram no histórico da IA.",
+      "externalOff": "Mensagens enviadas por outras ferramentas no seu número não entram no histórico da IA.",
+      "optOut": "Se o contato pedir para sair (ex.: \"sair\", \"parar\"), a IA não responde mais aquele contato.",
+      "adminOnly": "Para alterar estas opções, fale com o suporte."
+    },
+    "errors": {
+      "load": "Não foi possível carregar as configurações.",
+      "save": "Não foi possível salvar. Tente novamente.",
+      "range": "{field}: use um valor entre {min} e {max}."
+    }
   }
 }

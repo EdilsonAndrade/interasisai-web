@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 import InstitutionalPage from "@/components/layout/InstitutionalPage";
 
-const UPDATED_AT_DATE = "07/08/2026";
+const UPDATED_AT_DATE = "29/10/2026";
 
 type PageProps = {
   params: Promise<{ locale: string }>;

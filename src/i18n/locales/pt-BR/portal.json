@@ -95,7 +95,7 @@
   },
   "official": {
     "title": "WhatsApp Oficial (Meta)",
-    "subtitle": "Conecte o WhatsApp pela API oficial da Meta: mais estável e sem risco de bloqueio por automação. As conversas iniciadas pela empresa são cobradas pela Meta no seu cartão.",
+    "subtitle": "Conecte o WhatsApp pela API oficial da Meta: confiável e seguro. As conversas iniciadas pela empresa são cobradas pela Meta no seu cartão.",
     "loading": "Verificando a conexão oficial...",
     "retry": "Tentar novamente",
     "lastError": "A última tentativa de conexão não foi concluída:",

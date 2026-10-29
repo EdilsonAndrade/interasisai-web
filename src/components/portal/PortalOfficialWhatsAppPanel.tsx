@@ -21,7 +21,14 @@ const CHECKLIST = ["facebook", "phone", "card", "company"] as const;
 const QUALITY_RATINGS = ["GREEN", "YELLOW", "RED"];
 
 /** WhatsApp Oficial (Meta Cloud API) com passo a passo guiado (EDI-133). */
-export function PortalOfficialWhatsAppPanel({ onSessionExpired }: { onSessionExpired: () => void }) {
+export function PortalOfficialWhatsAppPanel({
+  onSessionExpired,
+  showQrWarning = false,
+}: {
+  onSessionExpired: () => void;
+  /** Aviso para desconectar o QR antes; só faz sentido quando o QR está liberado no portal. */
+  showQrWarning?: boolean;
+}) {
   const t = useTranslations("portal.official");
   const { loading, status, sdkReady, busy, error, testSent, connected, connect, sendTest, disconnect, reload } =
     useClientWhatsAppOfficial(onSessionExpired);
@@ -239,7 +246,7 @@ export function PortalOfficialWhatsAppPanel({ onSessionExpired }: { onSessionExp
                 </span>
               </label>
             ))}
-            <p className="text-xs text-text-weak">{t("wizard.type.qrWarning")}</p>
+            {showQrWarning && <p className="text-xs text-text-weak">{t("wizard.type.qrWarning")}</p>}
           </fieldset>
 
           <div className="space-y-2">

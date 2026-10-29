@@ -86,8 +86,8 @@ export function ClientPortal() {
 
       {section === "whatsapp" ? (
         <>
-          <PortalWhatsAppQrPanel onSessionExpired={expire} />
-          <PortalOfficialWhatsAppPanel onSessionExpired={expire} />
+          {session.user.whatsapp_qr_enabled && <PortalWhatsAppQrPanel onSessionExpired={expire} />}
+          <PortalOfficialWhatsAppPanel onSessionExpired={expire} showQrWarning={session.user.whatsapp_qr_enabled} />
         </>
       ) : (
         <PortalHumanHandoffPanel onSessionExpired={expire} />

@@ -82,3 +82,6 @@ export function listPausedContacts(tenantId: string) {
 export function reactivatePausedContact(tenantId: string, phone: string) {
   return request<null>(`${basePath(tenantId)}/paused-contacts/${encodeURIComponent(phone)}`, { method: "DELETE" });
 }
+
+// Reaproveitados pelos outros serviços de configuração do tenant no admin.
+export { basePath as adminTenantPath, request as adminTenantRequest };

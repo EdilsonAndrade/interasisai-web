@@ -10,6 +10,8 @@ export type ClientUser = {
   tenant_id: string;
   tenant_name: string | null;
   must_change_password: boolean;
+  /** Conexão por QR Code (Evolution) liberada pelo admin para este tenant. */
+  whatsapp_qr_enabled: boolean;
 };
 
 export type WhatsAppQrState = "not_created" | "connecting" | "open" | "close";

@@ -22,6 +22,7 @@ const user = {
   tenant_id: "clinica",
   tenant_name: "Clínica Demo",
   must_change_password: false,
+  whatsapp_qr_enabled: true,
 };
 
 describe("ClientPortal", () => {
@@ -92,6 +93,16 @@ describe("ClientPortal", () => {
     expect(await screen.findByText("portal.whatsapp.menu")).toBeInTheDocument();
     expect(screen.getByText("portal.official.title")).toBeInTheDocument();
     expect(await screen.findByText("portal.whatsapp.state.close")).toBeInTheDocument();
+  });
+
+  it("hides the QR panel when the QR connection is disabled", async () => {
+    services.getClientMe.mockResolvedValue({ ok: true, status: 200, data: { ...user, whatsapp_qr_enabled: false } });
+
+    render(<ClientPortal />);
+
+    expect(await screen.findByText("portal.official.title")).toBeInTheDocument();
+    expect(screen.queryByText("portal.whatsapp.state.close")).not.toBeInTheDocument();
+    expect(services.getWhatsAppQrStatus).not.toHaveBeenCalled();
   });
 
   it("generates the QR code and polls until the number is connected", async () => {

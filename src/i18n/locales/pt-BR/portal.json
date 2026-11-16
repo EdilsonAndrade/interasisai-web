@@ -191,5 +191,66 @@
       "save": "Não foi possível salvar. Tente novamente.",
       "range": "{field}: use um valor entre {min} e {max}."
     }
+  },
+  "results": {
+    "menu": "Resultados",
+    "title": "Resultados da agenda",
+    "subtitle": "O que a confirmação de presença, a fila de espera, a recuperação de contatos e o lembrete de retorno trouxeram no período.",
+    "loading": "Carregando resultados...",
+    "retry": "Tentar novamente",
+    "dataSince": "Dados a partir de {date}. Antes disso o sistema ainda não registrava estes números.",
+    "noDataYet": "Ainda não há dados registrados para este período.",
+    "period": {
+      "start": "De",
+      "end": "Até",
+      "apply": "Aplicar",
+      "currentMonth": "Mês atual",
+      "showing": "Período: {start} a {end}"
+    },
+    "recovered": {
+      "title": "Horários recuperados",
+      "breakdown": "{fills} vagas preenchidas, {leads} de contatos recuperados e {returns} de lembretes de retorno",
+      "value": "Valor estimado recuperado: {value}",
+      "noTicket": "Cadastre o ticket médio abaixo para ver o valor estimado em reais."
+    },
+    "groups": {
+      "confirmation": "Confirmação de presença",
+      "waitlist": "Fila de espera",
+      "leads": "Recuperação de contatos",
+      "returns": "Lembrete de retorno"
+    },
+    "metrics": {
+      "requestsSent": "Pedidos enviados",
+      "confirmed": "Confirmados",
+      "cancelledEarly": "Cancelados com antecedência",
+      "notConfirmed": "Não confirmaram",
+      "slotsOpened": "Vagas abertas",
+      "filledWaitlist": "Preenchidas pela fila",
+      "filledEarlier": "Preenchidas adiantando horário",
+      "leadsContacted": "Contatos procurados",
+      "leadsReplied": "Responderam",
+      "leadsBooked": "Agendaram",
+      "remindersSent": "Lembretes enviados",
+      "returnsBooked": "Agendaram"
+    },
+    "weekly": {
+      "title": "Por semana",
+      "recovered": "Recuperados",
+      "confirmed": "Confirmados",
+      "bar": "Semana de {week}: {recovered} recuperados, {confirmed} confirmados"
+    },
+    "ticket": {
+      "label": "Ticket médio (R$)",
+      "hint": "Valor médio de um atendimento. Usado só para estimar o valor recuperado. Deixe vazio para não mostrar valores.",
+      "save": "Salvar",
+      "saved": "Ticket médio salvo.",
+      "cleared": "Ticket médio removido.",
+      "invalid": "Informe um valor entre 0 e 999.999,99."
+    },
+    "errors": {
+      "load": "Não foi possível carregar os resultados.",
+      "save": "Não foi possível salvar. Tente novamente.",
+      "period": "A data final não pode ser anterior à inicial."
+    }
   }
 }

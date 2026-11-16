@@ -1,6 +1,6 @@
 "use client";
 
-import { Hand, Loader2, LogOut, MessageCircle } from "lucide-react";
+import { BarChart3, Hand, Loader2, LogOut, MessageCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useClientPortalSession } from "@/hooks/useClientPortalSession";
@@ -8,18 +8,20 @@ import { PortalChangePasswordForm } from "./PortalChangePasswordForm";
 import { PortalHumanHandoffPanel } from "./PortalHumanHandoffPanel";
 import { PortalLoginForm } from "./PortalLoginForm";
 import { PortalOfficialWhatsAppPanel } from "./PortalOfficialWhatsAppPanel";
+import { PortalResultsPanel } from "./PortalResultsPanel";
 import { PortalWhatsAppQrPanel } from "./PortalWhatsAppQrPanel";
 
-type PortalSection = "whatsapp" | "handoff";
+type PortalSection = "whatsapp" | "handoff" | "results";
 
 const MENU: { id: PortalSection; icon: typeof MessageCircle; label: string }[] = [
   { id: "whatsapp", icon: MessageCircle, label: "whatsapp.menu" },
   { id: "handoff", icon: Hand, label: "handoff.menu" },
+  { id: "results", icon: BarChart3, label: "results.menu" },
 ];
 
 /**
  * Portal do cliente (EDI-131/133/134): login → troca obrigatória de senha → menu
- * "Conectar WhatsApp" (QR e Oficial) e "Atendimento humano".
+ * "Conectar WhatsApp" (QR e Oficial), "Atendimento humano" e "Resultados" (D5).
  */
 export function ClientPortal() {
   const t = useTranslations("portal");
@@ -89,8 +91,10 @@ export function ClientPortal() {
           {session.user.whatsapp_qr_enabled && <PortalWhatsAppQrPanel onSessionExpired={expire} />}
           <PortalOfficialWhatsAppPanel onSessionExpired={expire} showQrWarning={session.user.whatsapp_qr_enabled} />
         </>
-      ) : (
+      ) : section === "handoff" ? (
         <PortalHumanHandoffPanel onSessionExpired={expire} />
+      ) : (
+        <PortalResultsPanel onSessionExpired={expire} />
       )}
     </section>
   );

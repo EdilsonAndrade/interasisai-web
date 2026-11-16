@@ -146,6 +146,34 @@ describe("portal session and proxy routes", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("forwards the results period as query string (D5)", async () => {
+    fetchMock.mockResolvedValue(jsonResponse(200, { horarios_recuperados: { total: 3 } }));
+    const request = new NextRequest("http://localhost/api/portal/client/results?start=2026-11-01&end=2026-11-15", {
+      headers: { cookie: "client_session=jwt-abc" },
+    });
+
+    const response = await proxyGet(request, context("client/results"));
+
+    expect(response.status).toBe(200);
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe("http://backend.test/api/v1/client/results?start=2026-11-01&end=2026-11-15");
+    expect(init.headers.Authorization).toBe("Bearer jwt-abc");
+  });
+
+  it("forwards the average ticket update as PATCH (D5)", async () => {
+    fetchMock.mockResolvedValue(jsonResponse(200, { average_ticket: "150.00" }));
+    const request = new NextRequest("http://localhost/api/portal/client/results/settings", {
+      method: "PATCH",
+      headers: { cookie: "client_session=jwt-abc" },
+      body: JSON.stringify({ average_ticket: 150 }),
+    });
+
+    const response = await proxyPatch(request, context("client/results/settings"));
+
+    expect(response.status).toBe(200);
+    expect(fetchMock.mock.calls[0][0]).toBe("http://backend.test/api/v1/client/results/settings");
+  });
+
   it("blocks routes outside the allowlist", async () => {
     const request = new NextRequest("http://localhost/api/portal/tenants", {
       headers: { cookie: "client_session=jwt-abc" },

@@ -191,5 +191,66 @@
       "save": "Could not save. Please try again.",
       "range": "{field}: use a value between {min} and {max}."
     }
+  },
+  "results": {
+    "menu": "Results",
+    "title": "Scheduling results",
+    "subtitle": "What attendance confirmation, the waitlist, contact recovery and return reminders brought in during the period.",
+    "loading": "Loading results...",
+    "retry": "Try again",
+    "dataSince": "Data available from {date}. Before that, the system did not record these numbers yet.",
+    "noDataYet": "No data recorded for this period yet.",
+    "period": {
+      "start": "From",
+      "end": "To",
+      "apply": "Apply",
+      "currentMonth": "Current month",
+      "showing": "Period: {start} to {end}"
+    },
+    "recovered": {
+      "title": "Recovered appointments",
+      "breakdown": "{fills} slots filled, {leads} from recovered contacts and {returns} from return reminders",
+      "value": "Estimated recovered value: {value}",
+      "noTicket": "Set the average ticket below to see the estimated value."
+    },
+    "groups": {
+      "confirmation": "Attendance confirmation",
+      "waitlist": "Waitlist",
+      "leads": "Contact recovery",
+      "returns": "Return reminder"
+    },
+    "metrics": {
+      "requestsSent": "Requests sent",
+      "confirmed": "Confirmed",
+      "cancelledEarly": "Cancelled in advance",
+      "notConfirmed": "Did not confirm",
+      "slotsOpened": "Slots opened",
+      "filledWaitlist": "Filled from waitlist",
+      "filledEarlier": "Filled by moving up",
+      "leadsContacted": "Contacts reached",
+      "leadsReplied": "Replied",
+      "leadsBooked": "Booked",
+      "remindersSent": "Reminders sent",
+      "returnsBooked": "Booked"
+    },
+    "weekly": {
+      "title": "By week",
+      "recovered": "Recovered",
+      "confirmed": "Confirmed",
+      "bar": "Week of {week}: {recovered} recovered, {confirmed} confirmed"
+    },
+    "ticket": {
+      "label": "Average ticket (R$)",
+      "hint": "Average value of one appointment. Only used to estimate the recovered value. Leave empty to hide values.",
+      "save": "Save",
+      "saved": "Average ticket saved.",
+      "cleared": "Average ticket removed.",
+      "invalid": "Enter a value between 0 and 999,999.99."
+    },
+    "errors": {
+      "load": "Could not load the results.",
+      "save": "Could not save. Please try again.",
+      "period": "The end date cannot be before the start date."
+    }
   }
 }

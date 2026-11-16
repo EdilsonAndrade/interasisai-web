@@ -33,7 +33,7 @@ async function proxy(request: NextRequest, context: RouteContext): Promise<NextR
 
   let backendResponse: Response;
   try {
-    backendResponse = await fetch(`${getPythonBackendBaseUrl()}/api/v1/${backendPath}`, {
+    backendResponse = await fetch(`${getPythonBackendBaseUrl()}/api/v1/${backendPath}${request.nextUrl.search}`, {
       method: request.method,
       headers,
       body: body || undefined,

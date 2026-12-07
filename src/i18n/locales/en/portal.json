@@ -65,8 +65,8 @@
   },
   "whatsapp": {
     "menu": "Connect WhatsApp",
-    "heading": "Connect WhatsApp",
-    "subtitle": "Link your business WhatsApp so Interasis AI can serve your customers.",
+    "heading": "Other option: connect by QR Code",
+    "subtitle": "Use it only if you can't use the Official WhatsApp above. This is an unofficial connection: WhatsApp may disconnect or block the number.",
     "loading": "Checking the connection...",
     "state": {
       "not_created": "Not connected",
@@ -118,7 +118,7 @@
           "label": "A new number, API only",
           "description": "The number must not be active in any WhatsApp app. It will work only through the API."
         },
-        "qrWarning": "If this number is connected through the QR Code above, disconnect it first so the AI doesn't reply twice."
+        "qrWarning": "If this number is connected through the QR Code below, disconnect it first so the AI doesn't reply twice."
       },
       "connect": "3. Connect with Meta",
       "inProgress": "Complete the steps in Meta's window. If it didn't open, allow pop-ups in your browser.",

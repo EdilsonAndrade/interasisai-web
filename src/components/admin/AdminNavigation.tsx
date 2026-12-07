@@ -5,6 +5,7 @@ import {
   Building2,
   ChevronDown,
   ClipboardCheck,
+  CreditCard,
   FileText,
   LayoutDashboard,
   MessageCircleMore,
@@ -20,6 +21,7 @@ const items = [
   { href: "/admin/whatsapp", label: "WhatsApp", icon: MessageCircleMore },
   { href: "/admin/tenants", label: "Tenants", icon: Building2 },
   { href: "/admin/follow-up", label: "Follow-up", icon: ClipboardCheck },
+  { href: "/admin/plans", label: "Planos", icon: CreditCard },
   { href: "/admin/prompt-manager", label: "Prompts & Guardrails", icon: ShieldCheck },
   { href: "/admin/global-settings", label: "Configurações Globais", icon: Settings },
 ];

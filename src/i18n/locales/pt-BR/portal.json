@@ -215,5 +215,77 @@
       "save": "Não foi possível salvar. Tente novamente.",
       "range": "{field}: use um valor entre {min} e {max}."
     }
+  },
+  "subscription": {
+    "menu": "Assinatura",
+    "title": "Sua assinatura",
+    "loading": "Carregando assinatura...",
+    "retry": "Tentar novamente",
+    "missing": "Sua assinatura ainda não foi liberada. Fale com a equipe InterasisAI para começar o teste grátis.",
+    "talkToUs": "Falar com a InterasisAI",
+    "aiOn": "Respondendo",
+    "aiOff": "Pausada",
+    "planPrice": "{name} — {price}/mês",
+    "usage": "{used} de {limit} conversas",
+    "usageUnlimited": "{used} conversas",
+    "trialDaysLeft": "{days, plural, =0 {Termina hoje} one {# dia restante} other {# dias restantes}}",
+    "trialConversationsLeft": "{count, plural, =0 {nenhuma conversa restante} one {# conversa restante} other {# conversas restantes}}",
+    "fields": {
+      "status": "Situação",
+      "ai": "Atendimento da IA",
+      "plan": "Plano",
+      "usage": "Conversas neste mês",
+      "trial": "Teste grátis",
+      "paidUntil": "Pago até"
+    },
+    "status": {
+      "trialing": "Em teste grátis",
+      "pending_payment": "Aguardando pagamento",
+      "active": "Ativa",
+      "past_due": "Pagamento atrasado",
+      "suspended": "Suspensa",
+      "canceled": "Cancelada"
+    },
+    "notices": {
+      "pastDue": "Não conseguimos cobrar a mensalidade. A IA continua respondendo até {date}; depois disso ela pausa até o pagamento.",
+      "suspended": "Sua assinatura está suspensa e a IA não está respondendo. Fale com a equipe InterasisAI.",
+      "trialOver": "Seu teste grátis terminou. Assine um plano para a IA voltar a responder.",
+      "canceling": "Assinatura cancelada. A IA continua respondendo até {date}."
+    },
+    "checkout": {
+      "title": "Assinar um plano",
+      "choosePlan": "Escolha o plano",
+      "unlimited": "Conversas sob medida",
+      "limit": "Até {limit} conversas por mês",
+      "setupFee": "implantação {price}",
+      "name": "Nome ou razão social",
+      "document": "CPF ou CNPJ",
+      "email": "E-mail para as cobranças",
+      "hint": "Você será levado à página segura do Asaas para pagar com cartão. A cobrança é mensal e pode ser cancelada aqui no portal.",
+      "submit": "Assinar com cartão"
+    },
+    "setupFee": {
+      "explanation": "A taxa de implantação do seu plano ainda está pendente.",
+      "pay": "Pagar implantação"
+    },
+    "cancel": {
+      "button": "Cancelar assinatura",
+      "confirm": "Cancelar a assinatura? A IA continua respondendo até {date} e não haverá novas cobranças.",
+      "yes": "Sim, cancelar",
+      "no": "Voltar"
+    },
+    "checkoutReturn": {
+      "sucesso": "Pagamento recebido! A confirmação pode levar alguns instantes para aparecer aqui.",
+      "cancelado": "O pagamento foi cancelado. Você pode tentar de novo quando quiser.",
+      "expirado": "O link de pagamento expirou. Gere um novo abaixo."
+    },
+    "errors": {
+      "load": "Não foi possível carregar sua assinatura.",
+      "action": "Não foi possível concluir. Tente novamente.",
+      "gateway": "O serviço de pagamento não respondeu. Tente novamente em instantes.",
+      "name": "Informe o nome ou a razão social.",
+      "document": "Informe um CPF (11 dígitos) ou CNPJ (14 dígitos).",
+      "email": "Informe um e-mail válido."
+    }
   }
 }

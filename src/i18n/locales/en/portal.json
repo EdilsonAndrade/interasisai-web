@@ -215,5 +215,77 @@
       "save": "Could not save. Please try again.",
       "range": "{field}: use a value between {min} and {max}."
     }
+  },
+  "subscription": {
+    "menu": "Subscription",
+    "title": "Your subscription",
+    "loading": "Loading subscription...",
+    "retry": "Try again",
+    "missing": "Your subscription hasn't been set up yet. Contact the InterasisAI team to start your free trial.",
+    "talkToUs": "Talk to InterasisAI",
+    "aiOn": "Replying",
+    "aiOff": "Paused",
+    "planPrice": "{name} — {price}/month",
+    "usage": "{used} of {limit} conversations",
+    "usageUnlimited": "{used} conversations",
+    "trialDaysLeft": "{days, plural, =0 {Ends today} one {# day left} other {# days left}}",
+    "trialConversationsLeft": "{count, plural, =0 {no conversations left} one {# conversation left} other {# conversations left}}",
+    "fields": {
+      "status": "Status",
+      "ai": "AI replies",
+      "plan": "Plan",
+      "usage": "Conversations this month",
+      "trial": "Free trial",
+      "paidUntil": "Paid until"
+    },
+    "status": {
+      "trialing": "Free trial",
+      "pending_payment": "Awaiting payment",
+      "active": "Active",
+      "past_due": "Payment overdue",
+      "suspended": "Suspended",
+      "canceled": "Canceled"
+    },
+    "notices": {
+      "pastDue": "We couldn't charge your monthly fee. The AI keeps replying until {date}; after that it pauses until payment.",
+      "suspended": "Your subscription is suspended and the AI is not replying. Contact the InterasisAI team.",
+      "trialOver": "Your free trial has ended. Subscribe to a plan so the AI replies again.",
+      "canceling": "Subscription canceled. The AI keeps replying until {date}."
+    },
+    "checkout": {
+      "title": "Subscribe to a plan",
+      "choosePlan": "Choose your plan",
+      "unlimited": "Custom conversation volume",
+      "limit": "Up to {limit} conversations per month",
+      "setupFee": "setup {price}",
+      "name": "Name or company name",
+      "document": "CPF or CNPJ",
+      "email": "Billing email",
+      "hint": "You'll be taken to Asaas's secure page to pay by card. Billing is monthly and can be canceled here in the portal.",
+      "submit": "Subscribe by card"
+    },
+    "setupFee": {
+      "explanation": "Your plan's setup fee is still pending.",
+      "pay": "Pay setup fee"
+    },
+    "cancel": {
+      "button": "Cancel subscription",
+      "confirm": "Cancel the subscription? The AI keeps replying until {date} and there will be no further charges.",
+      "yes": "Yes, cancel",
+      "no": "Back"
+    },
+    "checkoutReturn": {
+      "sucesso": "Payment received! The confirmation may take a moment to show up here.",
+      "cancelado": "The payment was canceled. You can try again whenever you like.",
+      "expirado": "The payment link expired. Create a new one below."
+    },
+    "errors": {
+      "load": "Couldn't load your subscription.",
+      "action": "Couldn't complete. Please try again.",
+      "gateway": "The payment service didn't respond. Please try again shortly.",
+      "name": "Enter your name or company name.",
+      "document": "Enter a CPF (11 digits) or CNPJ (14 digits).",
+      "email": "Enter a valid email."
+    }
   }
 }

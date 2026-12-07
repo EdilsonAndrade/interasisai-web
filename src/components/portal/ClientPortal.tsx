@@ -1,6 +1,6 @@
 "use client";
 
-import { Hand, Loader2, LogOut, MessageCircle } from "lucide-react";
+import { CreditCard, Hand, Loader2, LogOut, MessageCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useClientPortalSession } from "@/hooks/useClientPortalSession";
@@ -8,23 +8,31 @@ import { PortalChangePasswordForm } from "./PortalChangePasswordForm";
 import { PortalHumanHandoffPanel } from "./PortalHumanHandoffPanel";
 import { PortalLoginForm } from "./PortalLoginForm";
 import { PortalOfficialWhatsAppPanel } from "./PortalOfficialWhatsAppPanel";
+import { PortalSubscriptionPanel } from "./PortalSubscriptionPanel";
 import { PortalWhatsAppQrPanel } from "./PortalWhatsAppQrPanel";
 
-type PortalSection = "whatsapp" | "handoff";
+type PortalSection = "whatsapp" | "handoff" | "subscription";
 
 const MENU: { id: PortalSection; icon: typeof MessageCircle; label: string }[] = [
   { id: "whatsapp", icon: MessageCircle, label: "whatsapp.menu" },
   { id: "handoff", icon: Hand, label: "handoff.menu" },
+  { id: "subscription", icon: CreditCard, label: "subscription.menu" },
 ];
+
+/** Volta do checkout do Asaas cai em `?aba=assinatura`. */
+function initialSection(): PortalSection {
+  if (typeof window === "undefined") return "whatsapp";
+  return new URLSearchParams(window.location.search).get("aba") === "assinatura" ? "subscription" : "whatsapp";
+}
 
 /**
  * Portal do cliente (EDI-131/133/134): login → troca obrigatória de senha → menu
- * "Conectar WhatsApp" (QR e Oficial) e "Atendimento humano".
+ * "Conectar WhatsApp" (QR e Oficial) e "Atendimento humano" e "Assinatura".
  */
 export function ClientPortal() {
   const t = useTranslations("portal");
   const { session, login, changePassword, logout, expire } = useClientPortalSession();
-  const [section, setSection] = useState<PortalSection>("whatsapp");
+  const [section, setSection] = useState<PortalSection>(initialSection);
 
   if (session.status === "loading") {
     return (
@@ -84,15 +92,15 @@ export function ClientPortal() {
         </ul>
       </nav>
 
-      {section === "whatsapp" ? (
+      {section === "whatsapp" && (
         <>
           {/* Oficial primeiro: o QR (não oficial) fica abaixo, como alternativa. */}
           <PortalOfficialWhatsAppPanel onSessionExpired={expire} showQrWarning={session.user.whatsapp_qr_enabled} />
           {session.user.whatsapp_qr_enabled && <PortalWhatsAppQrPanel onSessionExpired={expire} />}
         </>
-      ) : (
-        <PortalHumanHandoffPanel onSessionExpired={expire} />
       )}
+      {section === "handoff" && <PortalHumanHandoffPanel onSessionExpired={expire} />}
+      {section === "subscription" && <PortalSubscriptionPanel onSessionExpired={expire} />}
     </section>
   );
 }

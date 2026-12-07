@@ -189,3 +189,69 @@ export function updateClientConversationSettings(changes: ClientConversationSett
 export function disconnectWhatsAppOfficial() {
   return request<null>("/api/portal/client/whatsapp-official", { method: "DELETE" });
 }
+
+// --------------------------------------------------------- assinatura (EDI-139)
+
+export type ClientSubscriptionStatus =
+  | "trialing"
+  | "pending_payment"
+  | "active"
+  | "past_due"
+  | "suspended"
+  | "canceled";
+
+export type ClientPlan = {
+  id: string;
+  name: string;
+  monthly_price_cents: number;
+  setup_fee_cents: number;
+  monthly_conversation_limit: number | null;
+};
+
+export type ClientBillingData = { name: string; cpf_cnpj: string; email: string };
+
+export type ClientSubscription = {
+  plan: ClientPlan;
+  status: ClientSubscriptionStatus;
+  ai_enabled: boolean;
+  trial_days_left: number | null;
+  trial_conversations_left: number | null;
+  conversations_this_month: number;
+  current_period_end: string | null;
+  grace_until: string | null;
+  cancel_at_period_end: boolean;
+  setup_fee_due: boolean;
+  billing: ClientBillingData | null;
+};
+
+export type ClientCheckoutInput = {
+  plan_id: string;
+  billing_name: string;
+  billing_cpf_cnpj: string;
+  billing_email: string;
+};
+
+export function getClientSubscription() {
+  return request<ClientSubscription>("/api/portal/client/subscription");
+}
+
+export function getClientPlans() {
+  return request<ClientPlan[]>("/api/portal/client/plans");
+}
+
+/** Devolve o link do checkout do Asaas (cartão, cobrança mensal). */
+export function startSubscriptionCheckout(input: ClientCheckoutInput) {
+  return request<{ checkout_url: string }>("/api/portal/client/subscription/checkout", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+}
+
+export function startSetupFeeCheckout() {
+  return request<{ checkout_url: string }>("/api/portal/client/subscription/setup-fee/checkout", { method: "POST" });
+}
+
+/** A IA continua até o fim do período já pago. */
+export function cancelClientSubscription() {
+  return request<null>("/api/portal/client/subscription/cancel", { method: "POST" });
+}

@@ -20,6 +20,8 @@ const PORTAL_ROUTES: Record<string, readonly string[]> = {
     "client/whatsapp-official/config",
     "client/whatsapp-official/status",
     "client/conversation-settings",
+    "client/subscription",
+    "client/plans",
   ],
   POST: [
     "client-auth/change-password",
@@ -29,6 +31,9 @@ const PORTAL_ROUTES: Record<string, readonly string[]> = {
     "client/whatsapp-qr/logout",
     "client/whatsapp-official/connect",
     "client/whatsapp-official/test-message",
+    "client/subscription/checkout",
+    "client/subscription/setup-fee/checkout",
+    "client/subscription/cancel",
   ],
   PATCH: ["client/conversation-settings"],
   DELETE: ["client/whatsapp-official"],

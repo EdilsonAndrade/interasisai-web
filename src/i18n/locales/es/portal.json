@@ -215,5 +215,77 @@
       "save": "No se pudo guardar. Inténtalo de nuevo.",
       "range": "{field}: usa un valor entre {min} y {max}."
     }
+  },
+  "subscription": {
+    "menu": "Suscripción",
+    "title": "Tu suscripción",
+    "loading": "Cargando suscripción...",
+    "retry": "Intentar de nuevo",
+    "missing": "Tu suscripción todavía no está habilitada. Habla con el equipo de InterasisAI para empezar la prueba gratis.",
+    "talkToUs": "Hablar con InterasisAI",
+    "aiOn": "Respondiendo",
+    "aiOff": "En pausa",
+    "planPrice": "{name} — {price}/mes",
+    "usage": "{used} de {limit} conversaciones",
+    "usageUnlimited": "{used} conversaciones",
+    "trialDaysLeft": "{days, plural, =0 {Termina hoy} one {# día restante} other {# días restantes}}",
+    "trialConversationsLeft": "{count, plural, =0 {ninguna conversación restante} one {# conversación restante} other {# conversaciones restantes}}",
+    "fields": {
+      "status": "Estado",
+      "ai": "Atención de la IA",
+      "plan": "Plan",
+      "usage": "Conversaciones este mes",
+      "trial": "Prueba gratis",
+      "paidUntil": "Pagado hasta"
+    },
+    "status": {
+      "trialing": "En prueba gratis",
+      "pending_payment": "Esperando pago",
+      "active": "Activa",
+      "past_due": "Pago atrasado",
+      "suspended": "Suspendida",
+      "canceled": "Cancelada"
+    },
+    "notices": {
+      "pastDue": "No pudimos cobrar la mensualidad. La IA sigue respondiendo hasta el {date}; después se pausa hasta el pago.",
+      "suspended": "Tu suscripción está suspendida y la IA no está respondiendo. Habla con el equipo de InterasisAI.",
+      "trialOver": "Tu prueba gratis terminó. Suscríbete a un plan para que la IA vuelva a responder.",
+      "canceling": "Suscripción cancelada. La IA sigue respondiendo hasta el {date}."
+    },
+    "checkout": {
+      "title": "Suscribirse a un plan",
+      "choosePlan": "Elige el plan",
+      "unlimited": "Conversaciones a medida",
+      "limit": "Hasta {limit} conversaciones por mes",
+      "setupFee": "implementación {price}",
+      "name": "Nombre o razón social",
+      "document": "CPF o CNPJ",
+      "email": "Correo para los cobros",
+      "hint": "Irás a la página segura de Asaas para pagar con tarjeta. El cobro es mensual y se puede cancelar aquí en el portal.",
+      "submit": "Suscribirse con tarjeta"
+    },
+    "setupFee": {
+      "explanation": "La tarifa de implementación de tu plan sigue pendiente.",
+      "pay": "Pagar implementación"
+    },
+    "cancel": {
+      "button": "Cancelar suscripción",
+      "confirm": "¿Cancelar la suscripción? La IA sigue respondiendo hasta el {date} y no habrá más cobros.",
+      "yes": "Sí, cancelar",
+      "no": "Volver"
+    },
+    "checkoutReturn": {
+      "sucesso": "¡Pago recibido! La confirmación puede tardar unos instantes en aparecer aquí.",
+      "cancelado": "El pago fue cancelado. Puedes intentarlo de nuevo cuando quieras.",
+      "expirado": "El enlace de pago expiró. Genera uno nuevo abajo."
+    },
+    "errors": {
+      "load": "No se pudo cargar tu suscripción.",
+      "action": "No se pudo completar. Inténtalo de nuevo.",
+      "gateway": "El servicio de pago no respondió. Inténtalo de nuevo en unos instantes.",
+      "name": "Ingresa el nombre o la razón social.",
+      "document": "Ingresa un CPF (11 dígitos) o CNPJ (14 dígitos).",
+      "email": "Ingresa un correo válido."
+    }
   }
 }

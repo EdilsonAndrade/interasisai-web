@@ -19,7 +19,7 @@ export async function proxyToAdminBackend(request: NextRequest, backendPath: str
 
   const headers: Record<string, string> = { "X-Admin-Key": adminApiKey };
   let body: string | undefined;
-  if (request.method === "POST" || request.method === "PATCH") {
+  if (request.method === "POST" || request.method === "PUT" || request.method === "PATCH") {
     body = await request.text();
     headers["Content-Type"] = "application/json";
   }

@@ -263,7 +263,7 @@ footer a{font-weight:700}
       <a href="#planos">Planos</a>
       <a href="#perguntas">Perguntas</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="#planos">Ver planos</a>
+    <a class="btn btn-primary btn-sm" href="https://wa.me/5511977456057?text=Quero%20testar%20o%20InterasisAI%20Connect" target="_blank" rel="noopener">Quero testar</a>
   </div>
 </header>
 
@@ -292,9 +292,11 @@ footer a{font-weight:700}
           <li>Sem ninguém esperando até o dia seguinte</li>
         </ul>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="#demonstracao">▶ Ver a demonstração</a>
+          <a class="btn btn-primary" href="https://wa.me/5511977456057?text=Quero%20testar%20o%20InterasisAI%20Connect" target="_blank" rel="noopener">Quero testar — falar no WhatsApp</a>
           <a class="btn btn-ghost" href="#planos">Ver planos e preços</a>
+          <a class="btn btn-ghost" href="#demonstracao">▶ Ver a demonstração</a>
         </div>
+        <p style="color:var(--muted);font-size:.92rem;max-width:560px">No WhatsApp da InterasisAI, o próprio Connect atende você: explica como funciona, informa os valores depois do período de teste, tira dúvidas e agenda o primeiro setup com a nossa equipe.</p>
         <ul class="hero-points">
           <li><span class="check">✓</span> Atende 24 horas, inclusive fim de semana e feriado</li>
           <li><span class="check">✓</span> Só responde o que está nos documentos que você autorizou</li>
@@ -440,7 +442,7 @@ footer a{font-weight:700}
       <p class="label">Como começar</p>
       <h2 class="section-title">Do primeiro contato ao atendimento no ar em 4 passos</h2>
       <div class="steps">
-        <article class="step"><h3>Conversa inicial</h3><p>Entendemos seu atendimento hoje: volume, perguntas mais comuns, canais e onde você perde cliente.</p></article>
+        <article class="step"><h3>Conversa inicial no WhatsApp</h3><p>Você chama no WhatsApp da InterasisAI e o próprio Connect atende: explica o serviço, os planos e os valores, e agenda este primeiro setup com a nossa equipe — que entende seu volume, suas perguntas mais comuns e onde você perde cliente.</p></article>
         <article class="step"><h3>Setup da base</h3><p>Você envia os documentos e montamos o agente com seu tom, suas tabelas e seus limites.</p></article>
         <article class="step"><h3>Ajustes com você</h3><p>Você testa, pede correções de resposta e aprova o comportamento antes de ir ao ar.</p></article>
         <article class="step"><h3>No ar, com suporte</h3><p>Publicamos no WhatsApp e/ou no site. O <b>primeiro mês de suporte está incluído</b> para acompanhar de perto.</p></article>
@@ -486,11 +488,22 @@ footer a{font-weight:700}
   <section id="planos" style="padding-top:8px">
     <div class="wrap">
       <p class="label">Planos e preços</p>
-      <h2 class="section-title">Preço fechado, sem surpresa para testar</h2>
-      <p class="section-sub">Implantação única + mensalidade. Você sabe exatamente quanto custa antes de começar — e o primeiro mês de suporte está incluído em todos os planos.</p>
+      <h2 class="section-title">Escolha o plano pelo seu volume de atendimento</h2>
+      <p class="section-sub">Implantação única + mensalidade — e o primeiro mês de suporte está incluído em todos os planos. Toque num plano e continue pelo WhatsApp: por enquanto é por lá que a assinatura começa. Quando o checkout estiver no ar, o botão de cada plano leva direto para o Asaas — esta página nunca pede o seu cartão.</p>
 
+      <!--
+        PLANOS — INTEGRAÇÃO (fase 2)
+        Os três cards abaixo são blocos repetidos idênticos: mesma estrutura, só mudam os textos.
+        Na versão final, nome, descrição, preços, limite de conversas e itens NÃO ficam fixos aqui:
+        vêm de GET /api/v1/public/plans
+        [{ id, name, description, monthly_price_cents, setup_fee_cents, monthly_conversation_limit, features[] }]
+        (valores em centavos; monthly_conversation_limit nulo no "Sob medida").
+        Assinatura: POST /api/v1/public/signup → { checkout_url } e redirecionar para o checkout do Asaas.
+        Exceção: o "Sob medida" não tem checkout direto — o botão dele sempre leva ao WhatsApp.
+        Enquanto a fase 2 não estiver pronta, os botões apontam para o WhatsApp (wa.me/5511977456057).
+      -->
       <div class="pricing">
-        <article class="plan">
+        <article class="plan" data-plan-name="Essencial">
           <h3>Essencial</h3>
           <p class="for">Para clínicas, hotéis, pousadas, escolas e buffets começarem a atender 24h e pararem de perder agendamento de madrugada.</p>
           <p class="price"><span class="amount">R$ 697</span> <span class="per">/mês</span></p>
@@ -503,11 +516,10 @@ footer a{font-weight:700}
             <li><span class="check">✓</span> Transbordo para atendente humano</li>
             <li class="off"><span class="check">—</span> Integração com CRM</li>
           </ul>
-          <a class="btn btn-ghost" href="https://www.interasisai.com.br/pt-BR/interasisai-connect" target="_blank" rel="noopener">Começar com o Essencial</a>
+          <a class="btn btn-ghost" href="https://wa.me/5511977456057?text=Quero%20assinar%20o%20plano%20Essencial" target="_blank" rel="noopener">Assinar pelo WhatsApp</a>
         </article>
 
-        <article class="plan featured">
-          <span class="plan-tag">Mais escolhido</span>
+        <article class="plan featured" data-plan-name="Profissional">
           <h3>Profissional</h3>
           <p class="for">Para quem já tem volume e quer o agente conectado ao restante da operação.</p>
           <p class="price"><span class="amount">R$ 1.490</span> <span class="per">/mês</span></p>
@@ -520,13 +532,13 @@ footer a{font-weight:700}
             <li><span class="check">✓</span> Revisão periódica da base de documentos</li>
             <li class="off"><span class="check">—</span> Integração com banco de dados / API própria</li>
           </ul>
-          <a class="btn btn-primary" href="https://www.interasisai.com.br/pt-BR/interasisai-connect" target="_blank" rel="noopener">Começar com o Profissional</a>
+          <a class="btn btn-primary" href="https://wa.me/5511977456057?text=Quero%20assinar%20o%20plano%20Profissional" target="_blank" rel="noopener">Assinar pelo WhatsApp</a>
         </article>
 
-        <article class="plan">
+        <article class="plan" data-plan-name="Sob medida">
           <h3>Sob medida</h3>
           <p class="for">Para operações que precisam ligar o agente aos sistemas internos da empresa.</p>
-          <p class="price"><span class="amount" style="font-size:1.45rem">a partir de R$ 2.900</span> <span class="per">/mês</span></p>
+          <p class="price"><span class="amount">a partir de R$ 2.900</span> <span class="per">/mês</span></p>
           <p class="setup">+ projeto a partir de R$ 8.000, com escopo fechado por escrito</p>
           <ul>
             <li><span class="check">✓</span> Tudo do Profissional</li>
@@ -535,11 +547,12 @@ footer a{font-weight:700}
             <li><span class="check">✓</span> Integração com sistemas internos</li>
             <li><span class="check">✓</span> Escopo, prazo e entregas fechados por escrito</li>
           </ul>
-          <a class="btn btn-ghost" href="https://www.interasisai.com.br/pt-BR/interasisai-connect" target="_blank" rel="noopener">Pedir uma proposta</a>
+          <a class="btn btn-ghost" href="https://wa.me/5511977456057?text=Quero%20assinar%20o%20plano%20Sob%20medida" target="_blank" rel="noopener">Pedir proposta no WhatsApp</a>
         </article>
       </div>
 
-      <div class="meta-note"><b>Sobre a tarifa da Meta:</b> o WhatsApp Business cobra <b>R$ 0,035 por mensagem de serviço</b>, depois das primeiras 1.000 conversas de serviço do mês por número. Essa tarifa é da Meta e é repassada à parte da mensalidade — por isso cada plano tem um limite de conversas, para você nunca ter surpresa na fatura.</div>
+      <div class="meta-note"><b>Mensalidade da InterasisAI ≠ custos da Meta:</b> são duas cobranças separadas. A mensalidade acima é só da InterasisAI. As mensagens iniciadas pela sua empresa no WhatsApp são cobradas <b>pela Meta, direto no cartão da sua empresa</b> — esse custo não está incluído na mensalidade e não passa pela InterasisAI. Por isso cada plano tem um limite de conversas, para você acompanhar o volume sem surpresa.</div>
+      <p style="margin-top:16px;color:var(--muted);font-size:.92rem;max-width:760px"><b style="color:var(--ink)">Pagamento seguro, fora desta página:</b> nenhum dado de cartão é digitado aqui. A assinatura é concluída no checkout do Asaas; enquanto ele não estiver no ar, cada plano começa pela conversa no WhatsApp, no botão do próprio card.</p>
     </div>
   </section>
 
@@ -556,6 +569,8 @@ footer a{font-weight:700}
         <details><summary>Quanto tempo leva para entrar no ar?</summary><p>Depende da organização dos seus documentos e das integrações do plano. O processo tem 4 passos — conversa inicial, setup, ajustes com sua aprovação e publicação — e o escopo com prazo é fechado por escrito antes de começar.</p></details>
         <details><summary>Posso atualizar tabelas e informações depois?</summary><p>Sim. Mudou convênio, diária, mensalidade, cardápio ou preço? Você envia o documento atualizado e a base é revisada. No plano Profissional, essa revisão periódica já faz parte do acompanhamento.</p></details>
         <details><summary>Existe fidelidade ou multa?</summary><p>As condições comerciais do seu projeto são apresentadas por escrito na proposta, antes de qualquer pagamento. Os valores desta página são a referência de partida: mensalidade + implantação única, conforme o plano.</p></details>
+        <details><summary>Como é feito o pagamento da assinatura?</summary><p>Fora desta página, no checkout seguro do Asaas — nenhum dado de cartão é digitado aqui. E atenção a uma separação importante: a mensalidade da InterasisAI é uma cobrança, e os custos da Meta são outra. As mensagens iniciadas pela sua empresa são cobradas pela Meta, direto no cartão da sua empresa, e não estão incluídos na mensalidade.</p></details>
+        <details><summary>Como começo?</summary><p>Pelo WhatsApp da InterasisAI, no botão “Quero testar”. Quem atende é o próprio Connect: ele explica como funciona, informa os valores e as condições depois do período de teste e, se fizer sentido para você, agenda o primeiro setup com a nossa equipe.</p></details>
       </div>
     </div>
   </section>
@@ -565,9 +580,9 @@ footer a{font-weight:700}
     <div class="wrap">
       <div class="final">
         <h2>Na próxima vez que chamarem às 23h47, quem responde?</h2>
-        <p>Veja o Connect funcionando com um exemplo do seu próprio atendimento e tire suas dúvidas numa demonstração rápida, sem compromisso.</p>
+        <p>Chame no WhatsApp e fale com o próprio Connect: ele explica o serviço, informa os valores, tira suas dúvidas e agenda o primeiro setup com a nossa equipe.</p>
         <div class="ctas">
-          <a class="btn btn-light" href="https://www.interasisai.com.br/pt-BR/interasisai-connect" target="_blank" rel="noopener">Agendar uma demonstração</a>
+          <a class="btn btn-light" href="https://wa.me/5511977456057?text=Quero%20testar%20o%20InterasisAI%20Connect" target="_blank" rel="noopener">Quero testar — falar no WhatsApp</a>
           <a class="btn btn-outline-light" href="#demonstracao">Rever a demonstração</a>
         </div>
       </div>

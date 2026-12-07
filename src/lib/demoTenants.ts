@@ -21,9 +21,8 @@ export interface DemoTenant {
   Icon: LucideIcon;
 }
 
-// Chaves alinhadas com VerticalScenarioId (src/components/connect/types.ts) —
-// é o que liga o botão "experimente agora" de cada aba da página
-// interasisai-connect à respectiva demo em /demo/[slug].
+// Os slugs são os links "Experimentar agora" da página de vendas
+// /interasisai-connect (src/components/connect/ConnectSalesPage.tsx).
 export const DEMO_TENANTS: Record<string, DemoTenant> = {
   buffet: { tenantId: "demo-buffet", Icon: UtensilsCrossed },
   clinica: { tenantId: "demo-clinica", Icon: Stethoscope },

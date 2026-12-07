@@ -1,6 +1,21 @@
-import { buildConnectBreadcrumbJsonLd, buildConnectServiceJsonLd } from "./connectStructuredData";
+import {
+  buildConnectBreadcrumbJsonLd,
+  buildConnectFaqJsonLd,
+  buildConnectServiceJsonLd,
+} from "./connectStructuredData";
 
 describe("connectStructuredData", () => {
+  describe("buildConnectFaqJsonLd", () => {
+    it("returns a FAQPage with one Question per item", () => {
+      const jsonLd = buildConnectFaqJsonLd([{ question: "Serve para mim?", answer: "Sim." }]);
+
+      expect(jsonLd["@type"]).toBe("FAQPage");
+      expect(jsonLd.mainEntity).toEqual([
+        { "@type": "Question", name: "Serve para mim?", acceptedAnswer: { "@type": "Answer", text: "Sim." } },
+      ]);
+    });
+  });
+
   describe("buildConnectServiceJsonLd", () => {
     it("returns a Service schema populated from the given parameters", () => {
       const jsonLd = buildConnectServiceJsonLd({

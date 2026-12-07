@@ -27,15 +27,21 @@ describe("connect.json i18n parity", () => {
     expect(esKeys).toEqual(ptKeys);
   });
 
-  it("has exactly 5 verticals in every locale", () => {
-    expect(ptBR.verticals).toHaveLength(5);
-    expect(en.verticals).toHaveLength(5);
-    expect(es.verticals).toHaveLength(5);
+  it("uses the same segment ids, in the same order, across locales", () => {
+    const ids = ptBR.segments.items.map((segment) => segment.id);
+    expect(en.segments.items.map((segment) => segment.id)).toEqual(ids);
+    expect(es.segments.items.map((segment) => segment.id)).toEqual(ids);
   });
 
-  it("uses the same vertical ids, in the same order, across locales", () => {
-    const ids = ptBR.verticals.map((v) => v.id);
-    expect(en.verticals.map((v) => v.id)).toEqual(ids);
-    expect(es.verticals.map((v) => v.id)).toEqual(ids);
+  it("has the same number of plan features, FAQ items and comparison rows in every locale", () => {
+    const sizes = (messages: typeof ptBR) => [
+      messages.plans.items.essential.features.length,
+      messages.plans.items.professional.features.length,
+      messages.plans.items.custom.features.length,
+      messages.faq.items.length,
+      messages.compare.rows.length,
+    ];
+    expect(sizes(en)).toEqual(sizes(ptBR));
+    expect(sizes(es)).toEqual(sizes(ptBR));
   });
 });

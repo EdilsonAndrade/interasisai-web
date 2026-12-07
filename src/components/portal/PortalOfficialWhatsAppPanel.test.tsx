@@ -78,6 +78,32 @@ describe("PortalOfficialWhatsAppPanel", () => {
     expect(await screen.findByText("portal.official.connected.title")).toBeInTheDocument();
   });
 
+  it("shows the coexistence guide only while the WhatsApp Business app option is selected", async () => {
+    services.getWhatsAppOfficialStatus.mockResolvedValue({ ok: true, status: 200, data: notConnected });
+
+    render(<PortalOfficialWhatsAppPanel onSessionExpired={jest.fn()} />);
+
+    expect(await screen.findByText("portal.official.wizard.coexistence.title")).toBeInTheDocument();
+    expect(screen.getByText("portal.official.wizard.coexistence.steps.qr")).toBeInTheDocument();
+    expect(screen.getByText("portal.official.wizard.coexistence.tips.page")).toBeInTheDocument();
+    expect(screen.getByText("portal.official.wizard.coexistence.keepAlive")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByLabelText(/portal.official.wizard.type.cloud_api.label/));
+
+    expect(screen.queryByText("portal.official.wizard.coexistence.title")).not.toBeInTheDocument();
+  });
+
+  it("points the connected client to Meta to add a payment card", async () => {
+    services.getWhatsAppOfficialStatus.mockResolvedValue({ ok: true, status: 200, data: connected });
+
+    render(<PortalOfficialWhatsAppPanel onSessionExpired={jest.fn()} />);
+
+    expect(await screen.findByText("portal.official.billing.notice")).toBeInTheDocument();
+    const link = screen.getByRole("link", { name: /portal.official.billing.link/ });
+    expect(link).toHaveAttribute("href", "https://business.facebook.com/billing_hub/payment_settings");
+    expect(link).toHaveAttribute("target", "_blank");
+  });
+
   it("explains when the Meta window is closed before finishing", async () => {
     services.getWhatsAppOfficialStatus.mockResolvedValue({ ok: true, status: 200, data: notConnected });
     signup.runEmbeddedSignup.mockResolvedValue({ ok: false, reason: "cancelled" });

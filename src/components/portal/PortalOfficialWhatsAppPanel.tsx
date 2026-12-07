@@ -3,7 +3,9 @@
 import {
   BadgeCheck,
   CheckCircle2,
+  CreditCard,
   ExternalLink,
+  Info,
   Loader2,
   RefreshCw,
   Send,
@@ -19,6 +21,11 @@ const FACEBOOK_SIGNUP_URL = "https://www.facebook.com/r.php";
 const ONBOARDING_OPTIONS: WhatsAppOnboardingType[] = ["coexistence", "cloud_api"];
 const CHECKLIST = ["facebook", "phone", "card", "company"] as const;
 const QUALITY_RATINGS = ["GREEN", "YELLOW", "RED"];
+/** Cartão é sempre cadastrado na Meta (Billing Hub); o portal nunca coleta dados de pagamento. */
+const META_BILLING_URL = "https://business.facebook.com/billing_hub/payment_settings";
+// Passo a passo real da coexistência (EDI-136, testado em 2026-12-07).
+const COEXISTENCE_STEPS = ["connect", "portfolio", "number", "qr", "history", "finish"] as const;
+const COEXISTENCE_TIPS = ["page", "portfolio", "sms"] as const;
 
 /** WhatsApp Oficial (Meta Cloud API) com passo a passo guiado (EDI-133). */
 export function PortalOfficialWhatsAppPanel({
@@ -98,11 +105,27 @@ export function PortalOfficialWhatsAppPanel({
                   {t("connected.quality", {
                     quality: QUALITY_RATINGS.includes(status.quality_rating)
                       ? t(`quality.${status.quality_rating}`)
-                      : status.quality_rating,
+                      : t("quality.UNKNOWN"),
                   })}
                 </p>
               )}
               <p className="text-text-weak">{t("connected.hint")}</p>
+            </div>
+          </div>
+
+          <div className="flex gap-3 rounded-card border border-amber-400/30 bg-amber-400/10 p-4 text-sm">
+            <CreditCard className="h-5 w-5 shrink-0 text-amber-400" aria-hidden="true" />
+            <div className="space-y-2">
+              <p className="text-text-body">{t("billing.notice")}</p>
+              <a
+                href={META_BILLING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-brand-primary hover:underline"
+              >
+                {t("billing.link")}
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
             </div>
           </div>
 
@@ -248,6 +271,32 @@ export function PortalOfficialWhatsAppPanel({
             ))}
             {showQrWarning && <p className="text-xs text-text-weak">{t("wizard.type.qrWarning")}</p>}
           </fieldset>
+
+          {onboardingType === "coexistence" && (
+            <div className="space-y-3 rounded-card border border-brand-primary/20 bg-brand-primary/5 p-4 text-sm">
+              <h3 className="text-sm font-semibold text-text-strong">{t("wizard.coexistence.title")}</h3>
+              <p className="flex gap-2 text-text-body">
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" aria-hidden="true" />
+                <span>{t("wizard.coexistence.requirement")}</span>
+              </p>
+              <ol className="list-decimal space-y-1.5 pl-5 text-text-body">
+                {COEXISTENCE_STEPS.map((step) => (
+                  <li key={step}>{t(`wizard.coexistence.steps.${step}`)}</li>
+                ))}
+              </ol>
+              <details className="text-text-body">
+                <summary className="cursor-pointer font-semibold text-text-strong">
+                  {t("wizard.coexistence.tips.title")}
+                </summary>
+                <ul className="mt-2 list-disc space-y-1.5 pl-5">
+                  {COEXISTENCE_TIPS.map((tip) => (
+                    <li key={tip}>{t(`wizard.coexistence.tips.${tip}`)}</li>
+                  ))}
+                </ul>
+              </details>
+              <p className="text-xs text-text-weak">{t("wizard.coexistence.keepAlive")}</p>
+            </div>
+          )}
 
           <div className="space-y-2">
             <button

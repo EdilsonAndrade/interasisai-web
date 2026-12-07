@@ -104,7 +104,7 @@
         "title": "1. Antes de empezar, ten a mano:",
         "facebook": "Una cuenta personal de Facebook (con ella entras en la ventana de Meta).",
         "phone": "El número de WhatsApp del negocio, con el celular cerca para recibir el código.",
-        "card": "Una tarjeta de crédito para que Meta cobre las conversaciones iniciadas por la empresa.",
+        "card": "Una tarjeta de crédito (opcional al inicio): sin ella, Meta permite hasta 1.000 respuestas por mes.",
         "company": "Los datos de la empresa (nombre, identificación fiscal, sitio web o dirección).",
         "noFacebook": "No tengo Facebook → crear una cuenta"
       },
@@ -122,7 +122,26 @@
       },
       "connect": "3. Conectar con Meta",
       "inProgress": "Completa los pasos en la ventana de Meta. Si no se abrió, permite las ventanas emergentes del navegador.",
-      "finishing": "Finalizando la conexión..."
+      "finishing": "Finalizando la conexión...",
+      "coexistence": {
+        "title": "Cómo conectar el número de la app WhatsApp Business",
+        "requirement": "El número debe estar en la app WhatsApp Business (no en WhatsApp común). Si todavía usas WhatsApp común, instala WhatsApp Business en el celular antes: trae tus conversaciones.",
+        "steps": {
+          "connect": "Haz clic en \"Conectar con Meta\" e inicia sesión con tu Facebook.",
+          "portfolio": "Elige el portafolio de tu empresa (o crea uno).",
+          "number": "Escribe el número de WhatsApp Business y haz clic en Siguiente. Al principio la pantalla pide SMS, es normal: luego aparece un código QR.",
+          "qr": "En el celular, abre WhatsApp Business → Ajustes → Apps y servicios comerciales → Agregar app del socio y apunta la cámara al código QR.",
+          "history": "Elige si quieres compartir el historial de conversaciones (últimos 6 meses) y confirma en el celular.",
+          "finish": "Vuelve a la computadora y haz clic en Siguiente hasta el final. La tarjeta se puede registrar después."
+        },
+        "tips": {
+          "title": "¿Hubo un error? Mira las causas más comunes",
+          "page": "\"El número ya está conectado a una Página de Facebook\" (#2655123): en tu Página, en Configuración → WhatsApp, quita el número e inténtalo de nuevo. Después puedes vincularlo a la Página otra vez.",
+          "portfolio": "Portafolio bloqueado o error #3441128: el número ya está vinculado a otro portafolio. En business.facebook.com → Configuración → Cuentas de WhatsApp, usa \"Quitar del portafolio comercial\", confirma con F5 e inténtalo de nuevo eligiendo el portafolio de tu empresa.",
+          "sms": "Si después de Siguiente Meta sigue pidiendo SMS en lugar del código QR, no confirmes: cierra la ventana y habla con soporte; si no, el número sale de la app del celular."
+        },
+        "keepAlive": "Importante: abre WhatsApp Business en el celular al menos cada 14 días, o Meta desactiva la conexión."
+      }
     },
     "connected": {
       "title": "¡WhatsApp Oficial conectado!",
@@ -134,7 +153,8 @@
     "quality": {
       "GREEN": "Alta",
       "YELLOW": "Media",
-      "RED": "Baja"
+      "RED": "Baja",
+      "UNKNOWN": "En evaluación"
     },
     "test": {
       "label": "Enviar mensaje de prueba",
@@ -158,6 +178,10 @@
       "connectFailed": "No se pudo completar la conexión.",
       "testFailed": "No se pudo enviar el mensaje de prueba.",
       "generic": "No se pudo completar. Inténtalo de nuevo."
+    },
+    "billing": {
+      "notice": "Sin tarjeta registrada en Meta, tu cuenta puede enviar hasta 1.000 respuestas por mes. Responder a clientes dentro de las 24 h de su último mensaje es gratis; la tarjeta elimina ese límite y es necesaria para que la empresa inicie conversaciones (plantillas de mensaje).",
+      "link": "Registrar tarjeta en Meta"
     }
   },
   "handoff": {

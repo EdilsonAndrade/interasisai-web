@@ -104,7 +104,7 @@
         "title": "1. Before you start, have at hand:",
         "facebook": "A personal Facebook account (you sign in to Meta's window with it).",
         "phone": "Your business WhatsApp number, with the phone nearby to receive the code.",
-        "card": "A credit card for Meta to bill conversations started by the business.",
+        "card": "A credit card (optional at first): without it, Meta allows up to 1,000 replies per month.",
         "company": "Your company details (name, tax ID, website or address).",
         "noFacebook": "I don't have Facebook → create an account"
       },
@@ -122,7 +122,26 @@
       },
       "connect": "3. Connect with Meta",
       "inProgress": "Complete the steps in Meta's window. If it didn't open, allow pop-ups in your browser.",
-      "finishing": "Finishing the connection..."
+      "finishing": "Finishing the connection...",
+      "coexistence": {
+        "title": "How to connect your WhatsApp Business app number",
+        "requirement": "The number must be in the WhatsApp Business app (not regular WhatsApp). If you still use regular WhatsApp, install WhatsApp Business on your phone first: it brings your chats along.",
+        "steps": {
+          "connect": "Click \"Connect with Meta\" and sign in with your Facebook account.",
+          "portfolio": "Choose your company's business portfolio (or create one).",
+          "number": "Type your WhatsApp Business number and click Next. The screen asks for SMS at first, which is normal: a QR code shows up next.",
+          "qr": "On your phone, open WhatsApp Business → Settings → Business apps and services → Add partner app and point the camera at the QR code.",
+          "history": "Choose whether to share your chat history (last 6 months) and confirm on your phone.",
+          "finish": "Go back to the computer and click Next until the end. You can add a card later."
+        },
+        "tips": {
+          "title": "Got an error? See the most common causes",
+          "page": "\"Phone number already connected to a Facebook Page\" (#2655123): on your Page, go to Settings → WhatsApp, remove the number and try again. You can link it to the Page again afterwards.",
+          "portfolio": "Locked portfolio or error #3441128: the number is already linked to another portfolio. At business.facebook.com → Settings → WhatsApp accounts, use \"Remove from business portfolio\", refresh to confirm and try again choosing your company's portfolio.",
+          "sms": "If Meta keeps asking for SMS instead of the QR code after Next, don't confirm: close the window and contact support, otherwise the number leaves your phone app."
+        },
+        "keepAlive": "Important: open WhatsApp Business on your phone at least every 14 days, or Meta turns the connection off."
+      }
     },
     "connected": {
       "title": "Official WhatsApp connected!",
@@ -134,7 +153,8 @@
     "quality": {
       "GREEN": "High",
       "YELLOW": "Medium",
-      "RED": "Low"
+      "RED": "Low",
+      "UNKNOWN": "Under review"
     },
     "test": {
       "label": "Send a test message",
@@ -158,6 +178,10 @@
       "connectFailed": "Couldn't finish the connection.",
       "testFailed": "Couldn't send the test message.",
       "generic": "Couldn't complete. Please try again."
+    },
+    "billing": {
+      "notice": "Without a card on Meta, your account can send up to 1,000 replies per month. Replying to customers within 24h of their last message is free; a card removes this limit and is required for the business to start conversations (message templates).",
+      "link": "Add a card on Meta"
     }
   },
   "handoff": {

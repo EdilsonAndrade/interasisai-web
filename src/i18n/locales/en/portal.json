@@ -262,7 +262,15 @@
       "document": "CPF or CNPJ",
       "email": "Billing email",
       "hint": "You'll be taken to Asaas's secure page to pay by card. Billing is monthly and can be canceled here in the portal.",
-      "submit": "Subscribe by card"
+      "submit": "Subscribe by card",
+      "phone": "Phone with area code",
+      "postalCode": "ZIP code (CEP)",
+      "address": "Street address",
+      "addressNumber": "Number",
+      "complement": "Address line 2 (optional)",
+      "province": "Neighborhood",
+      "city": "City",
+      "lookingUp": "Looking up address..."
     },
     "setupFee": {
       "explanation": "Your plan's setup fee is still pending.",
@@ -285,7 +293,13 @@
       "gateway": "The payment service didn't respond. Please try again shortly.",
       "name": "Enter your name or company name.",
       "document": "Enter a CPF (11 digits) or CNPJ (14 digits).",
-      "email": "Enter a valid email."
+      "email": "Enter a valid email.",
+      "phone": "Enter a phone number with area code.",
+      "postalCode": "Enter an 8-digit CEP.",
+      "address": "Enter the street address.",
+      "addressNumber": "Enter the number.",
+      "province": "Enter the neighborhood.",
+      "city": "Enter the city."
     }
   }
 }

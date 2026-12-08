@@ -262,7 +262,15 @@
       "document": "CPF ou CNPJ",
       "email": "E-mail para as cobranças",
       "hint": "Você será levado à página segura do Asaas para pagar com cartão. A cobrança é mensal e pode ser cancelada aqui no portal.",
-      "submit": "Assinar com cartão"
+      "submit": "Assinar com cartão",
+      "phone": "Telefone com DDD",
+      "postalCode": "CEP",
+      "address": "Endereço",
+      "addressNumber": "Número",
+      "complement": "Complemento (opcional)",
+      "province": "Bairro",
+      "city": "Cidade",
+      "lookingUp": "Buscando endereço..."
     },
     "setupFee": {
       "explanation": "A taxa de implantação do seu plano ainda está pendente.",
@@ -285,7 +293,13 @@
       "gateway": "O serviço de pagamento não respondeu. Tente novamente em instantes.",
       "name": "Informe o nome ou a razão social.",
       "document": "Informe um CPF (11 dígitos) ou CNPJ (14 dígitos).",
-      "email": "Informe um e-mail válido."
+      "email": "Informe um e-mail válido.",
+      "phone": "Informe um telefone com DDD.",
+      "postalCode": "Informe um CEP com 8 dígitos.",
+      "address": "Informe o endereço.",
+      "addressNumber": "Informe o número.",
+      "province": "Informe o bairro.",
+      "city": "Informe a cidade."
     }
   }
 }

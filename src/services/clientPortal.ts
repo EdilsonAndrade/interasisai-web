@@ -208,7 +208,18 @@ export type ClientPlan = {
   monthly_conversation_limit: number | null;
 };
 
-export type ClientBillingData = { name: string; cpf_cnpj: string; email: string };
+export type ClientBillingData = {
+  name: string;
+  cpf_cnpj: string;
+  email: string;
+  phone: string | null;
+  postal_code: string | null;
+  address: string | null;
+  address_number: string | null;
+  complement: string | null;
+  province: string | null;
+  city: string | null;
+};
 
 export type ClientSubscription = {
   plan: ClientPlan;
@@ -224,12 +235,37 @@ export type ClientSubscription = {
   billing: ClientBillingData | null;
 };
 
+/** O Asaas exige telefone e endereço completo do cliente para abrir o checkout. */
 export type ClientCheckoutInput = {
   plan_id: string;
   billing_name: string;
   billing_cpf_cnpj: string;
   billing_email: string;
+  billing_phone: string;
+  billing_postal_code: string;
+  billing_address: string;
+  billing_address_number: string;
+  billing_complement: string;
+  billing_province: string;
+  billing_city: string;
 };
+
+export type PostalCodeAddress = { address: string; province: string; city: string };
+
+/** Endereço pelo CEP (ViaCEP). null quando o CEP não existe ou o serviço falha — o cliente digita. */
+export async function lookupPostalCode(postalCode: string): Promise<PostalCodeAddress | null> {
+  const digits = postalCode.replace(/\D/g, "");
+  if (digits.length !== 8) return null;
+  try {
+    const response = await fetch(`https://viacep.com.br/ws/${digits}/json/`);
+    if (!response.ok) return null;
+    const data = (await response.json()) as { erro?: unknown; logradouro?: string; bairro?: string; localidade?: string };
+    if (data.erro) return null;
+    return { address: data.logradouro ?? "", province: data.bairro ?? "", city: data.localidade ?? "" };
+  } catch {
+    return null;
+  }
+}
 
 export function getClientSubscription() {
   return request<ClientSubscription>("/api/portal/client/subscription");

@@ -9,6 +9,8 @@ import {
   getClientSubscription,
   startSetupFeeCheckout,
   startSubscriptionCheckout,
+  lookupPostalCode,
+  type ClientCheckoutInput,
   type ClientPlan,
   type ClientSubscription,
   type PortalResult,
@@ -322,6 +324,49 @@ function Notice({ children }: { children: React.ReactNode }) {
   );
 }
 
+type CheckoutFields = {
+  name: string;
+  document: string;
+  email: string;
+  phone: string;
+  postalCode: string;
+  address: string;
+  addressNumber: string;
+  complement: string;
+  province: string;
+  city: string;
+};
+
+function initialFields(billing: ClientSubscription["billing"]): CheckoutFields {
+  return {
+    name: billing?.name ?? "",
+    document: billing?.cpf_cnpj ?? "",
+    email: billing?.email ?? "",
+    phone: billing?.phone ?? "",
+    postalCode: billing?.postal_code ?? "",
+    address: billing?.address ?? "",
+    addressNumber: billing?.address_number ?? "",
+    complement: billing?.complement ?? "",
+    province: billing?.province ?? "",
+    city: billing?.city ?? "",
+  };
+}
+
+/** Mensagem do primeiro campo inválido, ou null. Espelha a validação do backend. */
+function validateFields(fields: CheckoutFields): string | null {
+  const digits = (value: string) => value.replace(/\D/g, "");
+  if (!fields.name.trim()) return "name";
+  if (![11, 14].includes(digits(fields.document).length)) return "document";
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fields.email.trim())) return "email";
+  if (![10, 11].includes(digits(fields.phone).length)) return "phone";
+  if (digits(fields.postalCode).length !== 8) return "postalCode";
+  if (!fields.address.trim()) return "address";
+  if (!fields.addressNumber.trim()) return "addressNumber";
+  if (!fields.province.trim()) return "province";
+  if (!fields.city.trim()) return "city";
+  return null;
+}
+
 function CheckoutForm({
   subscription,
   plans,
@@ -333,26 +378,74 @@ function CheckoutForm({
   plans: ClientPlan[];
   money: (cents: number) => string;
   busy: boolean;
-  onSubmit: (input: { plan_id: string; billing_name: string; billing_cpf_cnpj: string; billing_email: string }) => void;
+  onSubmit: (input: ClientCheckoutInput) => void;
 }) {
   const t = useTranslations("portal.subscription");
   // O plano atual vem com o preço já ajustado para o cliente (sob medida, quando houver).
   const options = [subscription.plan, ...plans.filter((plan) => plan.id !== subscription.plan.id)];
   const [planId, setPlanId] = useState(subscription.plan.id);
-  const [name, setName] = useState(subscription.billing?.name ?? "");
-  const [document, setDocument] = useState(subscription.billing?.cpf_cnpj ?? "");
-  const [email, setEmail] = useState(subscription.billing?.email ?? "");
+  const [fields, setFields] = useState<CheckoutFields>(() => initialFields(subscription.billing));
+  const [lookingUp, setLookingUp] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const set = (key: keyof CheckoutFields) => (event: { target: { value: string } }) =>
+    setFields((current) => ({ ...current, [key]: event.target.value }));
+
+  /** Preenche rua, bairro e cidade pelo CEP; o cliente pode corrigir depois. */
+  const fillAddress = async () => {
+    if (fields.postalCode.replace(/\D/g, "").length !== 8) return;
+    setLookingUp(true);
+    const found = await lookupPostalCode(fields.postalCode);
+    setLookingUp(false);
+    if (!found) return;
+    setFields((current) => ({
+      ...current,
+      address: found.address || current.address,
+      province: found.province || current.province,
+      city: found.city || current.city,
+    }));
+  };
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    const digits = document.replace(/\D/g, "");
-    if (!name.trim()) return setError(t("errors.name"));
-    if (digits.length !== 11 && digits.length !== 14) return setError(t("errors.document"));
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return setError(t("errors.email"));
+    const invalid = validateFields(fields);
+    if (invalid) {
+      setError(t(`errors.${invalid}`));
+      return;
+    }
     setError(null);
-    onSubmit({ plan_id: planId, billing_name: name.trim(), billing_cpf_cnpj: digits, billing_email: email.trim() });
+    const digits = (value: string) => value.replace(/\D/g, "");
+    onSubmit({
+      plan_id: planId,
+      billing_name: fields.name.trim(),
+      billing_cpf_cnpj: digits(fields.document),
+      billing_email: fields.email.trim(),
+      billing_phone: digits(fields.phone),
+      billing_postal_code: digits(fields.postalCode),
+      billing_address: fields.address.trim(),
+      billing_address_number: fields.addressNumber.trim(),
+      billing_complement: fields.complement.trim(),
+      billing_province: fields.province.trim(),
+      billing_city: fields.city.trim(),
+    });
   };
+
+  const input = (key: keyof CheckoutFields, props: { inputMode?: "numeric" | "tel" | "email"; type?: string; className?: string } = {}) => (
+    <div className={`space-y-1.5 ${props.className ?? ""}`}>
+      <label htmlFor={`billing-${key}`} className="text-sm text-text-body">
+        {t(`checkout.${key}`)}
+      </label>
+      <input
+        id={`billing-${key}`}
+        type={props.type ?? "text"}
+        inputMode={props.inputMode}
+        value={fields[key]}
+        onChange={set(key)}
+        onBlur={key === "postalCode" ? () => void fillAddress() : undefined}
+        className={inputClass}
+      />
+    </div>
+  );
 
   return (
     <form onSubmit={submit} noValidate className="space-y-4 rounded-card border border-brand-primary/30 p-4" aria-label={t("checkout.title")}>
@@ -391,30 +484,24 @@ function CheckoutForm({
       </fieldset>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="space-y-1.5 sm:col-span-2">
-          <label htmlFor="billing-name" className="text-sm text-text-body">{t("checkout.name")}</label>
-          <input id="billing-name" value={name} onChange={(event) => setName(event.target.value)} className={inputClass} />
-        </div>
+        {input("name", { className: "sm:col-span-2" })}
+        {input("document", { inputMode: "numeric" })}
+        {input("email", { type: "email", inputMode: "email" })}
+        {input("phone", { type: "tel", inputMode: "tel" })}
         <div className="space-y-1.5">
-          <label htmlFor="billing-document" className="text-sm text-text-body">{t("checkout.document")}</label>
-          <input
-            id="billing-document"
-            inputMode="numeric"
-            value={document}
-            onChange={(event) => setDocument(event.target.value)}
-            className={inputClass}
-          />
+          {input("postalCode", { inputMode: "numeric" })}
+          {lookingUp && (
+            <p role="status" className="flex items-center gap-1 text-xs text-text-weak">
+              <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
+              {t("checkout.lookingUp")}
+            </p>
+          )}
         </div>
-        <div className="space-y-1.5">
-          <label htmlFor="billing-email" className="text-sm text-text-body">{t("checkout.email")}</label>
-          <input
-            id="billing-email"
-            type="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            className={inputClass}
-          />
-        </div>
+        {input("address", { className: "sm:col-span-2" })}
+        {input("addressNumber")}
+        {input("complement")}
+        {input("province")}
+        {input("city")}
       </div>
 
       <p className="text-xs text-text-weak">{t("checkout.hint")}</p>

@@ -14,6 +14,12 @@ jest.mock("@/services/clientPortal");
 
 const services = clientPortal as jest.Mocked<typeof clientPortal>;
 
+function fill(values: Record<string, string>) {
+  for (const [field, value] of Object.entries(values)) {
+    fireEvent.change(screen.getByLabelText(`portal.subscription.checkout.${field}`), { target: { value } });
+  }
+}
+
 const plan: clientPortal.ClientPlan = {
   id: "essencial",
   name: "Essencial",
@@ -64,17 +70,26 @@ describe("PortalSubscriptionPanel", () => {
     expect(services.startSubscriptionCheckout).not.toHaveBeenCalled();
   });
 
-  it("sends the plan and billing data to the checkout", async () => {
+  it("fills the address from the CEP and sends the billing data to the checkout", async () => {
     services.getClientSubscription.mockResolvedValue({ ok: true, status: 200, data: trial });
+    services.lookupPostalCode.mockResolvedValue({ address: "Avenida Paulista", province: "Bela Vista", city: "São Paulo" });
     services.startSubscriptionCheckout.mockResolvedValue({ ok: false, status: 503, detail: null });
 
     render(<PortalSubscriptionPanel onSessionExpired={jest.fn()} />);
 
-    fireEvent.change(await screen.findByLabelText("portal.subscription.checkout.name"), { target: { value: "Clínica" } });
-    fireEvent.change(screen.getByLabelText("portal.subscription.checkout.document"), {
-      target: { value: "12.345.678/0001-90" },
+    await screen.findByLabelText("portal.subscription.checkout.name");
+    fill({
+      name: "Clínica",
+      document: "12.345.678/0001-90",
+      email: "a@b.com",
+      phone: "(11) 97745-6057",
+      postalCode: "01310-100",
+      addressNumber: "1000",
     });
-    fireEvent.change(screen.getByLabelText("portal.subscription.checkout.email"), { target: { value: "a@b.com" } });
+    fireEvent.blur(screen.getByLabelText("portal.subscription.checkout.postalCode"));
+    await waitFor(() =>
+      expect(screen.getByLabelText("portal.subscription.checkout.city")).toHaveValue("São Paulo"),
+    );
     fireEvent.click(screen.getByRole("button", { name: "portal.subscription.checkout.submit" }));
 
     await waitFor(() =>
@@ -83,6 +98,13 @@ describe("PortalSubscriptionPanel", () => {
         billing_name: "Clínica",
         billing_cpf_cnpj: "12345678000190",
         billing_email: "a@b.com",
+        billing_phone: "11977456057",
+        billing_postal_code: "01310100",
+        billing_address: "Avenida Paulista",
+        billing_address_number: "1000",
+        billing_complement: "",
+        billing_province: "Bela Vista",
+        billing_city: "São Paulo",
       }),
     );
     expect(await screen.findByRole("alert")).toHaveTextContent("portal.subscription.errors.gateway");

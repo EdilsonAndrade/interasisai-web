@@ -108,12 +108,11 @@
   },
   "segments": {
     "label": "Para quem é",
-    "title": "Um agente para cada tipo de atendimento — clínicas em primeiro lugar",
-    "sub": "O Connect não é só para buffet. Ele foi feito para qualquer negócio que vive de responder rápido, informar o valor certo e agendar — nesta ordem de prioridade:",
-    "tryDemo": "Experimentar agora",
+    "title": "Para quem é o Connect",
+    "sub": "Para qualquer empresa que atende pelo WhatsApp e/ou pelo site — com prioridade para clínicas médicas, nesta ordem:",
     "talkWhatsApp": "Falar no WhatsApp",
     "items": [
-      { "id": "clinic", "num": "01 — Prioridade", "title": "Clínicas médicas", "text": "Responde sobre especialidades, médicos, convênios aceitos, valor da consulta particular, preparo de exames e horários livres — e agenda a consulta direto na agenda, sem a recepção parar o que está fazendo." },
+      { "id": "clinic", "num": "01", "title": "Clínicas médicas", "text": "Responde sobre especialidades, médicos, convênios aceitos, valor da consulta particular, preparo de exames e horários livres — e agenda a consulta direto na agenda, sem a recepção parar o que está fazendo." },
       { "id": "hotel", "num": "02", "title": "Hotéis", "text": "Informa diárias, tipos de quarto, café da manhã, estacionamento, check-in/check-out e disponibilidade — e conduz o hóspede até a reserva, inclusive de madrugada e em feriado." },
       { "id": "inn", "num": "03", "title": "Pousadas", "text": "Atende quem está planejando a viagem no fim de semana: valores por período, o que está incluso, passeios, regras para pets e reserva de datas — sem depender só do dono no celular." },
       { "id": "school", "num": "04", "title": "Escolas", "text": "Tira dúvidas de pais e responsáveis sobre mensalidades, turmas e idades, documentos para matrícula, horários e calendário — e agenda a visita à escola." },
@@ -121,8 +120,8 @@
       { "id": "other", "num": "+", "title": "Outro segmento?", "text": "Se o seu negócio recebe as mesmas perguntas todos os dias no WhatsApp e trabalha com agenda, o Connect se adapta aos seus documentos. Fale com a gente na demonstração." }
     ],
     "footer": "E para <b>qualquer empresa que atende pelo WhatsApp e/ou pelo site</b>: os segmentos acima são onde o Connect tem mais força hoje — não são um limite. Se a sua empresa responde perguntas repetidas e agenda atendimentos, a base é montada com os seus documentos.",
-    "moreDemos": "Também tem demonstração para:",
-    "moreDemoLabels": { "imob": "Imobiliária", "rh": "RH", "estacio": "Faculdade" }
+    "moreDemos": "Veja a demonstração para:",
+    "moreDemoLabels": { "clinica": "Clínica", "escola": "Escola", "buffet": "Buffet", "imob": "Imobiliária", "rh": "RH", "estacio": "Faculdade" }
   },
   "pains": {
     "label": "O problema",

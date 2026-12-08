@@ -108,12 +108,11 @@
   },
   "segments": {
     "label": "Who it's for",
-    "title": "An agent for every kind of customer service — clinics first",
-    "sub": "Connect isn't just for event venues. It was made for any business that depends on replying fast, giving the right price and booking — in this order of priority:",
-    "tryDemo": "Try it now",
+    "title": "Who Connect is for",
+    "sub": "For any business that serves customers on WhatsApp and/or its website — with priority for medical clinics, in this order:",
     "talkWhatsApp": "Chat on WhatsApp",
     "items": [
-      { "id": "clinic", "num": "01 — Priority", "title": "Medical clinics", "text": "Answers about specialties, doctors, accepted health plans, private appointment prices, exam preparation and open slots — and books the appointment straight into the calendar, without the front desk stopping what they're doing." },
+      { "id": "clinic", "num": "01", "title": "Medical clinics", "text": "Answers about specialties, doctors, accepted health plans, private appointment prices, exam preparation and open slots — and books the appointment straight into the calendar, without the front desk stopping what they're doing." },
       { "id": "hotel", "num": "02", "title": "Hotels", "text": "Shares nightly rates, room types, breakfast, parking, check-in/check-out and availability — and guides the guest to the reservation, even late at night and on holidays." },
       { "id": "inn", "num": "03", "title": "Inns", "text": "Serves people planning a weekend trip: rates per period, what's included, tours, pet rules and date reservations — without depending only on the owner's phone." },
       { "id": "school", "num": "04", "title": "Schools", "text": "Answers parents' and guardians' questions about tuition, classes and ages, enrollment documents, schedules and the calendar — and books a school visit." },
@@ -121,8 +120,8 @@
       { "id": "other", "num": "+", "title": "Another industry?", "text": "If your business gets the same questions every day on WhatsApp and works with appointments, Connect adapts to your documents. Talk to us in the demo." }
     ],
     "footer": "And for <b>any business that serves customers on WhatsApp and/or its website</b>: the industries above are where Connect is strongest today — they're not a limit. If your company answers repeated questions and books appointments, the knowledge base is built from your documents.",
-    "moreDemos": "There are also demos for:",
-    "moreDemoLabels": { "imob": "Real estate", "rh": "HR", "estacio": "University" }
+    "moreDemos": "See the demo for:",
+    "moreDemoLabels": { "clinica": "Clinic", "escola": "School", "buffet": "Event venue", "imob": "Real estate", "rh": "HR", "estacio": "University" }
   },
   "pains": {
     "label": "The problem",

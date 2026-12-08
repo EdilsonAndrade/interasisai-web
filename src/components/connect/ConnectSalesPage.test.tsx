@@ -59,11 +59,14 @@ describe("ConnectSalesPage", () => {
     expect(within(custom).getByRole("link", { name: "Pedir proposta no WhatsApp" })).toBeInTheDocument();
   });
 
-  it("links segments with a live demo to /demo and the others to WhatsApp", () => {
+  it("sends every segment card to WhatsApp and lists the live demos below", () => {
     render(<ConnectSalesPage />);
 
-    const demoLinks = screen.getAllByRole("link", { name: "Experimentar agora →" }).map((link) => link.getAttribute("href"));
-    expect(demoLinks).toEqual(["/pt-BR/demo/clinica", "/pt-BR/demo/escola", "/pt-BR/demo/buffet"]);
+    expect(screen.queryByRole("link", { name: "Experimentar agora →" })).not.toBeInTheDocument();
+    const segmentLinks = screen.getAllByRole("link", { name: "Falar no WhatsApp →" });
+    expect(segmentLinks).toHaveLength(6);
+    segmentLinks.forEach((link) => expect(link.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/5511977456057/));
+    expect(screen.getByRole("link", { name: "Clínica" })).toHaveAttribute("href", "/pt-BR/demo/clinica");
     expect(screen.getByRole("link", { name: "Testar a IA ao vivo" })).toHaveAttribute("href", "/pt-BR/demo/clinica");
     expect(screen.getByRole("link", { name: "Imobiliária" })).toHaveAttribute("href", "/pt-BR/demo/imob");
   });

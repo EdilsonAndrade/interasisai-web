@@ -8,9 +8,8 @@ import ConnectPlanCalculator from "./ConnectPlanCalculator";
 import { CONNECT_PLANS, formatBrl, whatsappLink } from "./connectPlans";
 import { renderRichText } from "./renderRichText";
 
-// Segmentos da página que têm demo ao vivo em /[locale]/demo/<slug> (src/lib/demoTenants.ts).
-const SEGMENT_DEMO_SLUGS: Record<string, string> = { clinic: "clinica", school: "escola", buffet: "buffet" };
-const EXTRA_DEMO_SLUGS = ["imob", "rh", "estacio"] as const;
+// Demos ao vivo em /[locale]/demo/<slug> (src/lib/demoTenants.ts), listadas abaixo dos segmentos.
+const DEMO_SLUGS = ["clinica", "escola", "buffet", "imob", "rh", "estacio"] as const;
 const LIVE_DEMO_SLUG = "clinica";
 const NAV_ITEMS = [
   { id: "demonstracao", key: "demo" },
@@ -214,30 +213,21 @@ export default function ConnectSalesPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading label={t("segments.label")} title={t("segments.title")} sub={t("segments.sub")} />
           <div className="mt-9 grid gap-4 md:grid-cols-3">
-            {segments.map((segment) => {
-              const slug = SEGMENT_DEMO_SLUGS[segment.id];
-              return (
-                <article key={segment.id} className="flex flex-col rounded-card border border-border-subtle bg-surface-base p-6">
-                  <span className="text-sm font-extrabold tracking-[0.1em] text-brand-primary">{segment.num}</span>
-                  <h3 className="mb-2 mt-3 text-lg font-bold text-text-strong">{segment.title}</h3>
-                  <p className="flex-1 text-sm text-text-body">{segment.text}</p>
-                  {slug ? (
-                    <Link href={demoHref(slug)} className="mt-5 text-sm font-bold text-brand-primary hover:underline">
-                      {t("segments.tryDemo")} →
-                    </Link>
-                  ) : (
-                    <a href={testLink} target="_blank" rel="noopener noreferrer" className="mt-5 text-sm font-bold text-brand-primary hover:underline">
-                      {t("segments.talkWhatsApp")} →
-                    </a>
-                  )}
-                </article>
-              );
-            })}
+            {segments.map((segment) => (
+              <article key={segment.id} className="flex flex-col rounded-card border border-border-subtle bg-surface-base p-6">
+                <span className="text-sm font-extrabold tracking-[0.1em] text-brand-primary">{segment.num}</span>
+                <h3 className="mb-2 mt-3 text-lg font-bold text-text-strong">{segment.title}</h3>
+                <p className="flex-1 text-sm text-text-body">{segment.text}</p>
+                <a href={testLink} target="_blank" rel="noopener noreferrer" className="mt-5 text-sm font-bold text-brand-primary hover:underline">
+                  {t("segments.talkWhatsApp")} →
+                </a>
+              </article>
+            ))}
           </div>
           <p className="mt-6 max-w-2xl text-text-body">{t.rich("segments.footer", { b: bold })}</p>
           <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-text-body">
             {t("segments.moreDemos")}
-            {EXTRA_DEMO_SLUGS.map((slug) => (
+            {DEMO_SLUGS.map((slug) => (
               <Link
                 key={slug}
                 href={demoHref(slug)}

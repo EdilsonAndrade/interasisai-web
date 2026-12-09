@@ -7,6 +7,11 @@ jest.mock("@/hooks/useLanguageSwitch", () => ({
   }),
 }));
 
+const mockPathname = jest.fn(() => "/pt-BR");
+jest.mock("next/navigation", () => ({
+  usePathname: () => mockPathname(),
+}));
+
 jest.mock("next-intl", () => ({
   useLocale: () => "pt-BR",
   useTranslations: () => (key: string) => key,
@@ -24,6 +29,13 @@ jest.mock("@/context/ChatContext", () => ({
 }));
 
 describe("Header", () => {
+  it("is hidden on the InterasisAI Connect page, which has its own fixed menu", () => {
+    mockPathname.mockReturnValueOnce("/pt-BR/interasisai-connect");
+    const { container } = render(<Header />);
+
+    expect(container).toBeEmptyDOMElement();
+  });
+
   it("renders brand logo with single accessible name, navigation and primary CTA", () => {
     render(<Header />);
 

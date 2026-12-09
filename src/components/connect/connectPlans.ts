@@ -57,35 +57,6 @@ export const CONNECT_CUSTOM_OFFER = {
   projectFromCents: 800000,
 };
 
-export type ConnectNeed = "answers" | "schedule" | "activeSchedule" | "integration";
-
-export type PlanRecommendation = {
-  planId: ConnectPlanId | "custom";
-  reason:
-    | "essential"
-    | "professionalSchedule"
-    | "professionalVolume"
-    | "activeSchedule"
-    | "activeVolume"
-    | "customIntegration"
-    | "customVolume";
-};
-
-function limitOf(id: ConnectPlanId): number {
-  return CONNECT_PLANS.find((plan) => plan.id === id)?.monthlyConversationLimit ?? Infinity;
-}
-
-/** Recomenda pelo que a IA precisa fazer e pelo volume; integração completa ou volume acima do maior plano → sob medida. */
-export function recommendPlan(conversationsPerMonth: number, need: ConnectNeed): PlanRecommendation {
-  if (need === "integration") return { planId: "custom", reason: "customIntegration" };
-  if (conversationsPerMonth > limitOf("active")) return { planId: "custom", reason: "customVolume" };
-  if (need === "activeSchedule") return { planId: "active", reason: "activeSchedule" };
-  if (conversationsPerMonth > limitOf("professional")) return { planId: "active", reason: "activeVolume" };
-  if (need === "schedule") return { planId: "professional", reason: "professionalSchedule" };
-  if (conversationsPerMonth > limitOf("essential")) return { planId: "professional", reason: "professionalVolume" };
-  return { planId: "essential", reason: "essential" };
-}
-
 export function formatBrl(cents: number): string {
   return new Intl.NumberFormat("pt-BR", {
     style: "currency",

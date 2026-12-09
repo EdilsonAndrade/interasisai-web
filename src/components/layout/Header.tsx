@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, Moon, Sun, X } from "lucide-react";
 
 import { useLocale, useTranslations } from "next-intl";
@@ -9,7 +10,11 @@ import BrandLogo from "@/components/ui/BrandLogo";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 import { useChat } from "@/context/ChatContext";
 
+// Páginas com menu próprio, fixo no topo: o cabeçalho do site fica oculto nelas.
+const PAGES_WITH_OWN_MENU = ["/interasisai-connect"];
+
 export default function Header() {
+  const pathname = usePathname();
   const t = useTranslations("common");
   const locale = useLocale();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -33,6 +38,8 @@ export default function Header() {
     open();
     closeMenu();
   };
+
+  if (PAGES_WITH_OWN_MENU.some((page) => pathname?.endsWith(page))) return null;
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-deep/80 backdrop-blur-md">

@@ -2,7 +2,6 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import type { ReactNode } from "react";
 import messages from "@/i18n/locales/pt-BR/connect.json";
 import ConnectSalesPage from "./ConnectSalesPage";
-import { recommendPlan } from "./connectPlans";
 
 type Tree = { [key: string]: unknown };
 
@@ -76,32 +75,37 @@ describe("ConnectSalesPage", () => {
     expect(within(custom).getByRole("link", { name: "Falar no WhatsApp" })).toHaveAttribute("href", "https://wa.me/5511977456057");
   });
 
-  it("sends every segment card to WhatsApp and lists the live demos below", () => {
-    render(<ConnectSalesPage />);
+  it("sends every segment card to WhatsApp and offers every live demo in the demo section", () => {
+    const { container } = render(<ConnectSalesPage />);
 
-    expect(screen.queryByRole("link", { name: "Experimentar agora →" })).not.toBeInTheDocument();
     const segmentLinks = screen.getAllByRole("link", { name: "Falar no WhatsApp →" });
     expect(segmentLinks).toHaveLength(6);
     segmentLinks.forEach((link) => expect(link.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/5511977456057/));
-    expect(screen.getByRole("link", { name: "Clínica" })).toHaveAttribute("href", "/pt-BR/demo/clinica");
-    expect(screen.getByRole("link", { name: "Testar a IA ao vivo" })).toHaveAttribute("href", "/pt-BR/demo/clinica");
-    expect(screen.getByRole("link", { name: "Imobiliária" })).toHaveAttribute("href", "/pt-BR/demo/imob");
+
+    const live = container.querySelector("#teste-ao-vivo") as HTMLElement;
+    expect(within(live).getAllByRole("link")).toHaveLength(6);
+    expect(within(live).getByRole("link", { name: "Clínica" })).toHaveAttribute("href", "/pt-BR/demo/clinica");
+    expect(within(live).getByRole("link", { name: "Escola" })).toHaveAttribute("href", "/pt-BR/demo/escola");
+    expect(within(live).getByRole("link", { name: "Imobiliária" })).toHaveAttribute("href", "/pt-BR/demo/imob");
   });
 
-  it("recommends a plan from the calculator inputs", () => {
+  it("keeps the page lean: one 4-step block, no calculator and at most 5 FAQ items", () => {
+    const { container } = render(<ConnectSalesPage />);
+
+    const how = container.querySelector("#como-funciona") as HTMLElement;
+    expect(within(how).getAllByRole("heading", { level: 3 })).toHaveLength(4);
+    expect(screen.queryByText("Como começar")).not.toBeInTheDocument();
+    expect(container.querySelector("#calculadora")).toBeNull();
+    expect(screen.queryByRole("slider")).not.toBeInTheDocument();
+    expect(container.querySelectorAll("#perguntas details").length).toBeLessThanOrEqual(5);
+  });
+
+  it("shows its own fixed menu with the page sections and a WhatsApp button", () => {
     render(<ConnectSalesPage />);
-    const result = screen.getByText("Plano recomendado").parentElement as HTMLElement;
-    expect(within(result).getByText("Essencial")).toBeInTheDocument();
 
-    const need = screen.getByLabelText("O que a IA precisa fazer?");
-    fireEvent.change(need, { target: { value: "schedule" } });
-    expect(within(result).getByText("Profissional")).toBeInTheDocument();
-
-    fireEvent.change(need, { target: { value: "activeSchedule" } });
-    expect(within(result).getByText("Gestão Ativa")).toBeInTheDocument();
-
-    fireEvent.change(screen.getByRole("slider"), { target: { value: "2000" } });
-    expect(within(result).getByText("Sob medida")).toBeInTheDocument();
+    const nav = screen.getByRole("navigation", { name: "Seções da página" });
+    expect(within(nav).getByRole("link", { name: "Planos" })).toHaveAttribute("href", "#planos");
+    expect(nav.closest(".sticky")).not.toBeNull();
   });
 
   it("switches the demo between the regular chatbot and Connect", () => {
@@ -111,19 +115,5 @@ describe("ConnectSalesPage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Chatbot comum" }));
     expect(screen.getByText("Paciente sem resposta — e sem consulta marcada")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Chatbot comum" })).toHaveAttribute("aria-pressed", "true");
-  });
-});
-
-describe("recommendPlan", () => {
-  it.each([
-    [200, "answers", "essential", "essential"],
-    [301, "answers", "professional", "professionalVolume"],
-    [100, "schedule", "professional", "professionalSchedule"],
-    [501, "schedule", "active", "activeVolume"],
-    [100, "activeSchedule", "active", "activeSchedule"],
-    [1501, "answers", "custom", "customVolume"],
-    [100, "integration", "custom", "customIntegration"],
-  ] as const)("volume %i needing %s → %s", (volume, need, planId, reason) => {
-    expect(recommendPlan(volume, need)).toEqual({ planId, reason });
   });
 });

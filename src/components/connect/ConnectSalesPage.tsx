@@ -1,16 +1,15 @@
 import Image from "next/image";
+import BrandLogo from "@/components/ui/BrandLogo";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { ChatBubble, type ChatMessage } from "./ChatBubble";
 import ConnectDemoToggle from "./ConnectDemoToggle";
-import ConnectPlanCalculator from "./ConnectPlanCalculator";
 import { CONNECT_CUSTOM_OFFER, CONNECT_PLANS, formatBrl, whatsappLink } from "./connectPlans";
 import { renderRichText } from "./renderRichText";
 
-// Demos ao vivo em /[locale]/demo/<slug> (src/lib/demoTenants.ts), listadas abaixo dos segmentos.
+// Demos ao vivo em /[locale]/demo/<slug> (src/lib/demoTenants.ts), oferecidas na seção de demonstração.
 const DEMO_SLUGS = ["clinica", "escola", "buffet", "imob", "rh", "estacio"] as const;
-const LIVE_DEMO_SLUG = "clinica";
 const NAV_ITEMS = [
   { id: "demonstracao", key: "demo" },
   { id: "segmentos", key: "segments" },
@@ -63,7 +62,6 @@ export default function ConnectSalesPage() {
   const segments = t.raw("segments.items") as Segment[];
   const pains = t.raw("pains.items") as Numbered[];
   const howSteps = t.raw("how.steps") as TitledText[];
-  const startSteps = t.raw("steps.items") as TitledText[];
   const compareRows = t.raw("compare.rows") as { criterion: string; common: string; connect: string }[];
   const planRules = t.raw("plans.rules") as string[];
   const faq = t.raw("faq.items") as { question: string; answer: string }[];
@@ -71,16 +69,17 @@ export default function ConnectSalesPage() {
 
   return (
     <div className="pb-20">
-      {/* HERO */}
-      <section className="bg-[radial-gradient(900px_480px_at_85%_-10%,rgb(var(--color-brand-primary)/0.14),transparent_60%)] pb-16 pt-10 sm:pt-14">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <nav aria-label={t("nav.ariaLabel")} className="-mx-4 mb-10 overflow-x-auto px-4">
-            <ul className="flex w-max gap-2">
+      {/* MENU DA PÁGINA — fixo no topo; o cabeçalho do site fica oculto nesta rota */}
+      <div className="sticky top-0 z-50 border-b border-border-subtle bg-surface-page/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
+          <BrandLogo variant="header" href={`/${locale}`} className="hidden shrink-0 sm:inline-flex" />
+          <nav aria-label={t("nav.ariaLabel")} className="-mx-1 min-w-0 flex-1 overflow-x-auto px-1">
+            <ul className="flex w-max gap-1.5">
               {NAV_ITEMS.map((item) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className="inline-flex min-h-[40px] items-center rounded-full border border-border-subtle bg-surface-base px-4 text-sm font-semibold text-text-body hover:border-brand-primary hover:text-brand-primary"
+                    className="inline-flex min-h-[36px] items-center rounded-full px-3 text-sm font-semibold text-text-body hover:bg-surface-subtle hover:text-brand-primary"
                   >
                     {t(`nav.${item.key}`)}
                   </a>
@@ -88,7 +87,20 @@ export default function ConnectSalesPage() {
               ))}
             </ul>
           </nav>
+          <a
+            href={testLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[40px] shrink-0 items-center rounded-full bg-brand-primary px-4 text-sm font-bold text-text-inverse hover:bg-brand-primary-hover"
+          >
+            {t("nav.cta")}
+          </a>
+        </div>
+      </div>
 
+      {/* HERO */}
+      <section className="bg-[radial-gradient(900px_480px_at_85%_-10%,rgb(var(--color-brand-primary)/0.14),transparent_60%)] pb-16 pt-10 sm:pt-14">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface-base px-4 py-2 text-sm font-bold text-text-body">
@@ -112,7 +124,6 @@ export default function ConnectSalesPage() {
                 </ul>
               </div>
 
-              <p className="mt-5 max-w-xl text-text-strong">{t.rich("hero.outcome", { b: bold })}</p>
               <ul aria-label={t("hero.guaranteesAriaLabel")} className="mt-4 flex max-w-xl flex-wrap gap-2">
                 {(t.raw("hero.guarantees") as string[]).map((item) => (
                   <li key={item} className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface-subtle px-3 py-1.5 text-sm font-bold text-text-strong">
@@ -122,7 +133,7 @@ export default function ConnectSalesPage() {
                 ))}
               </ul>
 
-              <div className="my-7 flex flex-wrap gap-3">
+              <div className="mt-7 flex flex-wrap gap-3">
                 <a href={testLink} target="_blank" rel="noopener noreferrer" className={primaryButton}>
                   {t("hero.ctaTest")}
                 </a>
@@ -133,15 +144,6 @@ export default function ConnectSalesPage() {
                   {t("hero.ctaDemo")}
                 </a>
               </div>
-              <p className="max-w-xl text-sm text-text-body">{t("hero.note")}</p>
-              <ul className="mt-5 grid gap-2.5">
-                {(t.raw("hero.points") as string[]).map((point) => (
-                  <li key={point} className="flex items-start gap-2.5 text-sm font-semibold text-text-strong">
-                    <Check />
-                    {point}
-                  </li>
-                ))}
-              </ul>
             </div>
 
             <div>
@@ -197,13 +199,23 @@ export default function ConnectSalesPage() {
                   {renderRichText(paragraph)}
                 </p>
               ))}
-              <div className="mt-6 rounded-card border border-brand-primary/30 bg-brand-primary-soft/40 p-5">
-                <p className="text-sm text-text-strong">{t("demo.tryLiveHint")}</p>
-                <Link href={demoHref(LIVE_DEMO_SLUG)} className={`${primaryButton} mt-4`}>
-                  {t("demo.tryLive")}
-                </Link>
-              </div>
             </div>
+          </div>
+          <div id="teste-ao-vivo" className="mt-10 rounded-card border border-brand-primary/30 bg-brand-primary-soft/40 p-6">
+            <h3 className="text-lg font-bold text-text-strong">{t("demo.liveTitle")}</h3>
+            <p className="mt-1 text-sm text-text-body">{t("demo.liveHint")}</p>
+            <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+              {DEMO_SLUGS.map((slug) => (
+                <li key={slug}>
+                  <Link
+                    href={demoHref(slug)}
+                    className="flex min-h-[48px] items-center justify-center rounded-full border border-brand-primary/40 bg-surface-base px-4 text-sm font-bold text-brand-primary hover:border-brand-primary hover:bg-brand-primary hover:text-text-inverse"
+                  >
+                    {t(`demo.liveOptions.${slug}`)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -225,18 +237,6 @@ export default function ConnectSalesPage() {
             ))}
           </div>
           <p className="mt-6 max-w-2xl text-text-body">{t.rich("segments.footer", { b: bold })}</p>
-          <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-text-body">
-            {t("segments.moreDemos")}
-            {DEMO_SLUGS.map((slug) => (
-              <Link
-                key={slug}
-                href={demoHref(slug)}
-                className="rounded-full border border-border-subtle px-3 py-1 font-semibold text-brand-primary hover:border-brand-primary"
-              >
-                {t(`segments.moreDemoLabels.${slug}`)}
-              </Link>
-            ))}
-          </p>
         </div>
       </section>
 
@@ -270,10 +270,6 @@ export default function ConnectSalesPage() {
                 <p className="text-sm text-white/80">{step.text}</p>
               </div>
             ))}
-          </div>
-          <div className="mt-7 flex items-start gap-3 rounded-2xl border border-white/15 bg-white/10 p-5">
-            <span aria-hidden="true" className="text-xl">🛡️</span>
-            <p className="text-white/90 [&_strong]:text-white">{t.rich("how.note", { b: (chunks) => <strong className="font-bold">{chunks}</strong> })}</p>
           </div>
         </div>
       </section>
@@ -322,25 +318,6 @@ export default function ConnectSalesPage() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* COMO COMEÇAR + CALCULADORA */}
-      <section className="pt-14">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading label={t("steps.label")} title={t("steps.title")} />
-          <ol className="mt-9 grid gap-4 lg:grid-cols-4">
-            {startSteps.map((step, index) => (
-              <li key={step.title} className="rounded-card border border-border-subtle bg-surface-base p-6">
-                <span aria-hidden="true" className="mb-3 block text-2xl font-extrabold text-brand-primary/40">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mb-2 font-bold text-text-strong">{step.title}</h3>
-                <p className="text-sm text-text-body">{renderRichText(step.text)}</p>
-              </li>
-            ))}
-          </ol>
-          <ConnectPlanCalculator />
         </div>
       </section>
 

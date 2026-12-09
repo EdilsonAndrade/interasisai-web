@@ -14,8 +14,10 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { WhatsAppTemplatesManager } from "@/components/whatsapp-templates/WhatsAppTemplatesManager";
 import { useClientWhatsAppOfficial } from "@/hooks/useClientWhatsAppOfficial";
 import type { WhatsAppOnboardingType } from "@/services/clientPortal";
+import { portalTemplatesApi } from "@/services/whatsappTemplates";
 
 const FACEBOOK_SIGNUP_URL = "https://www.facebook.com/r.php";
 const ONBOARDING_OPTIONS: WhatsAppOnboardingType[] = ["coexistence", "cloud_api"];
@@ -213,6 +215,11 @@ export function PortalOfficialWhatsAppPanel({
               {t("disconnect.button")}
             </button>
           )}
+
+          {/* EDI-140: templates para mensagens fora da janela de 24h (lembretes, confirmações). */}
+          <div className="border-t border-border-subtle pt-6">
+            <WhatsAppTemplatesManager api={portalTemplatesApi} onSessionExpired={onSessionExpired} />
+          </div>
         </div>
       )}
 

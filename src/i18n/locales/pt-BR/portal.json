@@ -301,5 +301,61 @@
       "province": "Informe o bairro.",
       "city": "Informe a cidade."
     }
+  },
+  "templates": {
+    "title": "Templates de mensagem",
+    "subtitle": "Mensagens pré-aprovadas pela Meta para falar com o cliente fora da janela de 24h, como lembretes e confirmações de consulta.",
+    "cost": "A Meta cobra cada mensagem enviada por template no cartão da sua empresa, à parte da mensalidade da InterasisAI. A aprovação costuma levar de minutos a algumas horas.",
+    "loading": "Carregando templates…",
+    "refresh": "Atualizar",
+    "new": "Novo template",
+    "empty": "Nenhum template ainda. Comece por um modelo sugerido.",
+    "notSynced": "A Meta não respondeu agora: mostrando a última lista salva.",
+    "rejectedReason": "Motivo da rejeição",
+    "delete": "Apagar",
+    "deleting": "Apagando…",
+    "confirmDelete": "Apagar este template na Meta? Ele deixa de poder ser enviado.",
+    "status": {
+      "APPROVED": "Aprovado",
+      "PENDING": "Em análise",
+      "REJECTED": "Rejeitado",
+      "PAUSED": "Pausado",
+      "DISABLED": "Desativado"
+    },
+    "categories": {
+      "UTILITY": "Utilidade (confirmações, lembretes)",
+      "MARKETING": "Marketing (ofertas, promoções)"
+    },
+    "languages": {
+      "pt_BR": "Português (BR)",
+      "en_US": "Inglês (EUA)",
+      "es": "Espanhol"
+    },
+    "form": {
+      "title": "Novo template",
+      "suggestion": "Começar de um modelo",
+      "blank": "Em branco",
+      "name": "Nome",
+      "nameHint": "Só letras minúsculas, números e _.",
+      "language": "Idioma",
+      "category": "Categoria",
+      "body": "Texto da mensagem",
+      "bodyHint": "Use '{{1}}', '{{2}}'… para as partes que mudam (nome, data, horário).",
+      "examples": "Exemplo de cada variável (obrigatório para a Meta aprovar)",
+      "example": "Exemplo da variável",
+      "missingExamples": "Preencha um exemplo para cada variável.",
+      "buttons": "Botões de resposta rápida (até 3)",
+      "buttonText": "Texto do botão",
+      "addButton": "Adicionar botão",
+      "removeButton": "Remover botão",
+      "submit": "Enviar para aprovação",
+      "submitting": "Enviando…",
+      "cancel": "Cancelar"
+    },
+    "errors": {
+      "generic": "Não foi possível concluir. Tente novamente.",
+      "notConnected": "Conecte o WhatsApp Oficial para gerenciar templates.",
+      "unavailable": "A Meta não respondeu. Tente novamente em instantes."
+    }
   }
 }

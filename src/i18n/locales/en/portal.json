@@ -301,5 +301,61 @@
       "province": "Enter the neighborhood.",
       "city": "Enter the city."
     }
+  },
+  "templates": {
+    "title": "Message templates",
+    "subtitle": "Messages pre-approved by Meta to reach customers outside the 24-hour window, such as reminders and appointment confirmations.",
+    "cost": "Meta charges each template message to your company's card, separately from the InterasisAI fee. Approval usually takes from minutes to a few hours.",
+    "loading": "Loading templates…",
+    "refresh": "Refresh",
+    "new": "New template",
+    "empty": "No templates yet. Start from a suggested model.",
+    "notSynced": "Meta didn't respond right now: showing the last saved list.",
+    "rejectedReason": "Rejection reason",
+    "delete": "Delete",
+    "deleting": "Deleting…",
+    "confirmDelete": "Delete this template at Meta? It can no longer be sent.",
+    "status": {
+      "APPROVED": "Approved",
+      "PENDING": "In review",
+      "REJECTED": "Rejected",
+      "PAUSED": "Paused",
+      "DISABLED": "Disabled"
+    },
+    "categories": {
+      "UTILITY": "Utility (confirmations, reminders)",
+      "MARKETING": "Marketing (offers, promotions)"
+    },
+    "languages": {
+      "pt_BR": "Portuguese (BR)",
+      "en_US": "English (US)",
+      "es": "Spanish"
+    },
+    "form": {
+      "title": "New template",
+      "suggestion": "Start from a model",
+      "blank": "Blank",
+      "name": "Name",
+      "nameHint": "Lowercase letters, numbers and _ only.",
+      "language": "Language",
+      "category": "Category",
+      "body": "Message text",
+      "bodyHint": "Use '{{1}}', '{{2}}'… for the parts that change (name, date, time).",
+      "examples": "Example for each variable (required for Meta approval)",
+      "example": "Variable example",
+      "missingExamples": "Fill in an example for each variable.",
+      "buttons": "Quick reply buttons (up to 3)",
+      "buttonText": "Button text",
+      "addButton": "Add button",
+      "removeButton": "Remove button",
+      "submit": "Submit for approval",
+      "submitting": "Submitting…",
+      "cancel": "Cancel"
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "notConnected": "Connect the Official WhatsApp to manage templates.",
+      "unavailable": "Meta didn't respond. Please try again shortly."
+    }
   }
 }

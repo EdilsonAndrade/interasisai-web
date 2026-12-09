@@ -19,6 +19,8 @@ const PORTAL_ROUTES: Record<string, readonly string[]> = {
     "client/whatsapp-qr/qrcode",
     "client/whatsapp-official/config",
     "client/whatsapp-official/status",
+    "client/whatsapp-official/templates",
+    "client/whatsapp-official/template-suggestions",
     "client/conversation-settings",
     "client/subscription",
     "client/plans",
@@ -31,6 +33,7 @@ const PORTAL_ROUTES: Record<string, readonly string[]> = {
     "client/whatsapp-qr/logout",
     "client/whatsapp-official/connect",
     "client/whatsapp-official/test-message",
+    "client/whatsapp-official/templates",
     "client/subscription/checkout",
     "client/subscription/setup-fee/checkout",
     "client/subscription/cancel",
@@ -39,8 +42,16 @@ const PORTAL_ROUTES: Record<string, readonly string[]> = {
   DELETE: ["client/whatsapp-official"],
 };
 
+/** Rotas com parâmetro no caminho, por método (o parâmetro é validado pelo padrão). */
+const PORTAL_ROUTE_PATTERNS: Record<string, readonly RegExp[]> = {
+  // EDI-140: nome do template no padrão da Meta.
+  DELETE: [/^client\/whatsapp-official\/templates\/[a-z0-9_]{1,512}$/],
+};
+
 export function isAllowedPortalRoute(method: string, path: string): boolean {
-  return PORTAL_ROUTES[method.toUpperCase()]?.includes(path) ?? false;
+  const upper = method.toUpperCase();
+  if (PORTAL_ROUTES[upper]?.includes(path)) return true;
+  return PORTAL_ROUTE_PATTERNS[upper]?.some((pattern) => pattern.test(path)) ?? false;
 }
 
 /** Rotas que respondem com um token novo — o proxy troca o cookie e não repassa o token. */

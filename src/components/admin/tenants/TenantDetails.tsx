@@ -17,6 +17,7 @@ import { TenantConversationControlCard } from "./TenantConversationControlCard";
 import { TenantPortalSettingsCard } from "./TenantPortalSettingsCard";
 import { TenantSubscriptionCard } from "@/components/admin/billing/TenantSubscriptionCard";
 import { TenantUsersCard } from "./TenantUsersCard";
+import { TenantWhatsAppTemplatesCard } from "./TenantWhatsAppTemplatesCard";
 
 type TenantDetailsProps = {
   tenant: Tenant;
@@ -181,6 +182,7 @@ export function TenantDetails({
       {active && <TenantSubscriptionCard key={`subscription-${tenant.id}`} tenantId={tenant.id} />}
       {active && <TenantPortalSettingsCard key={`portal-${tenant.id}`} tenantId={tenant.id} />}
       {active && <TenantConversationControlCard key={`conv-${tenant.id}`} tenantId={tenant.id} />}
+      {active && <TenantWhatsAppTemplatesCard key={`templates-${tenant.id}`} tenantId={tenant.id} />}
       {active && <TenantSnippet tenant={tenant} />}
     </article>
   );

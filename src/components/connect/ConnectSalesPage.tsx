@@ -308,11 +308,11 @@ export default function ConnectSalesPage() {
               <div role="row" key={row.criterion} className="grid border-t border-border-subtle first:border-t-0 md:grid-cols-[1.1fr_1fr_1fr]">
                 <div role="rowheader" className="px-5 py-3 text-sm font-extrabold text-text-strong md:py-4">{row.criterion}</div>
                 <div role="cell" className="bg-red-500/5 px-5 py-3 text-sm text-text-body md:py-4">
-                  <span className="font-bold text-red-600 dark:text-red-300 md:hidden">{t("compare.headers.common")} — </span>
+                  <span className="font-bold text-red-600 dark:text-red-300 md:hidden">{t("compare.headers.common")}: </span>
                   {row.common}
                 </div>
                 <div role="cell" className="bg-brand-primary-soft/40 px-5 py-3 text-sm font-semibold text-text-strong md:py-4">
-                  <span className="font-bold text-brand-primary md:hidden">{t("compare.headers.connect")} — </span>
+                  <span className="font-bold text-brand-primary md:hidden">{t("compare.headers.connect")}: </span>
                   {row.connect}
                 </div>
               </div>

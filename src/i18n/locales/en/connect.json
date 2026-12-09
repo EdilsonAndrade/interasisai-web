@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "InterasisAI Connect — 24/7 customer service on WhatsApp and/or your website",
-    "description": "An AI agent trained on your company's own documents. For medical clinics, hotels, inns, schools and event venues: it answers on WhatsApp and/or your website, shares prices and books appointments — without making things up.",
+    "description": "An AI agent trained on your company's own documents. For medical clinics, hotels, inns, schools and event venues: it answers on WhatsApp and/or your website, shares prices and books appointments, without making things up.",
     "breadcrumbHomeLabel": "Home"
   },
   "nav": {
@@ -19,7 +19,7 @@
     "pill": "For any business that serves customers on WhatsApp and/or its website",
     "title": "Your customer messages at 11:47 pm. Connect <em>answers, informs and books.</em>",
     "lead": "An AI agent on your company's WhatsApp and/or website, trained on your own documents.",
-    "trainedTitle": "What it learns — examples",
+    "trainedTitle": "What it learns: examples",
     "trainedAriaLabel": "Examples of what the agent learns from your documents",
     "trained": [
       { "label": "Clinic", "value": "specialties and health plans" },
@@ -33,7 +33,7 @@
       "No made-up answers",
       "Nobody waiting until the next day"
     ],
-    "ctaTest": "I want to try it — chat on WhatsApp",
+    "ctaTest": "I want to try it: chat on WhatsApp",
     "ctaPlans": "See plans and pricing",
     "ctaDemo": "▶ Watch the demo",
     "phone": {
@@ -51,7 +51,7 @@
         { "who": "client", "text": "Thursday at 2:30 pm, please.", "time": "11:49 pm" },
         { "who": "bot", "text": "Done, your appointment is booked for <b>Thursday at 2:30 pm</b>. It's already in the clinic's calendar and you'll get the confirmation and preparation instructions here. See you then!", "time": "11:49 pm" }
       ],
-      "caption": "Sample conversation (illustrative simulation): a question about a specialty, the price and booking an appointment — in 2 minutes, late at night. Name, times and price are illustrative."
+      "caption": "Sample conversation (illustrative simulation): a question about a specialty, the price and booking an appointment, in 2 minutes, late at night. Name, times and price are illustrative."
     }
   },
   "demo": {
@@ -74,14 +74,14 @@
     },
     "whyTitle": "Why does this happen?",
     "why": [
-      "A regular chatbot only knows menu buttons. When people go off-script — and they always do — the conversation dies and they go to whoever replied first.",
+      "A regular chatbot only knows menu buttons. When people go off-script (and they always do), the conversation dies and they go to whoever replied first.",
       "Connect understands free-form questions and only answers with what's in your documents. If it's beyond what's approved, it hands over to a <b>person</b> with a summary of the conversation."
     ],
     "scenarios": {
       "bad": {
         "title": "Service with a regular chatbot",
         "badge": "Lost conversation",
-        "verdictTitle": "Patient without an answer — and without an appointment",
+        "verdictTitle": "Patient without an answer and without an appointment",
         "verdictText": "The bot only knows buttons. When the patient asks in their own words, the conversation gets stuck in the menu, nothing gets booked and they book with the clinic that replied first.",
         "messages": [
           { "who": "client", "text": "Hi! Do you have cardiology? I need to book an appointment.", "time": "11:47 pm" },
@@ -96,7 +96,7 @@
         "title": "Service with Connect",
         "badge": "Solves it alone",
         "verdictTitle": "Patient served and appointment booked",
-        "verdictText": "Connect understands the free-form question, checks the clinic's real information, gives the private appointment price and books it in Google Calendar — with nobody from the team awake.",
+        "verdictText": "Connect understands the free-form question, checks the clinic's real information, gives the private appointment price and books it in Google Calendar, with nobody from the team awake.",
         "messages": [
           { "who": "client", "text": "Hi! Do you have cardiology? I need to book an appointment.", "time": "11:47 pm" },
           { "who": "bot", "text": "Yes, we do! We have cardiology Monday to Friday. Do you have a health plan or would it be private?", "time": "11:47 pm" },
@@ -111,17 +111,17 @@
   "segments": {
     "label": "Who it's for",
     "title": "Who Connect is for",
-    "sub": "For any business that serves customers on WhatsApp and/or its website — with priority for medical clinics, in this order:",
+    "sub": "For any business that serves customers on WhatsApp and/or its website, with priority for medical clinics, in this order:",
     "talkWhatsApp": "Chat on WhatsApp",
     "items": [
-      { "id": "clinic", "num": "01", "title": "Medical clinics", "text": "Answers about specialties, doctors, accepted health plans, private appointment prices, exam preparation and open slots — and books the appointment straight into the calendar, without the front desk stopping what they're doing." },
-      { "id": "hotel", "num": "02", "title": "Hotels", "text": "Shares nightly rates, room types, breakfast, parking, check-in/check-out and availability — and guides the guest to the reservation, even late at night and on holidays." },
-      { "id": "inn", "num": "03", "title": "Inns", "text": "Serves people planning a weekend trip: rates per period, what's included, tours, pet rules and date reservations — without depending only on the owner's phone." },
-      { "id": "school", "num": "04", "title": "Schools", "text": "Answers parents' and guardians' questions about tuition, classes and ages, enrollment documents, schedules and the calendar — and books a school visit." },
-      { "id": "buffet", "num": "05", "title": "Event venues and buffets", "text": "Shares packages and prices by number of guests, checks open dates and books a visit to the venue — the classic case of people deciding on the party at night." },
+      { "id": "clinic", "num": "01", "title": "Medical clinics", "text": "Answers about specialties, doctors, accepted health plans, private appointment prices, exam preparation and open slots. And books the appointment straight into the calendar, without the front desk stopping what they're doing." },
+      { "id": "hotel", "num": "02", "title": "Hotels", "text": "Shares nightly rates, room types, breakfast, parking, check-in/check-out and availability, and guides the guest to the reservation, even late at night and on holidays." },
+      { "id": "inn", "num": "03", "title": "Inns", "text": "Serves people planning a weekend trip: rates per period, what's included, tours, pet rules and date reservations, without depending only on the owner's phone." },
+      { "id": "school", "num": "04", "title": "Schools", "text": "Answers parents' and guardians' questions about tuition, classes and ages, enrollment documents, schedules and the calendar, and books a school visit." },
+      { "id": "buffet", "num": "05", "title": "Event venues and buffets", "text": "Shares packages and prices by number of guests, checks open dates and books a visit to the venue. It's the classic case of people deciding on the party at night." },
       { "id": "other", "num": "+", "title": "Another industry?", "text": "If your business gets the same questions every day on WhatsApp and works with appointments, Connect adapts to your documents. Talk to us in the demo." }
     ],
-    "footer": "And for <b>any business that serves customers on WhatsApp and/or its website</b>: the industries above are where Connect is strongest today — they're not a limit. If your company answers repeated questions and books appointments, the knowledge base is built from your documents."
+    "footer": "And for <b>any business that serves customers on WhatsApp and/or its website</b>: the industries above are where Connect is strongest today, but they're not a limit. If your company answers repeated questions and books appointments, the knowledge base is built from your documents."
   },
   "pains": {
     "label": "The problem",
@@ -130,13 +130,13 @@
     "items": [
       { "num": "01", "title": "Message at night, reply only the next day", "text": "By then, the customer has closed with someone else. Every unanswered chat is a sale you never knew you lost." },
       { "num": "02", "title": "The same questions, all day long", "text": "Health plans, rates, tuition, open dates… Your team spends the day answering the same questions." },
-      { "num": "03", "title": "Bot menus drive away people who want answers", "text": "“Press 1 for appointments…” People want an answer, not a maze — so they close the chat." }
+      { "num": "03", "title": "Bot menus drive away people who want answers", "text": "“Press 1 for appointments…” People want an answer, not a maze, so they close the chat." }
     ]
   },
   "how": {
     "label": "How it works",
     "title": "From sending your documents to going live in 4 steps",
-    "sub": "It learns from your company, not from the internet — and only speaks within the limits you set.",
+    "sub": "It learns from your company, not from the internet, and only speaks within the limits you set.",
     "steps": [
       { "title": "You send the documents", "text": "Price lists, rules and FAQs, all in a single submission, in the format you already use." },
       { "title": "Connect WhatsApp", "text": "You scan the QR Code in the portal and connect your company's WhatsApp Business, on your number." },
@@ -157,7 +157,7 @@
     "rows": [
       { "criterion": "How it answers", "common": "Pre-registered phrases and menu buttons", "connect": "From your company's real documents" },
       { "criterion": "Off-script questions", "common": "Gets stuck, repeats the menu or ends the chat", "connect": "Understands the intent and answers within what's approved" },
-      { "criterion": "Prices and information", "common": "Doesn't say — sends you to “talk to an agent”", "connect": "Gives the price from your table: appointment, nightly rate, tuition or package" },
+      { "criterion": "Prices and information", "common": "Doesn't say and sends you to “talk to an agent”", "connect": "Gives the price from your table: appointment, nightly rate, tuition or package" },
       { "criterion": "Booking", "common": "Doesn't book", "connect": "Books appointments, reservations or visits straight into Google Calendar" },
       { "criterion": "Hours", "common": "Limited to available staff", "connect": "24/7, on WhatsApp and/or your website" },
       { "criterion": "When it doesn't know", "common": "Says anything or disappears", "connect": "Doesn't make things up: logs it and hands over to a person" },
@@ -167,7 +167,7 @@
   "plans": {
     "label": "Plans and pricing",
     "title": "Choose the plan by what the AI needs to do",
-    "sub": "Monthly fee + one-time setup. Pick a plan and continue on WhatsApp — this page never asks for your card.",
+    "sub": "Monthly fee + one-time setup. Pick a plan and continue on WhatsApp. This page never asks for your card.",
     "rules": [
       "One-time setup, paid only once.",
       "The deadline starts after the client sends all documents in a single submission and completes the WhatsApp Business connection by scanning the QR Code in the portal.",
@@ -198,7 +198,7 @@
         "name": "Professional",
         "features": [
           "Everything in Essential",
-          "Google Calendar booking — real appointments, reservations or visits",
+          "Google Calendar booking: real appointments, reservations or visits",
           "Up to <b>500 conversations/month</b>",
           "WhatsApp and/or website"
         ],
@@ -219,7 +219,7 @@
       "line": "Need a custom integration with a database, API or internal system? Talk to us on WhatsApp. From {price}/month + project from {setup}, scope agreed in writing.",
       "cta": "Talk on WhatsApp"
     },
-    "metaNote": "<b>InterasisAI fee ≠ Meta costs:</b> these are two separate charges. The fee above is only InterasisAI's. Messages your company starts on WhatsApp are charged <b>by Meta, directly to your company's card</b> — that cost isn't included in the fee and doesn't go through InterasisAI. That's why each plan has a conversation limit, so you can track volume with no surprises.",
+    "metaNote": "<b>InterasisAI fee ≠ Meta costs:</b> these are two separate charges. The fee above is only InterasisAI's. Messages your company starts on WhatsApp are charged <b>by Meta, directly to your company's card</b>. That cost isn't included in the fee and doesn't go through InterasisAI. That's why each plan has a conversation limit, so you can track volume with no surprises.",
     "paymentNote": "<b>Secure payment, outside this page:</b> no card data is typed here. The subscription is completed in the Asaas checkout; until it's live, each plan starts with a WhatsApp conversation, from the button on its card."
   },
   "faq": {
@@ -227,7 +227,7 @@
     "title": "Before you ask on WhatsApp…",
     "items": [
       { "question": "Can it make up a price or give medical advice?", "answer": "No. It only answers with what's in the documents you approved. Anything not in the knowledge base is logged and passed to your team. At a clinic, it gives no diagnoses or medical advice." },
-      { "question": "Does it work for my industry?", "answer": "Medical clinics, hotels, inns, schools and event venues are some examples. If your company gets repeated messages on WhatsApp — prices, hours, appointments, reservations — or sells products from a menu or catalog, Connect works for you. It can also integrate with your system (database, API or internal system) through a custom integration." },
+      { "question": "Does it work for my industry?", "answer": "Medical clinics, hotels, inns, schools and event venues are some examples. If your company gets repeated messages on WhatsApp (prices, hours, appointments, reservations) or sells products from a menu or catalog, Connect works for you. It can also integrate with your system (database, API or internal system) through a custom integration." },
       { "question": "Do I need to change my WhatsApp number?", "answer": "No. It uses your company's WhatsApp Business, on your number. The website widget is optional: WhatsApp alone is enough." },
       { "question": "Can I update tables and information later?", "answer": "Yes. Changed a price, health plan, rate or menu? Send the updated document and the knowledge base is reviewed. Outside the delivery revision, it's a plan upgrade or charged separately." },
       { "question": "Is there a minimum term or penalty?", "answer": "The terms are presented in writing before any payment: monthly fee + one-time setup, depending on the plan." }
@@ -236,7 +236,7 @@
   "final": {
     "title": "Next time someone messages at 11:47 pm, who answers?",
     "text": "Message us on WhatsApp and talk to Connect itself: it answers your questions and schedules the setup with our team.",
-    "ctaTest": "I want to try it — chat on WhatsApp",
+    "ctaTest": "I want to try it: chat on WhatsApp",
     "ctaDemo": "Watch the demo again"
   }
 }

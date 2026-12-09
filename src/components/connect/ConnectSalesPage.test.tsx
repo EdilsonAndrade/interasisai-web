@@ -36,7 +36,7 @@ describe("ConnectSalesPage", () => {
     render(<ConnectSalesPage />);
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Seu cliente chama às 23h47");
-    const testLinks = screen.getAllByRole("link", { name: "Quero testar — falar no WhatsApp" });
+    const testLinks = screen.getAllByRole("link", { name: "Quero testar: falar no WhatsApp" });
     expect(testLinks[0]).toHaveAttribute(
       "href",
       "https://wa.me/5511977456057?text=Quero%20testar%20o%20InterasisAI%20Connect",
@@ -113,7 +113,7 @@ describe("ConnectSalesPage", () => {
 
     expect(screen.getByText("Paciente atendido e consulta agendada")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Chatbot comum" }));
-    expect(screen.getByText("Paciente sem resposta — e sem consulta marcada")).toBeInTheDocument();
+    expect(screen.getByText("Paciente sem resposta e sem consulta marcada")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Chatbot comum" })).toHaveAttribute("aria-pressed", "true");
   });
 });

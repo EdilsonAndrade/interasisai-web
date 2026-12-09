@@ -91,7 +91,7 @@
         "title": "InterasisAI Connect",
         "category": "IA Conversacional • Widget Web & WhatsApp",
         "description": "Agente inteligente entrenado en la ingestión de datos y reglas de negocio del cliente. Va más allá del agendamiento (función básica): se integra con CRMs, bases de datos y APIs, y es expandible a medida mediante un proyecto de alcance cerrado.",
-        "impactText": "No es solo un asistente que agenda horarios. Es una arquitectura que va más allá del agendamiento — conectándose a CRMs, bases de datos y otros sistemas del negocio, y expandible a la medida del cliente mediante un proyecto de alcance cerrado.",
+        "impactText": "No es solo un asistente que agenda horarios. Es una arquitectura que va más allá del agendamiento, conectándose a CRMs, bases de datos y otros sistemas del negocio, y expandible a la medida del cliente mediante un proyecto de alcance cerrado.",
         "highlights": [
           "Respuestas precisas y sin alucinación ancladas en RAG",
           "Widget flotante incrustable en sitios web de clientes",

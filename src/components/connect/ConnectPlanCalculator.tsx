@@ -2,29 +2,34 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
-import { CONNECT_PLANS, formatBrl, recommendPlan, type IntegrationNeed } from "./connectPlans";
+import { CONNECT_CUSTOM_OFFER, CONNECT_PLANS, formatBrl, recommendPlan, type ConnectNeed } from "./connectPlans";
 
 const MIN_VOLUME = 50;
 const MAX_VOLUME = 4000;
 const VOLUME_STEP = 50;
-const INTEGRATION_OPTIONS: IntegrationNeed[] = ["none", "crm", "full"];
+const NEED_OPTIONS: ConnectNeed[] = ["answers", "schedule", "activeSchedule", "integration"];
 const CHANNEL_OPTIONS = ["both", "wa"] as const;
 
 const fieldClass =
   "min-h-[48px] w-full rounded-xl border border-border-subtle bg-surface-page px-3 font-semibold text-text-strong focus:border-brand-primary focus:outline-none";
 
-/** "Qual plano combina com o seu volume?" — recomenda pelo volume e pela integração (EDI-145). */
+/** "Qual plano combina com você?" — recomenda pelo volume e pelo que a IA precisa fazer (EDI-145). */
 export default function ConnectPlanCalculator() {
   const t = useTranslations("connect");
   const locale = useLocale();
-  const [volume, setVolume] = useState(400);
-  const [integration, setIntegration] = useState<IntegrationNeed>("none");
+  const [volume, setVolume] = useState(200);
+  const [need, setNeed] = useState<ConnectNeed>("answers");
   const [channels, setChannels] = useState<(typeof CHANNEL_OPTIONS)[number]>("both");
 
-  const recommendation = recommendPlan(volume, integration);
-  const plan = CONNECT_PLANS.find((item) => item.id === recommendation.planId)!;
-  const price = formatBrl(plan.monthlyPriceCents);
-  const setup = formatBrl(plan.setupFeeCents);
+  const recommendation = recommendPlan(volume, need);
+  const plan = CONNECT_PLANS.find((item) => item.id === recommendation.planId);
+  const name = plan ? t(`plans.items.${plan.id}.name`) : t("plans.custom.name");
+  const summary = plan
+    ? t("plans.summary", { price: formatBrl(plan.monthlyPriceCents), setup: formatBrl(plan.setupFeeCents) })
+    : t("plans.custom.summary", {
+        price: formatBrl(CONNECT_CUSTOM_OFFER.monthlyPriceCents),
+        setup: formatBrl(CONNECT_CUSTOM_OFFER.projectFromCents),
+      });
 
   return (
     <div id="calculadora" className="mt-10 grid gap-8 rounded-card border border-border-subtle bg-surface-base p-6 shadow-card sm:p-9 lg:grid-cols-[1.1fr_0.9fr]">
@@ -52,18 +57,18 @@ export default function ConnectPlanCalculator() {
           />
         </div>
         <div>
-          <label htmlFor="connect-integration" className="mb-2 block text-sm font-bold text-text-strong">
-            {t("calculator.integrationLabel")}
+          <label htmlFor="connect-need" className="mb-2 block text-sm font-bold text-text-strong">
+            {t("calculator.needLabel")}
           </label>
           <select
-            id="connect-integration"
-            value={integration}
-            onChange={(event) => setIntegration(event.target.value as IntegrationNeed)}
+            id="connect-need"
+            value={need}
+            onChange={(event) => setNeed(event.target.value as ConnectNeed)}
             className={fieldClass}
           >
-            {INTEGRATION_OPTIONS.map((option) => (
+            {NEED_OPTIONS.map((option) => (
               <option key={option} value={option}>
-                {t(`calculator.integrationOptions.${option}`)}
+                {t(`calculator.needOptions.${option}`)}
               </option>
             ))}
           </select>
@@ -89,12 +94,8 @@ export default function ConnectPlanCalculator() {
 
       <div className="rounded-card bg-surface-subtle p-6" aria-live="polite">
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-primary">{t("calculator.resultLabel")}</p>
-        <p className="mt-2 text-2xl font-extrabold text-text-strong">{t(`plans.items.${plan.id}.name`)}</p>
-        <p className="mt-1 text-text-strong">
-          {plan.custom
-            ? t("plans.summaryCustom", { price, setup })
-            : t("plans.summary", { price, setup })}
-        </p>
+        <p className="mt-2 text-2xl font-extrabold text-text-strong">{name}</p>
+        <p className="mt-1 text-text-strong">{summary}</p>
         <p className="mt-3 text-sm text-text-body">{t(`calculator.reasons.${recommendation.reason}`)}</p>
         <a
           href="#planos"

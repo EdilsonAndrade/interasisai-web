@@ -44,19 +44,36 @@ describe("ConnectSalesPage", () => {
     );
   });
 
-  it("lists the three plans with prices and plan-specific WhatsApp links", () => {
+  it("lists the three plans with monthly fee, one-time setup, deadline and WhatsApp links", () => {
     render(<ConnectSalesPage />);
 
+    expect(document.querySelectorAll("article[data-plan]")).toHaveLength(3);
+    const expected = [
+      ["essential", "Essencial", /^R\$\s?397$/, /900/, "até 1 dia útil"],
+      ["professional", "Profissional", /^R\$\s?697$/, /1\.900/, "até 2 dias úteis"],
+      ["active", "Gestão Ativa", /^R\$\s?1\.490$/, /3\.900/, "até 5 dias úteis"],
+    ] as const;
+    for (const [id, name, price, setup, deadline] of expected) {
+      const card = document.querySelector(`[data-plan="${id}"]`) as HTMLElement;
+      expect(within(card).getByRole("heading", { name })).toBeInTheDocument();
+      expect(within(card).getByText(price)).toBeInTheDocument();
+      expect(within(card).getByText(/Implantação única/)).toHaveTextContent(setup);
+      expect(within(card).getByText(/Prazo:/)).toHaveTextContent(deadline);
+      expect(within(card).getByText(/1 revisão em até 7 dias/)).toBeInTheDocument();
+      expect(within(card).getByRole("link", { name: "Assinar pelo WhatsApp" })).toHaveAttribute(
+        "href",
+        `https://wa.me/5511977456057?text=${encodeURIComponent(`Quero assinar o plano ${name}`)}`,
+      );
+    }
+
     const essential = document.querySelector('[data-plan="essential"]') as HTMLElement;
-    expect(within(essential).getByText(/697/)).toBeInTheDocument();
-    expect(within(essential).getByRole("link", { name: "Assinar pelo WhatsApp" })).toHaveAttribute(
-      "href",
-      "https://wa.me/5511977456057?text=Quero%20assinar%20o%20plano%20Essencial",
-    );
+    expect(within(essential).getByText(/Teste: 14 dias ou 100 conversas/)).toBeInTheDocument();
+    expect(screen.getAllByText(/^Teste:/)).toHaveLength(1);
 
     const custom = document.querySelector('[data-plan="custom"]') as HTMLElement;
-    expect(within(custom).getByText(/a partir de R\$\s?2\.900/)).toBeInTheDocument();
-    expect(within(custom).getByRole("link", { name: "Pedir proposta no WhatsApp" })).toBeInTheDocument();
+    expect(custom.tagName).not.toBe("ARTICLE");
+    expect(within(custom).getByText(/A partir de R\$\s?2\.900\/mês \+ projeto a partir de R\$\s?8\.000/)).toBeInTheDocument();
+    expect(within(custom).getByRole("link", { name: "Falar no WhatsApp" })).toHaveAttribute("href", "https://wa.me/5511977456057");
   });
 
   it("sends every segment card to WhatsApp and lists the live demos below", () => {
@@ -76,12 +93,15 @@ describe("ConnectSalesPage", () => {
     const result = screen.getByText("Plano recomendado").parentElement as HTMLElement;
     expect(within(result).getByText("Essencial")).toBeInTheDocument();
 
+    const need = screen.getByLabelText("O que a IA precisa fazer?");
+    fireEvent.change(need, { target: { value: "schedule" } });
+    expect(within(result).getByText("Profissional")).toBeInTheDocument();
+
+    fireEvent.change(need, { target: { value: "activeSchedule" } });
+    expect(within(result).getByText("Gestão Ativa")).toBeInTheDocument();
+
     fireEvent.change(screen.getByRole("slider"), { target: { value: "2000" } });
     expect(within(result).getByText("Sob medida")).toBeInTheDocument();
-
-    fireEvent.change(screen.getByRole("slider"), { target: { value: "300" } });
-    fireEvent.change(screen.getByLabelText("Você precisa integrar com outro sistema?"), { target: { value: "crm" } });
-    expect(within(result).getByText("Profissional")).toBeInTheDocument();
   });
 
   it("switches the demo between the regular chatbot and Connect", () => {
@@ -96,12 +116,14 @@ describe("ConnectSalesPage", () => {
 
 describe("recommendPlan", () => {
   it.each([
-    [400, "none", "essential", "essential"],
-    [501, "none", "professional", "professionalVolume"],
-    [300, "crm", "professional", "professionalCrm"],
-    [1501, "none", "custom", "customVolume"],
-    [100, "full", "custom", "customFull"],
-  ] as const)("volume %i with %s integration → %s", (volume, integration, planId, reason) => {
-    expect(recommendPlan(volume, integration)).toEqual({ planId, reason });
+    [200, "answers", "essential", "essential"],
+    [301, "answers", "professional", "professionalVolume"],
+    [100, "schedule", "professional", "professionalSchedule"],
+    [501, "schedule", "active", "activeVolume"],
+    [100, "activeSchedule", "active", "activeSchedule"],
+    [1501, "answers", "custom", "customVolume"],
+    [100, "integration", "custom", "customIntegration"],
+  ] as const)("volume %i needing %s → %s", (volume, need, planId, reason) => {
+    expect(recommendPlan(volume, need)).toEqual({ planId, reason });
   });
 });

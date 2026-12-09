@@ -37,7 +37,8 @@ describe("connect.json i18n parity", () => {
     const sizes = (messages: typeof ptBR) => [
       messages.plans.items.essential.features.length,
       messages.plans.items.professional.features.length,
-      messages.plans.items.custom.features.length,
+      messages.plans.items.active.features.length,
+      messages.plans.rules.length,
       messages.faq.items.length,
       messages.compare.rows.length,
     ];

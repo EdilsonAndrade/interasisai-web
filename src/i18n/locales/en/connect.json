@@ -176,76 +176,83 @@
     ]
   },
   "calculator": {
-    "title": "Which plan fits your volume?",
+    "title": "Which plan fits you?",
     "sub": "Drag, adjust and see the recommendation instantly.",
     "volumeLabel": "Conversations per month on WhatsApp and/or your website:",
-    "integrationLabel": "Do you need to integrate with another system?",
-    "integrationOptions": {
-      "none": "No — just WhatsApp, website and calendar",
-      "crm": "Yes, a light integration (e.g., CRM)",
-      "full": "Yes — database, API or internal system"
+    "needLabel": "What does the AI need to do?",
+    "needOptions": {
+      "answers": "Answer questions, prices and information",
+      "schedule": "Also book on the calendar (Google Calendar)",
+      "activeSchedule": "Also confirm, reschedule and move up appointments",
+      "integration": "Integrate with a database, API or internal system"
     },
     "channelsLabel": "Service channels",
     "channelOptions": { "both": "WhatsApp + website widget", "wa": "WhatsApp only" },
     "resultLabel": "Recommended plan",
     "seeDetails": "See plan details",
     "reasons": {
-      "essential": "Covers your volume comfortably: WhatsApp + website, answers from your documents, Google Calendar booking and handover to a person.",
-      "professionalCrm": "The light CRM integration is in Professional — along with up to 1,500 conversations/month and tone and answer-limit adjustments.",
-      "professionalVolume": "At this volume, Professional gives you room: up to 1,500 conversations/month, light CRM integration and periodic knowledge base reviews.",
-      "customFull": "Integration with a database, API or internal system is part of the Custom plan, with scope, timeline and deliverables agreed in writing.",
-      "customVolume": "Your volume is above 1,500 conversations/month. In Custom, volume and integrations are sized in the project, without holding back your growth."
+      "essential": "Covers your volume: answers questions from your company's documents, gives the right prices and hands over to a person when needed.",
+      "professionalSchedule": "To book real appointments, reservations or visits on Google Calendar, you need the Professional plan.",
+      "professionalVolume": "Your volume is above Essential. Professional goes up to 500 conversations/month and includes Google Calendar booking.",
+      "activeSchedule": "Confirming attendance, offering to reschedule and moving up freed slots is active schedule management, in the Active Management plan.",
+      "activeVolume": "Your volume is above 500 conversations/month. Active Management goes up to 1,500 conversations/month, with active schedule management and light CRM integration.",
+      "customIntegration": "Database, API or internal system integration is custom-built, with scope agreed in writing. Talk to us on WhatsApp.",
+      "customVolume": "Your volume is above 1,500 conversations/month. In that case, volume and integrations are sized as a custom project. Talk to us on WhatsApp."
     }
   },
   "plans": {
     "label": "Plans and pricing",
-    "title": "Choose the plan by your service volume",
-    "sub": "One-time setup + monthly fee — and the first month of support is included in every plan. Tap a plan and continue on WhatsApp: for now, that's where the subscription starts. Once checkout is live, each plan's button will go straight to Asaas — this page never asks for your card.",
+    "title": "Choose the plan by what the AI needs to do",
+    "sub": "Monthly fee + one-time setup. Pick a plan and continue on WhatsApp — this page never asks for your card.",
+    "rules": [
+      "One-time setup, paid only once.",
+      "The deadline starts after the client sends all documents in a single submission and completes the WhatsApp Business connection by scanning the QR Code in the portal.",
+      "After delivery, 1 revision, with all changes together, within 7 days. Changes after that are a plan upgrade or charged separately."
+    ],
     "perMonth": "/month",
-    "fromPrefix": "from {amount}",
-    "setup": "+ {amount} setup fee (one-time payment)",
-    "setupCustom": "+ project from {amount}, with scope agreed in writing",
-    "summary": "{price}/month + {setup} setup fee",
-    "summaryCustom": "from {price}/month + project from {setup}",
+    "setup": "One-time setup: {amount}, paid only once.",
+    "delivery": "Deadline: up to {days} {unit} after the complete documentation is sent and the QR Code is scanned in WhatsApp Business.",
+    "businessDay": "business day",
+    "businessDays": "business days",
+    "trial": "Trial: {days} days or {conversations} conversations, whichever ends first. After that, {price}/month or the AI stops replying. The trial covers the monthly fee, not the setup.",
+    "revision": "1 revision within 7 days after delivery, with all changes together.",
+    "notIncludedLabel": "Not included:",
+    "summary": "{price}/month + {setup} setup",
     "ctaSubscribe": "Subscribe on WhatsApp",
-    "ctaProposal": "Request a proposal on WhatsApp",
     "items": {
       "essential": {
         "name": "Essential",
-        "for": "For clinics, hotels, inns, schools and event venues to start serving 24/7 and stop losing late-night bookings.",
         "features": [
-          { "text": "WhatsApp Business + website widget" },
-          { "text": "Up to <b>500 conversations/month</b>" },
-          { "text": "Answers from the company's documents" },
-          { "text": "Google Calendar booking" },
-          { "text": "Handover to a human agent" },
-          { "text": "CRM integration", "off": true }
-        ]
+          "1 WhatsApp number, service on WhatsApp",
+          "Agent trained on your company's documents and texts",
+          "Answers questions, gives the right prices and information",
+          "Hands over to a person when needed, with history",
+          "Up to <b>300 conversations/month</b>"
+        ],
+        "notIncluded": "Google Calendar booking, appointment confirmation, rescheduling or moving up, CRM, database or API integration."
       },
       "professional": {
         "name": "Professional",
-        "for": "For businesses that already have volume and want the agent connected to the rest of the operation.",
         "features": [
-          { "text": "Everything in Essential" },
-          { "text": "Up to <b>1,500 conversations/month</b>" },
-          { "text": "Light CRM integration" },
-          { "text": "Tone of voice and answer-limit adjustments" },
-          { "text": "Periodic review of the document base" },
-          { "text": "Database / own API integration", "off": true }
-        ]
+          "Everything in Essential",
+          "Google Calendar booking — real appointments, reservations or visits",
+          "Up to <b>500 conversations/month</b>",
+          "WhatsApp and/or website"
+        ],
+        "notIncluded": "active confirmation, rescheduling or moving up appointments, CRM integration."
       },
-      "custom": {
-        "name": "Custom",
-        "for": "For operations that need to connect the agent to the company's internal systems.",
+      "active": {
+        "name": "Active Management",
         "features": [
-          { "text": "Everything in Professional" },
-          { "text": "Conversation volume defined in the project" },
-          { "text": "Database and API integration" },
-          { "text": "Integration with internal systems" },
-          { "text": "Scope, timeline and deliverables agreed in writing" }
-        ]
+          "Everything in Professional",
+          "Active schedule management: the AI confirms on WhatsApp whether the client will attend, offers to reschedule and, when a slot frees up, contacts people booked later to see if they want to come earlier",
+          "Light CRM integration",
+          "Up to <b>1,500 conversations/month</b>"
+        ],
+        "notIncluded": "database, API or internal system integration (custom, below)."
       }
     },
+    "custom": { "name": "Custom", "summary": "from {price}/month + project from {setup}", "line": "Need a custom integration with a database, API or internal system? Talk to us on WhatsApp. From {price}/month + project from {setup}, scope agreed in writing.", "cta": "Talk on WhatsApp" },
     "metaNote": "<b>InterasisAI fee ≠ Meta costs:</b> these are two separate charges. The fee above is only InterasisAI's. Messages your company starts on WhatsApp are charged <b>by Meta, directly to your company's card</b> — that cost isn't included in the fee and doesn't go through InterasisAI. That's why each plan has a conversation limit, so you can track volume with no surprises.",
     "paymentNote": "<b>Secure payment, outside this page:</b> no card data is typed here. The subscription is completed in the Asaas checkout; until it's live, each plan starts with a WhatsApp conversation, from the button on its card."
   },
@@ -254,7 +261,7 @@
     "title": "Before you ask on WhatsApp…",
     "items": [
       { "question": "Can it make up a price, a health plan or a time slot that doesn't exist?", "answer": "That's not how it's designed. Connect only answers from the documents you sent and approved. If the information isn't in the knowledge base, it doesn't make it up: it says it will check with the team, logs the question and passes the conversation on. At a clinic, this matters twice as much: it doesn't give diagnoses or medical advice — only administrative information and booking." },
-      { "question": "Does it work for my industry?", "answer": "The priority industries are medical clinics, hotels, inns, schools and event venues — in that order. If your business gets repeated questions on WhatsApp and works with appointments or reservations, the knowledge base is built from your documents and it will probably work too." },
+      { "question": "Does it work for my industry?", "answer": "Medical clinics, hotels, inns, schools and event venues are some examples. If your company gets repeated messages on WhatsApp — prices, hours, appointments, reservations — or sells products from a menu or catalog, Connect works for you. It can also integrate with your system (database, API or internal system) through a custom integration." },
       { "question": "Do I need to change my WhatsApp number?", "answer": "No. Connect works with your company's WhatsApp Business, on your number, and/or with the widget on your current website — if you have one. WhatsApp alone is enough to start." },
       { "question": "What if the person wants to talk to someone on the team?", "answer": "The conversation is transferred to your team with the full history and a summary of what was said — nobody has to repeat anything, and your team joins already knowing what it's about." },
       { "question": "How long does it take to go live?", "answer": "It depends on how your documents are organized and on the plan's integrations. The process has 4 steps — first conversation, setup, adjustments with your approval and publishing — and the scope with timeline is agreed in writing before starting." },

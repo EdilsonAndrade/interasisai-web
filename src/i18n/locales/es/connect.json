@@ -176,76 +176,83 @@
     ]
   },
   "calculator": {
-    "title": "¿Qué plan se ajusta a tu volumen?",
-    "sub": "Desliza, ajusta y ve la recomendación al instante.",
+    "title": "¿Qué plan se ajusta a ti?",
+    "sub": "Arrastra, ajusta y ve la recomendación al instante.",
     "volumeLabel": "Conversaciones por mes por WhatsApp y/o en el sitio web:",
-    "integrationLabel": "¿Necesitas integrar con otro sistema?",
-    "integrationOptions": {
-      "none": "No — solo WhatsApp, sitio web y agenda",
-      "crm": "Sí, una integración liviana (ej.: CRM)",
-      "full": "Sí — base de datos, API o sistema interno"
+    "needLabel": "¿Qué necesita hacer la IA?",
+    "needOptions": {
+      "answers": "Responder dudas, precios e información",
+      "schedule": "También agendar en el calendario (Google Calendar)",
+      "activeSchedule": "También confirmar, reprogramar y adelantar citas",
+      "integration": "Integrar con base de datos, API o sistema interno"
     },
     "channelsLabel": "Canales de atención",
     "channelOptions": { "both": "WhatsApp + widget en el sitio", "wa": "Solo WhatsApp" },
     "resultLabel": "Plan recomendado",
     "seeDetails": "Ver detalles del plan",
     "reasons": {
-      "essential": "Cubre tu volumen con holgura: WhatsApp + sitio web, respuestas a partir de tus documentos, agendamiento en Google Calendar y transferencia a una persona.",
-      "professionalCrm": "La integración liviana con CRM está en Profesional — junto con hasta 1.500 conversaciones/mes y ajustes de tono y límites de respuesta.",
-      "professionalVolume": "Con ese volumen, Profesional te da holgura: hasta 1.500 conversaciones/mes, integración liviana con CRM y revisión periódica de la base.",
-      "customFull": "La integración con base de datos, API o sistema interno entra en el plan A medida, con alcance, plazo y entregas acordados por escrito.",
-      "customVolume": "Tu volumen supera las 1.500 conversaciones/mes. En A medida, el volumen y las integraciones se dimensionan en el proyecto, sin frenar tu crecimiento."
+      "essential": "Cubre tu volumen: responde dudas con los documentos de tu empresa, da los precios correctos y deriva a una persona cuando hace falta.",
+      "professionalSchedule": "Para agendar citas, reservas o visitas reales en Google Calendar, el plan es Profesional.",
+      "professionalVolume": "Tu volumen supera el Esencial. Profesional llega a 500 conversaciones/mes e incluye la agenda en Google Calendar.",
+      "activeSchedule": "Confirmar asistencia, ofrecer reprogramar y adelantar horarios liberados es la gestión activa de la agenda, en el plan Gestión Activa.",
+      "activeVolume": "Tu volumen supera las 500 conversaciones/mes. Gestión Activa llega a 1.500 conversaciones/mes, con gestión activa de la agenda e integración ligera con CRM.",
+      "customIntegration": "La integración con base de datos, API o sistema interno es a medida, con alcance cerrado por escrito. Habla con nosotros por WhatsApp.",
+      "customVolume": "Tu volumen supera las 1.500 conversaciones/mes. En ese caso, el volumen y las integraciones se dimensionan a medida. Habla con nosotros por WhatsApp."
     }
   },
   "plans": {
     "label": "Planes y precios",
-    "title": "Elige el plan según tu volumen de atención",
-    "sub": "Implementación única + mensualidad — y el primer mes de soporte está incluido en todos los planes. Toca un plan y sigue por WhatsApp: por ahora la suscripción empieza por ahí. Cuando el checkout esté en línea, el botón de cada plan llevará directo a Asaas — esta página nunca pide tu tarjeta.",
+    "title": "Elige el plan según lo que la IA necesita hacer",
+    "sub": "Mensualidad + implementación única. Elige el plan y sigue por WhatsApp — esta página nunca pide tu tarjeta.",
+    "rules": [
+      "Implementación única, se paga una sola vez.",
+      "El plazo empieza a contar cuando el cliente envía todos los documentos en un único envío y concluye la conexión de WhatsApp Business, con la lectura del código QR en el portal.",
+      "Después de la entrega, 1 revisión, con todos los ajustes juntos, en hasta 7 días. Cambios posteriores son upgrade de plan o cobro aparte."
+    ],
     "perMonth": "/mes",
-    "fromPrefix": "desde {amount}",
-    "setup": "+ {amount} de implementación (pago único)",
-    "setupCustom": "+ proyecto desde {amount}, con alcance acordado por escrito",
+    "setup": "Implementación única: {amount}, se paga una sola vez.",
+    "delivery": "Plazo: hasta {days} {unit} después del envío completo de la documentación y la lectura del código QR en WhatsApp Business.",
+    "businessDay": "día hábil",
+    "businessDays": "días hábiles",
+    "trial": "Prueba: {days} días o {conversations} conversaciones, lo que termine primero. Después, {price}/mes o la IA deja de responder. La prueba es de la mensualidad, no de la implementación.",
+    "revision": "1 revisión en hasta 7 días después de la entrega, con todos los ajustes juntos.",
+    "notIncludedLabel": "No incluye:",
     "summary": "{price}/mes + {setup} de implementación",
-    "summaryCustom": "desde {price}/mes + proyecto desde {setup}",
     "ctaSubscribe": "Contratar por WhatsApp",
-    "ctaProposal": "Pedir propuesta por WhatsApp",
     "items": {
       "essential": {
         "name": "Esencial",
-        "for": "Para que clínicas, hoteles, posadas, escuelas y salones de eventos empiecen a atender 24 h y dejen de perder agendamientos de madrugada.",
         "features": [
-          { "text": "WhatsApp Business + widget en el sitio" },
-          { "text": "Hasta <b>500 conversaciones/mes</b>" },
-          { "text": "Respuestas a partir de los documentos de la empresa" },
-          { "text": "Agendamiento en Google Calendar" },
-          { "text": "Transferencia a un agente humano" },
-          { "text": "Integración con CRM", "off": true }
-        ]
+          "1 número de WhatsApp, atención por WhatsApp",
+          "Agente entrenado con los documentos y textos de la empresa",
+          "Responde dudas, da precios e información correctos",
+          "Deriva a una persona cuando hace falta, con historial",
+          "Hasta <b>300 conversaciones/mes</b>"
+        ],
+        "notIncluded": "agenda en Google Calendar, confirmación, reprogramación o adelanto de citas, integración con CRM, base de datos o API."
       },
       "professional": {
         "name": "Profesional",
-        "for": "Para quien ya tiene volumen y quiere el agente conectado al resto de la operación.",
         "features": [
-          { "text": "Todo lo del Esencial" },
-          { "text": "Hasta <b>1.500 conversaciones/mes</b>" },
-          { "text": "Integración liviana con CRM" },
-          { "text": "Ajustes de tono de voz y límites de respuesta" },
-          { "text": "Revisión periódica de la base de documentos" },
-          { "text": "Integración con base de datos / API propia", "off": true }
-        ]
+          "Todo lo del Esencial",
+          "Agenda en Google Calendar — agenda citas, reservas o visitas reales",
+          "Hasta <b>500 conversaciones/mes</b>",
+          "WhatsApp y/o sitio web"
+        ],
+        "notIncluded": "confirmación activa, reprogramación o adelanto de citas, integración con CRM."
       },
-      "custom": {
-        "name": "A medida",
-        "for": "Para operaciones que necesitan conectar el agente a los sistemas internos de la empresa.",
+      "active": {
+        "name": "Gestión Activa",
         "features": [
-          { "text": "Todo lo del Profesional" },
-          { "text": "Volumen de conversaciones definido en el proyecto" },
-          { "text": "Integración con base de datos y APIs" },
-          { "text": "Integración con sistemas internos" },
-          { "text": "Alcance, plazo y entregas acordados por escrito" }
-        ]
+          "Todo lo del Profesional",
+          "Gestión activa de la agenda: la IA confirma por WhatsApp si el cliente asistirá, ofrece reprogramar y, si se libera un horario, contacta a quien está agendado después para ver si quiere adelantar",
+          "Integración ligera con CRM",
+          "Hasta <b>1.500 conversaciones/mes</b>"
+        ],
+        "notIncluded": "integración con base de datos, API o sistema interno (a medida, abajo)."
       }
     },
+    "custom": { "name": "A medida", "summary": "desde {price}/mes + proyecto desde {setup}", "line": "¿Necesitas una integración a medida con base de datos, API o sistema interno? Habla por WhatsApp. Desde {price}/mes + proyecto desde {setup}, alcance cerrado por escrito.", "cta": "Hablar por WhatsApp" },
     "metaNote": "<b>Mensualidad de InterasisAI ≠ costos de Meta:</b> son dos cobros separados. La mensualidad de arriba es solo de InterasisAI. Los mensajes que tu empresa inicia en WhatsApp los cobra <b>Meta, directo en la tarjeta de tu empresa</b> — ese costo no está incluido en la mensualidad y no pasa por InterasisAI. Por eso cada plan tiene un límite de conversaciones, para que sigas el volumen sin sorpresas.",
     "paymentNote": "<b>Pago seguro, fuera de esta página:</b> aquí no se escribe ningún dato de tarjeta. La suscripción se completa en el checkout de Asaas; mientras no esté en línea, cada plan empieza por la conversación en WhatsApp, en el botón de su propia tarjeta."
   },
@@ -254,7 +261,7 @@
     "title": "Antes de que preguntes por WhatsApp…",
     "items": [
       { "question": "¿Puede inventar un precio, un seguro o un horario que no existe?", "answer": "No está diseñado así. Connect solo responde a partir de los documentos que enviaste y autorizaste. Si la información no está en la base, no inventa: avisa que va a confirmar con el equipo, registra la pregunta y deriva la conversación. En una clínica, esto vale el doble: no da diagnósticos ni orientación médica — solo información administrativa y agendamiento." },
-      { "question": "¿Sirve para mi rubro?", "answer": "Los rubros prioritarios son clínicas médicas, hoteles, posadas, escuelas y salones de eventos — en ese orden. Si tu negocio recibe preguntas repetidas por WhatsApp y trabaja con agenda o reservas, la base se arma con tus documentos y probablemente también sirve." },
+      { "question": "¿Sirve para mi rubro?", "answer": "Clínicas médicas, hoteles, posadas, escuelas y salones de eventos son algunos ejemplos. Si tu empresa recibe mensajes repetidos por WhatsApp — precios, horarios, citas, reservas — o vende productos por menú o catálogo, Connect sirve. Y también se puede integrar con tu sistema (base de datos, API o sistema interno), en la integración a medida." },
       { "question": "¿Tengo que cambiar mi número de WhatsApp?", "answer": "No. Connect trabaja con el WhatsApp Business de tu empresa, en tu número, y/o con el widget en tu sitio actual — si tienes sitio. Solo WhatsApp ya alcanza para empezar." },
       { "question": "¿Y si la persona quiere hablar con alguien del equipo?", "answer": "La conversación se transfiere a tu equipo con todo el historial y un resumen de lo que ya se habló — nadie tiene que repetir nada, y tu equipo entra sabiendo de qué se trata." },
       { "question": "¿Cuánto tarda en estar en línea?", "answer": "Depende de la organización de tus documentos y de las integraciones del plan. El proceso tiene 4 pasos — conversación inicial, setup, ajustes con tu aprobación y publicación — y el alcance con plazo se acuerda por escrito antes de empezar." },

@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { ChatBubble, type ChatMessage } from "./ChatBubble";
 import ConnectDemoToggle from "./ConnectDemoToggle";
 import ConnectPlanCalculator from "./ConnectPlanCalculator";
-import { CONNECT_PLANS, formatBrl, whatsappLink } from "./connectPlans";
+import { CONNECT_CUSTOM_OFFER, CONNECT_PLANS, formatBrl, whatsappLink } from "./connectPlans";
 import { renderRichText } from "./renderRichText";
 
 // Demos ao vivo em /[locale]/demo/<slug> (src/lib/demoTenants.ts), listadas abaixo dos segmentos.
@@ -23,7 +23,6 @@ const NAV_ITEMS = [
 type Numbered = { num: string; title: string; text: string };
 type Segment = Numbered & { id: string };
 type TitledText = { title: string; text: string };
-type PlanFeature = { text: string; off?: boolean };
 
 const bold = (chunks: ReactNode) => <strong className="font-bold text-text-strong">{chunks}</strong>;
 const primaryButton =
@@ -66,6 +65,7 @@ export default function ConnectSalesPage() {
   const howSteps = t.raw("how.steps") as TitledText[];
   const startSteps = t.raw("steps.items") as TitledText[];
   const compareRows = t.raw("compare.rows") as { criterion: string; common: string; connect: string }[];
+  const planRules = t.raw("plans.rules") as string[];
   const faq = t.raw("faq.items") as { question: string; answer: string }[];
   const phoneMessages = t.raw("hero.phone.messages") as ChatMessage[];
 
@@ -348,12 +348,20 @@ export default function ConnectSalesPage() {
       <section id="planos" className="scroll-mt-24 pt-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading label={t("plans.label")} title={t("plans.title")} sub={t("plans.sub")} />
+          <ul className="mt-6 grid max-w-3xl gap-2">
+            {planRules.map((rule) => (
+              <li key={rule} className="flex items-start gap-2.5 text-sm text-text-body">
+                <Check />
+                <span>{rule}</span>
+              </li>
+            ))}
+          </ul>
           <div className="mt-10 grid items-stretch gap-5 lg:grid-cols-3">
             {CONNECT_PLANS.map((plan) => {
               const name = t(`plans.items.${plan.id}.name`);
               const price = formatBrl(plan.monthlyPriceCents);
-              const setup = formatBrl(plan.setupFeeCents);
-              const features = t.raw(`plans.items.${plan.id}.features`) as PlanFeature[];
+              const features = t.raw(`plans.items.${plan.id}.features`) as string[];
+              const days = plan.deliveryBusinessDays;
               return (
                 <article
                   key={plan.id}
@@ -363,35 +371,56 @@ export default function ConnectSalesPage() {
                   }`}
                 >
                   <h3 className="text-xl font-bold text-text-strong">{name}</h3>
-                  <p className="mb-5 mt-1.5 min-h-[44px] text-sm text-text-body">{t(`plans.items.${plan.id}.for`)}</p>
-                  <p>
-                    <span className="text-3xl font-extrabold text-text-strong">
-                      {plan.custom ? t("plans.fromPrefix", { amount: price }) : price}
-                    </span>{" "}
+                  <p className="mt-3">
+                    <span className="text-3xl font-extrabold text-text-strong">{price}</span>{" "}
                     <span className="font-semibold text-text-body">{t("plans.perMonth")}</span>
                   </p>
-                  <p className="mb-5 mt-1 text-sm text-text-body">
-                    {plan.custom ? t("plans.setupCustom", { amount: setup }) : t("plans.setup", { amount: setup })}
+                  <p className="mt-2 text-sm font-semibold text-text-strong">
+                    {t("plans.setup", { amount: formatBrl(plan.setupFeeCents) })}
                   </p>
-                  <ul className="mb-6 grid flex-1 content-start gap-2.5">
+                  <p className="mt-1 text-sm text-text-body">
+                    {t("plans.delivery", { days, unit: t(days === 1 ? "plans.businessDay" : "plans.businessDays") })}
+                  </p>
+                  {plan.trial && (
+                    <p className="mt-3 rounded-xl bg-brand-primary/10 p-3 text-sm text-text-strong">
+                      {t("plans.trial", { days: plan.trial.days, conversations: plan.trial.conversations, price })}
+                    </p>
+                  )}
+                  <ul className="mb-4 mt-5 grid content-start gap-2.5">
                     {features.map((feature) => (
-                      <li key={feature.text} className={`flex items-start gap-2.5 text-sm ${feature.off ? "text-text-body opacity-75" : "text-text-strong"}`}>
-                        <Check off={feature.off} />
-                        <span>{renderRichText(feature.text)}</span>
+                      <li key={feature} className="flex items-start gap-2.5 text-sm text-text-strong">
+                        <Check />
+                        <span>{renderRichText(feature)}</span>
                       </li>
                     ))}
                   </ul>
+                  <p className="flex-1 text-sm text-text-body">
+                    <strong className="font-bold text-text-strong">{t("plans.notIncludedLabel")}</strong>{" "}
+                    {t(`plans.items.${plan.id}.notIncluded`)}
+                  </p>
+                  <p className="mb-6 mt-4 text-xs text-text-body">{t("plans.revision")}</p>
                   <a
                     href={whatsappLink(t("whatsapp.planMessage", { plan: name }))}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={plan.featured ? primaryButton : ghostButton}
                   >
-                    {plan.custom ? t("plans.ctaProposal") : t("plans.ctaSubscribe")}
+                    {t("plans.ctaSubscribe")}
                   </a>
                 </article>
               );
             })}
+          </div>
+          <div data-plan="custom" className="mt-6 flex flex-col gap-4 rounded-2xl border border-border-subtle bg-surface-base p-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-text-strong">
+              {t("plans.custom.line", {
+                price: formatBrl(CONNECT_CUSTOM_OFFER.monthlyPriceCents),
+                setup: formatBrl(CONNECT_CUSTOM_OFFER.projectFromCents),
+              })}
+            </p>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={`${ghostButton} shrink-0`}>
+              {t("plans.custom.cta")}
+            </a>
           </div>
           <div className="mt-6 rounded-2xl border border-amber-500/35 bg-amber-500/10 p-5 text-sm text-text-strong">
             {t.rich("plans.metaNote", { b: (chunks) => <strong className="font-bold text-amber-700 dark:text-amber-300">{chunks}</strong> })}

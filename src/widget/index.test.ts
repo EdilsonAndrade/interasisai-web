@@ -1,6 +1,15 @@
 const initSessionMock = jest.fn();
 const mountWidgetMock = jest.fn();
 
+type HostFlags = {
+  __INTERASIS_WIDGET_OPEN_ON_LOAD__?: boolean;
+  __INTERASIS_WIDGET_GREETING__?: string;
+};
+
+function hostFlags(): HostFlags {
+  return window as unknown as HostFlags;
+}
+
 async function loadIndexWithTenantId(tenantId: string, tenantName = ""): Promise<void> {
   (globalThis as unknown as { __INTERASIS_TENANT_ID__: string }).__INTERASIS_TENANT_ID__ =
     tenantId;
@@ -14,6 +23,8 @@ async function loadIndexWithTenantId(tenantId: string, tenantName = ""): Promise
 describe("widget bootstrap (src/widget/index.ts)", () => {
   beforeEach(() => {
     jest.resetModules();
+    delete hostFlags().__INTERASIS_WIDGET_OPEN_ON_LOAD__;
+    delete hostFlags().__INTERASIS_WIDGET_GREETING__;
     initSessionMock.mockReset();
     mountWidgetMock.mockReset();
     jest.doMock("./state", () => ({ initSession: initSessionMock }));
@@ -35,6 +46,32 @@ describe("widget bootstrap (src/widget/index.ts)", () => {
     await loadIndexWithTenantId("demo-cliente", "Demo Cliente Ltda");
 
     expect(mountWidgetMock).toHaveBeenCalledWith({ tenantName: "Demo Cliente Ltda" });
+  });
+
+  it("opens the panel on load and shows the greeting when the host page asks for it (demo pages)", async () => {
+    initSessionMock.mockResolvedValue(true);
+    hostFlags().__INTERASIS_WIDGET_OPEN_ON_LOAD__ = true;
+    hostFlags().__INTERASIS_WIDGET_GREETING__ = "Olá! Sou o assistente desta demonstração.";
+
+    await loadIndexWithTenantId("demo-clinica", "Clínica Demo");
+
+    expect(mountWidgetMock).toHaveBeenCalledWith({
+      tenantName: "Clínica Demo",
+      openOnLoad: true,
+      greetingMessage: "Olá! Sou o assistente desta demonstração.",
+    });
+  });
+
+  it("keeps the widget closed and without greeting when the host page sets no flags (client websites)", async () => {
+    initSessionMock.mockResolvedValue(true);
+
+    await loadIndexWithTenantId("cliente-real", "Cliente Real");
+
+    expect(mountWidgetMock).toHaveBeenCalledWith({
+      tenantName: "Cliente Real",
+      openOnLoad: undefined,
+      greetingMessage: undefined,
+    });
   });
 
   it("renders nothing when session initialization fails (unauthorized domain, deleted tenant, network error)", async () => {

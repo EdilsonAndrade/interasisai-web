@@ -65,8 +65,8 @@
   },
   "whatsapp": {
     "menu": "Conectar WhatsApp",
-    "heading": "Conectar WhatsApp",
-    "subtitle": "Ligue o WhatsApp do seu negócio para a Interasis AI atender seus clientes.",
+    "heading": "Outra opção: conectar por QR Code",
+    "subtitle": "Use só se não puder usar o WhatsApp Oficial acima. É uma conexão não oficial: o WhatsApp pode desconectar ou bloquear o número.",
     "loading": "Verificando a conexão...",
     "state": {
       "not_created": "Não conectado",
@@ -104,7 +104,7 @@
         "title": "1. Antes de começar, tenha em mãos:",
         "facebook": "Uma conta pessoal do Facebook (é por ela que você entra na janela da Meta).",
         "phone": "O número do WhatsApp do negócio, com acesso ao celular para receber o código.",
-        "card": "Um cartão de crédito para a Meta cobrar as conversas iniciadas pela empresa.",
+        "card": "Um cartão de crédito (opcional no início): sem ele, a Meta libera até 1.000 respostas por mês.",
         "company": "Os dados da empresa (nome, CNPJ, site ou endereço).",
         "noFacebook": "Não tenho Facebook → criar uma conta"
       },
@@ -118,11 +118,30 @@
           "label": "Um número novo, só para a API",
           "description": "O número não pode estar ativo em nenhum app do WhatsApp. Ele passa a funcionar apenas pela API."
         },
-        "qrWarning": "Se este número estiver conectado pelo QR Code acima, desconecte-o antes, para a IA não responder duas vezes."
+        "qrWarning": "Se este número estiver conectado pelo QR Code abaixo, desconecte-o antes, para a IA não responder duas vezes."
       },
       "connect": "3. Conectar com a Meta",
       "inProgress": "Conclua os passos na janela da Meta. Se ela não abriu, libere os pop-ups do navegador.",
-      "finishing": "Finalizando a conexão..."
+      "finishing": "Finalizando a conexão...",
+      "coexistence": {
+        "title": "Como conectar o número do app WhatsApp Business",
+        "requirement": "O número precisa estar no app WhatsApp Business (não no WhatsApp comum). Se ainda usa o WhatsApp comum, instale o WhatsApp Business no celular antes: ele traz suas conversas.",
+        "steps": {
+          "connect": "Clique em \"Conectar com a Meta\" e entre com o seu Facebook.",
+          "portfolio": "Escolha o portfólio da sua empresa (ou crie um).",
+          "number": "Digite o número do WhatsApp Business e clique em Avançar. A tela pede SMS no começo, mas é normal: em seguida aparece um QR Code.",
+          "qr": "No celular, abra o WhatsApp Business → Configurações → Apps e serviços comerciais → Adicionar app do parceiro e aponte a câmera para o QR Code.",
+          "history": "Escolha se quer compartilhar o histórico de conversas (últimos 6 meses) e confirme no celular.",
+          "finish": "Volte ao computador e clique em Avançar até o fim. O cartão pode ser cadastrado depois."
+        },
+        "tips": {
+          "title": "Deu erro? Veja as causas mais comuns",
+          "page": "\"Número já conectado a uma Página do Facebook\" (#2655123): na sua Página, em Configurações → WhatsApp, remova o número e tente de novo. Depois você pode ligá-lo à Página outra vez.",
+          "portfolio": "Portfólio travado ou erro #3441128: o número já está vinculado a outro portfólio. Em business.facebook.com → Configurações → Contas do WhatsApp, use \"Remover do portfólio empresarial\", confira com F5 e tente de novo escolhendo o portfólio da sua empresa.",
+          "sms": "Se depois de Avançar a Meta continuar pedindo SMS em vez do QR Code, não confirme: feche a janela e fale com o suporte, senão o número sai do app do celular."
+        },
+        "keepAlive": "Importante: abra o WhatsApp Business no celular pelo menos a cada 14 dias, senão a Meta desliga a conexão."
+      }
     },
     "connected": {
       "title": "WhatsApp Oficial conectado!",
@@ -134,7 +153,8 @@
     "quality": {
       "GREEN": "Alta",
       "YELLOW": "Média",
-      "RED": "Baixa"
+      "RED": "Baixa",
+      "UNKNOWN": "Em avaliação"
     },
     "test": {
       "label": "Enviar mensagem de teste",
@@ -158,6 +178,10 @@
       "connectFailed": "Não foi possível concluir a conexão.",
       "testFailed": "Não foi possível enviar a mensagem de teste.",
       "generic": "Não foi possível concluir. Tente novamente."
+    },
+    "billing": {
+      "notice": "Sem cartão cadastrado na Meta, sua conta pode enviar até 1.000 respostas por mês. Responder clientes em até 24h da última mensagem deles é gratuito; o cartão remove esse limite e é necessário para a empresa iniciar conversas (modelos de mensagem).",
+      "link": "Cadastrar cartão na Meta"
     }
   },
   "handoff": {
@@ -251,6 +275,148 @@
       "load": "Não foi possível carregar os resultados.",
       "save": "Não foi possível salvar. Tente novamente.",
       "period": "A data final não pode ser anterior à inicial."
+    }
+  },
+  "subscription": {
+    "menu": "Assinatura",
+    "title": "Sua assinatura",
+    "loading": "Carregando assinatura...",
+    "retry": "Tentar novamente",
+    "missing": "Sua assinatura ainda não foi liberada. Fale com a equipe InterasisAI para começar o teste grátis.",
+    "talkToUs": "Falar com a InterasisAI",
+    "aiOn": "Respondendo",
+    "aiOff": "Pausada",
+    "planPrice": "{name} — {price}/mês",
+    "usage": "{used} de {limit} conversas",
+    "usageUnlimited": "{used} conversas",
+    "trialDaysLeft": "{days, plural, =0 {Termina hoje} one {# dia restante} other {# dias restantes}}",
+    "trialConversationsLeft": "{count, plural, =0 {nenhuma conversa restante} one {# conversa restante} other {# conversas restantes}}",
+    "fields": {
+      "status": "Situação",
+      "ai": "Atendimento da IA",
+      "plan": "Plano",
+      "usage": "Conversas neste mês",
+      "trial": "Teste grátis",
+      "paidUntil": "Pago até"
+    },
+    "status": {
+      "trialing": "Em teste grátis",
+      "pending_payment": "Aguardando pagamento",
+      "active": "Ativa",
+      "past_due": "Pagamento atrasado",
+      "suspended": "Suspensa",
+      "canceled": "Cancelada"
+    },
+    "notices": {
+      "pastDue": "Não conseguimos cobrar a mensalidade. A IA continua respondendo até {date}; depois disso ela pausa até o pagamento.",
+      "suspended": "Sua assinatura está suspensa e a IA não está respondendo. Fale com a equipe InterasisAI.",
+      "trialOver": "Seu teste grátis terminou. Assine um plano para a IA voltar a responder.",
+      "canceling": "Assinatura cancelada. A IA continua respondendo até {date}."
+    },
+    "checkout": {
+      "title": "Assinar um plano",
+      "choosePlan": "Escolha o plano",
+      "unlimited": "Conversas sob medida",
+      "limit": "Até {limit} conversas por mês",
+      "setupFee": "implantação {price}",
+      "name": "Nome ou razão social",
+      "document": "CPF ou CNPJ",
+      "email": "E-mail para as cobranças",
+      "hint": "Você será levado à página segura do Asaas para pagar com cartão. A cobrança é mensal e pode ser cancelada aqui no portal.",
+      "submit": "Assinar com cartão",
+      "phone": "Telefone com DDD",
+      "postalCode": "CEP",
+      "address": "Endereço",
+      "addressNumber": "Número",
+      "complement": "Complemento (opcional)",
+      "province": "Bairro",
+      "city": "Cidade",
+      "lookingUp": "Buscando endereço..."
+    },
+    "setupFee": {
+      "explanation": "A taxa de implantação do seu plano ainda está pendente.",
+      "pay": "Pagar implantação"
+    },
+    "cancel": {
+      "button": "Cancelar assinatura",
+      "confirm": "Cancelar a assinatura? A IA continua respondendo até {date} e não haverá novas cobranças.",
+      "yes": "Sim, cancelar",
+      "no": "Voltar"
+    },
+    "checkoutReturn": {
+      "sucesso": "Pagamento recebido! A confirmação pode levar alguns instantes para aparecer aqui.",
+      "cancelado": "O pagamento foi cancelado. Você pode tentar de novo quando quiser.",
+      "expirado": "O link de pagamento expirou. Gere um novo abaixo."
+    },
+    "errors": {
+      "load": "Não foi possível carregar sua assinatura.",
+      "action": "Não foi possível concluir. Tente novamente.",
+      "gateway": "O serviço de pagamento não respondeu. Tente novamente em instantes.",
+      "name": "Informe o nome ou a razão social.",
+      "document": "Informe um CPF (11 dígitos) ou CNPJ (14 dígitos).",
+      "email": "Informe um e-mail válido.",
+      "phone": "Informe um telefone com DDD.",
+      "postalCode": "Informe um CEP com 8 dígitos.",
+      "address": "Informe o endereço.",
+      "addressNumber": "Informe o número.",
+      "province": "Informe o bairro.",
+      "city": "Informe a cidade."
+    }
+  },
+  "templates": {
+    "title": "Templates de mensagem",
+    "subtitle": "Mensagens pré-aprovadas pela Meta para falar com o cliente fora da janela de 24h, como lembretes e confirmações de consulta.",
+    "cost": "A Meta cobra cada mensagem enviada por template no cartão da sua empresa, à parte da mensalidade da InterasisAI. A aprovação costuma levar de minutos a algumas horas.",
+    "loading": "Carregando templates…",
+    "refresh": "Atualizar",
+    "new": "Novo template",
+    "empty": "Nenhum template ainda. Comece por um modelo sugerido.",
+    "notSynced": "A Meta não respondeu agora: mostrando a última lista salva.",
+    "rejectedReason": "Motivo da rejeição",
+    "delete": "Apagar",
+    "deleting": "Apagando…",
+    "confirmDelete": "Apagar este template na Meta? Ele deixa de poder ser enviado.",
+    "status": {
+      "APPROVED": "Aprovado",
+      "PENDING": "Em análise",
+      "REJECTED": "Rejeitado",
+      "PAUSED": "Pausado",
+      "DISABLED": "Desativado"
+    },
+    "categories": {
+      "UTILITY": "Utilidade (confirmações, lembretes)",
+      "MARKETING": "Marketing (ofertas, promoções)"
+    },
+    "languages": {
+      "pt_BR": "Português (BR)",
+      "en_US": "Inglês (EUA)",
+      "es": "Espanhol"
+    },
+    "form": {
+      "title": "Novo template",
+      "suggestion": "Começar de um modelo",
+      "blank": "Em branco",
+      "name": "Nome",
+      "nameHint": "Só letras minúsculas, números e _.",
+      "language": "Idioma",
+      "category": "Categoria",
+      "body": "Texto da mensagem",
+      "bodyHint": "Use '{{1}}', '{{2}}'… para as partes que mudam (nome, data, horário).",
+      "examples": "Exemplo de cada variável (obrigatório para a Meta aprovar)",
+      "example": "Exemplo da variável",
+      "missingExamples": "Preencha um exemplo para cada variável.",
+      "buttons": "Botões de resposta rápida (até 3)",
+      "buttonText": "Texto do botão",
+      "addButton": "Adicionar botão",
+      "removeButton": "Remover botão",
+      "submit": "Enviar para aprovação",
+      "submitting": "Enviando…",
+      "cancel": "Cancelar"
+    },
+    "errors": {
+      "generic": "Não foi possível concluir. Tente novamente.",
+      "notConnected": "Conecte o WhatsApp Oficial para gerenciar templates.",
+      "unavailable": "A Meta não respondeu. Tente novamente em instantes."
     }
   }
 }

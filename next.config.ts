@@ -28,7 +28,9 @@ const pythonOrigin = getPythonBackendOrigin();
 // Portal do cliente (EDI-133): SDK do Facebook e janela do Embedded Signup da Meta.
 const facebookScriptSrc = "https://connect.facebook.net";
 const facebookFrameSrc = "https://www.facebook.com https://web.facebook.com https://staticxx.facebook.com";
-const connectSrc = ["'self'", bffOrigin, pythonOrigin, "https://graph.facebook.com https://www.facebook.com"]
+// Portal do cliente (EDI-139): busca do endereço pelo CEP na aba Assinatura.
+const viaCepOrigin = "https://viacep.com.br";
+const connectSrc = ["'self'", bffOrigin, pythonOrigin, "https://graph.facebook.com https://www.facebook.com", viaCepOrigin]
   .filter(Boolean)
   .join(" ");
 

@@ -1,145 +1,242 @@
 {
   "metadata": {
-    "title": "InterasisAI Connect — A arquitetura por trás do atendimento que nunca erra a resposta",
-    "description": "Conheça a arquitetura RAG que faz o InterasisAI Connect responder como quem já leu tudo sobre o seu negócio — sem menus, sem alucinação, 24/7.",
+    "title": "InterasisAI Connect — Atendimento 24h no WhatsApp e/ou no site",
+    "description": "Agente de IA treinado com os documentos da sua empresa. Para clínicas médicas, hotéis, pousadas, escolas e buffets: responde no WhatsApp e/ou no site, informa valores e agenda, sem inventar resposta.",
     "breadcrumbHomeLabel": "Início"
   },
-  "eyebrow": "A diferença aparece na primeira mensagem",
-  "title": "Um chatbot <em>oferece opções.</em> O InterasisAI Connect <em>já sabe a resposta.</em>",
-  "lead": "A maioria dos atendimentos automáticos manda o cliente escolher entre 1, 2 ou 3 — e trava quando ele escreve de outro jeito. O InterasisAI Connect leu os documentos do negócio antes de começar. Ele entende a pergunta e responde direto.",
-  "comparisonLabels": {
-    "common": "Chatbot comum",
-    "connect": "InterasisAI Connect"
+  "nav": {
+    "ariaLabel": "Seções da página",
+    "demo": "Demonstração",
+    "segments": "Para quem é",
+    "how": "Como funciona",
+    "compare": "Comparativo",
+    "plans": "Planos",
+    "faq": "Perguntas",
+    "cta": "Falar no WhatsApp"
   },
-  "comparisonBadges": {
-    "common": "Hoje",
-    "connect": "Ao vivo"
-  },
-  "verticalDemo": {
-    "eyebrow": "Quer ver funcionando de verdade?",
-    "buttonLabel": "Clique aqui e experimente agora"
-  },
-  "architecture": {
-    "title": "Ele leu tudo sobre o negócio antes do primeiro atendimento",
-    "description": "Um atendimento automático comum precisa que alguém cadastre pergunta por pergunta, uma de cada vez. O InterasisAI Connect funciona ao contrário: o negócio entrega os documentos que já existem, e ele aprende a partir deles — sem reprogramar nada quando algo muda.",
-    "analogy": "É como contratar alguém e entregar a pasta com tudo sobre o negócio: preços, regras, horários, o que pode e o que não pode. Essa pessoa lê tudo antes do primeiro dia e passa a atender qualquer cliente com segurança — só que em minutos, sem esquecer um detalhe, e atendendo de madrugada.",
-    "highlight": "Mudou um preço? Você troca o documento. Ele reaprende sozinho, sem reprogramar nada."
-  },
-  "comparisonTable": {
-    "title": "Onde está a diferença, na prática",
-    "rows": [
-      { "label": "Como o cliente pergunta", "common": "Precisa escolher entre opções de menu", "connect": "Escreve do jeito que quiser, como falaria com uma pessoa" },
-      { "label": "De onde vem a resposta", "common": "De frases cadastradas uma a uma, manualmente", "connect": "Dos documentos reais do negócio, lidos por inteiro" },
-      { "label": "Informação que muda", "common": "Fica desatualizada até alguém reprogramar", "connect": "Consulta a agenda e os dados no momento da pergunta" },
-      { "label": "Quando não sabe algo", "common": "Repete o menu ou diz \"não entendi\"", "connect": "Avisa que vai chamar uma pessoa e passa a conversa" },
-      { "label": "Para atualizar", "common": "Chamar suporte e reprogramar o fluxo", "connect": "Trocar o documento. Ele reaprende sozinho" },
-      { "label": "Risco de resposta errada", "common": "Responde fora de contexto quando o menu não cobre", "connect": "Só responde dentro do que foi autorizado" }
-    ]
-  },
-  "steps": {
-    "title": "Quatro passos até estar no ar",
-    "items": [
-      { "title": "Conversa inicial", "description": "Entendemos como o atendimento funciona hoje e quais perguntas mais se repetem. Sem custo e sem compromisso." },
-      { "title": "Montagem", "description": "Ele lê os documentos do negócio, definimos o jeito dele falar e os limites do que pode responder sozinho." },
-      { "title": "Ajustes sob medida", "description": "Se precisar conectar com a agenda ou o sistema que já é usado, isso é feito e combinado por escrito." },
-      { "title": "No ar, com suporte", "description": "Acompanhamos as primeiras conversas reais e ajustamos. O primeiro mês de suporte está incluso." }
-    ]
-  },
-  "cta": {
-    "title": "Quer ver isso funcionando no seu negócio?",
-    "description": "Teste o assistente ao vivo agora mesmo, sem compromisso, e veja a diferença na prática.",
-    "buttonLabel": "Testar Assistente ao Vivo"
-  },
-  "verticals": [
-    {
-      "id": "buffet",
-      "tabLabel": "Buffet e eventos",
-      "customerQuestion": "Oi, vocês têm data livre pro dia 15 de novembro?",
-      "followUpQuestion": "E quanto fica pra 80 pessoas?",
-      "commonReply1": "Olá! Escolha uma opção:\n1 · Horários\n2 · Valores\n3 · Falar com atendente",
-      "commonReply2": "Não entendi. Escolha uma opção:\n1 · Horários\n2 · Valores\n3 · Falar com atendente",
-      "connectReply1": "Oi! Deixa eu conferir a agenda… o dia 15/11 está livre no período da tarde. Quer que eu já reserve?",
-      "connectReply2": "Para 80 pessoas o pacote fica em R$ 4.200, com 4 horas de festa, buffet completo e equipe.",
-      "commonVerdict": "O cliente desiste e procura outro.",
-      "connectVerdict": "O cliente fecha, às 23h47."
-    },
-    {
-      "id": "clinica",
-      "tabLabel": "Clínica",
-      "customerQuestion": "Boa noite, vocês atendem convênio Unimed?",
-      "followUpQuestion": "Tem horário na quinta de manhã?",
-      "commonReply1": "Olá! Escolha uma opção:\n1 · Agendar\n2 · Cancelar\n3 · Falar com atendente",
-      "commonReply2": "Não entendi. Escolha uma opção:\n1 · Agendar\n2 · Cancelar\n3 · Falar com atendente",
-      "connectReply1": "Boa noite! Sim, atendemos Unimed para consultas e retornos. Guia autorizada só é necessária para exames.",
-      "connectReply2": "Tenho quinta às 9h20 e às 10h40 com a Dra. Helena. Quer que eu reserve algum?",
-      "commonVerdict": "O paciente liga para outra clínica.",
-      "connectVerdict": "O paciente já sai agendado."
-    },
-    {
-      "id": "escola",
-      "tabLabel": "Escola",
-      "customerQuestion": "Oi, qual o horário da reunião de pais do 5º ano?",
-      "followUpQuestion": "E preciso levar algum documento?",
-      "commonReply1": "Olá! Escolha uma opção:\n1 · Matrículas\n2 · Secretaria\n3 · Falar com atendente",
-      "commonReply2": "Não entendi. Escolha uma opção:\n1 · Matrículas\n2 · Secretaria\n3 · Falar com atendente",
-      "connectReply1": "Oi! A reunião do 5º ano é dia 12/09, às 19h, no auditório. A entrada é pelo portão 2.",
-      "connectReply2": "Não precisa documento, só confirmar presença até dia 10 — posso confirmar por aqui, se quiser.",
-      "commonVerdict": "A secretaria responde no dia seguinte.",
-      "connectVerdict": "A secretaria nem precisou entrar."
-    },
-    {
-      "id": "estacio",
-      "tabLabel": "Faculdade",
-      "customerQuestion": "Oi, até quando posso me inscrever no vestibular?",
-      "followUpQuestion": "Tem bolsa para o curso de Direito?",
-      "commonReply1": "Olá! Escolha uma opção:\n1 · Vestibular\n2 · Secretaria\n3 · Falar com atendente",
-      "commonReply2": "Não entendi. Escolha uma opção:\n1 · Vestibular\n2 · Secretaria\n3 · Falar com atendente",
-      "connectReply1": "Oi! As inscrições vão até dia 30/11, direto pelo site. A prova pode ser online ou presencial.",
-      "connectReply2": "Tem sim! Para Direito há bolsa de até 40% pela nota do Enem. Quer que eu simule a mensalidade?",
-      "commonVerdict": "O candidato se inscreve em outra faculdade.",
-      "connectVerdict": "O candidato já sai com a inscrição feita."
-    },
-    {
-      "id": "imob",
-      "tabLabel": "Imobiliária",
-      "customerQuestion": "Esse apartamento do Centro aceita pet?",
-      "followUpQuestion": "Qual o valor do condomínio?",
-      "commonReply1": "Olá! Escolha uma opção:\n1 · Alugar\n2 · Comprar\n3 · Falar com corretor",
-      "commonReply2": "Não entendi. Escolha uma opção:\n1 · Alugar\n2 · Comprar\n3 · Falar com corretor",
-      "connectReply1": "Aceita sim! O condomínio permite animais de até 15kg, conforme o regulamento interno.",
-      "connectReply2": "O condomínio está em R$ 480, já com água e gás. Quer agendar uma visita?",
-      "commonVerdict": "O interessado procura outro anúncio.",
-      "connectVerdict": "O corretor recebe a visita agendada."
-    },
-    {
-      "id": "rh",
-      "tabLabel": "RH",
-      "customerQuestion": "Quantos dias de férias eu tenho acumulados?",
-      "followUpQuestion": "E como faço para solicitar?",
-      "commonReply1": "Olá! Escolha uma opção:\n1 · Benefícios\n2 · Holerite\n3 · Falar com RH",
-      "commonReply2": "Não entendi. Escolha uma opção:\n1 · Benefícios\n2 · Holerite\n3 · Falar com RH",
-      "connectReply1": "Você tem 22 dias disponíveis, com período aquisitivo encerrado em março.",
-      "connectReply2": "É pelo formulário interno, com 30 dias de antecedência. Quer que eu envie o link?",
-      "commonVerdict": "O funcionário vai até o RH pessoalmente.",
-      "connectVerdict": "O RH ganha a manhã de volta."
-    }
-  ],
-  "integrations": {
-    "title": "Vai muito além do agendamento",
-    "description": "O agendamento é só a funcionalidade básica. O InterasisAI Connect se integra a CRMs, bases de dados, APIs e outros sistemas que o seu negócio já usa — tudo dimensionado à necessidade de cada cliente.",
-    "closedScope": "Cada integração é entregue como um projeto de escopo fechado: conversamos sobre o que precisa se conectar, combinamos por escrito e entregamos exatamente o que foi definido, sem custos ocultos.",
-    "categories": [
-      { "id": "crm", "label": "CRM", "description": "Sincroniza contatos, oportunidades e histórico de conversas com o CRM que o negócio já usa." },
-      { "id": "database", "label": "Base de dados", "description": "Consulta e atualiza informações diretamente na base de dados existente do negócio, sem duplicar cadastros." },
-      { "id": "api", "label": "API", "description": "Conecta com sistemas internos ou de terceiros por API, trocando dados em tempo real." },
-      { "id": "mcp", "label": "MCP", "description": "Adota o padrão MCP para conectar o assistente a ferramentas e agentes externos de forma padronizada." },
-      { "id": "hr", "label": "Sistemas de RH", "description": "Integra com sistemas de RH para consultar férias, holerites e outras informações do colaborador." },
-      { "id": "others", "label": "Outras integrações", "description": "Outros sistemas do negócio também podem ser conectados, avaliados caso a caso." }
+  "whatsapp": { "testMessage": "Quero testar o InterasisAI Connect", "planMessage": "Quero assinar o plano {plan}" },
+  "hero": {
+    "pill": "Para qualquer empresa que atende pelo WhatsApp e/ou pelo site",
+    "title": "Seu cliente chama às 23h47. O Connect <em>responde, informa e agenda.</em>",
+    "lead": "Um agente de IA no WhatsApp e/ou no site da sua empresa, treinado com os seus próprios documentos.",
+    "trainedTitle": "O que ele aprende: exemplos",
+    "trainedAriaLabel": "Exemplos do que o agente aprende com os seus documentos",
+    "trained": [
+      { "label": "Clínica", "value": "especialidades e convênios" },
+      { "label": "Hotel e pousada", "value": "diárias e serviços" },
+      { "label": "Escola", "value": "mensalidades e turmas" },
+      { "label": "Buffet", "value": "pacotes e cardápios" }
     ],
-    "diagram": {
-      "nucleusLabel": "InterasisAI Connect — chat e agentes",
-      "ariaLabel": "Diagrama: núcleo do InterasisAI Connect (chat e agentes) conectado a CRM, base de dados, API, MCP, sistemas de RH e outras integrações",
-      "caption": "O núcleo de chat e agentes se conecta a cada ambiente do seu negócio."
+    "guaranteesAriaLabel": "Como ele atende",
+    "guarantees": [
+      "Sem menu travado",
+      "Sem resposta inventada",
+      "Sem ninguém esperando até o dia seguinte"
+    ],
+    "ctaTest": "Quero testar: falar no WhatsApp",
+    "ctaPlans": "Ver planos e preços",
+    "ctaDemo": "▶ Ver a demonstração",
+    "phone": {
+      "ariaLabel": "Exemplo de conversa no WhatsApp com o InterasisAI Connect",
+      "avatar": "C",
+      "name": "Clínica Vida Plena",
+      "status": "online agora • responde na hora",
+      "tag": "Connect",
+      "input": "Digite uma mensagem",
+      "messages": [
+        { "who": "client", "text": "Oi! Vocês atendem cardiologia? Preciso marcar uma consulta.", "time": "23h47" },
+        { "who": "bot", "text": "Atendemos sim! Temos cardiologia de segunda a sexta. Você tem algum convênio ou seria particular?", "time": "23h47" },
+        { "who": "client", "text": "Particular. Quanto fica e tem horário essa semana?", "time": "23h48" },
+        { "who": "bot", "text": "A consulta particular de cardiologia fica <b>R$ 280</b>. Temos horário <b>quinta às 14h30</b> e <b>sexta às 9h</b>. Quer que eu reserve um deles para você?", "time": "23h48" },
+        { "who": "client", "text": "Pode ser quinta às 14h30.", "time": "23h49" },
+        { "who": "bot", "text": "Perfeito, sua consulta está agendada para <b>quinta, às 14h30</b>. Já está na agenda da clínica e você vai receber a confirmação e as orientações de preparo aqui. Até lá!", "time": "23h49" }
+      ],
+      "caption": "Conversa de exemplo (simulação ilustrativa): dúvida sobre especialidade, valor e agendamento de consulta, em 2 minutos, de madrugada. Nome, horários e valor são ilustrativos."
     }
+  },
+  "demo": {
+    "label": "Demonstração",
+    "title": "A mesma conversa. Dois desfechos completamente diferentes.",
+    "sub": "O cliente pergunta do jeito dele, fora do roteiro. Alterne entre os dois atendentes e veja o desfecho. Simulação ilustrativa: nome, horários e valor são exemplos.",
+    "toggleAriaLabel": "Alternar demonstração",
+    "toggleBad": "Chatbot comum",
+    "toggleGood": "Com o Connect",
+    "replay": "↻ Repetir a conversa",
+    "liveTitle": "Teste a IA ao vivo",
+    "liveHint": "Escolha um exemplo e converse agora com o agente de demonstração:",
+    "liveOptions": {
+      "clinica": "Clínica",
+      "escola": "Escola",
+      "buffet": "Buffet",
+      "imob": "Imobiliária",
+      "rh": "RH",
+      "estacio": "Faculdade"
+    },
+    "whyTitle": "Por que isso acontece?",
+    "why": [
+      "O chatbot comum só conhece botões de menu. Quando a pessoa sai do roteiro (e ela sempre sai), a conversa morre e ela procura quem respondeu primeiro.",
+      "O Connect entende a pergunta livre e responde só com o que está nos seus documentos. Se foge do autorizado, passa para um <b>humano</b> com o resumo da conversa."
+    ],
+    "scenarios": {
+      "bad": {
+        "title": "Atendimento com chatbot comum",
+        "badge": "Conversa perdida",
+        "verdictTitle": "Paciente sem resposta e sem consulta marcada",
+        "verdictText": "O robô só conhece botões. Quando o paciente pergunta do jeito dele, a conversa trava no menu, ninguém agenda nada e ele marca na clínica que respondeu primeiro.",
+        "messages": [
+          { "who": "client", "text": "Oi! Vocês atendem cardiologia? Preciso marcar uma consulta.", "time": "23h47" },
+          { "who": "bot", "text": "Olá! Escolha uma opção:\n1 — Ver especialidades\n2 — Falar com atendente\n3 — Endereço", "time": "23h47" },
+          { "who": "client", "text": "Quero saber o valor da consulta particular e os horários", "time": "23h48" },
+          { "who": "bot", "text": "Não entendi. Escolha uma opção:\n1 — Ver especialidades\n2 — Falar com atendente\n3 — Endereço", "time": "23h48" },
+          { "who": "client", "text": "Atendente, por favor", "time": "23h49" },
+          { "who": "bot", "text": "Nosso horário de atendimento é de segunda a sexta, das 9h às 18h. Obrigado pelo contato!", "time": "23h49" }
+        ]
+      },
+      "good": {
+        "title": "Atendimento com o Connect",
+        "badge": "Resolve sozinho",
+        "verdictTitle": "Paciente atendido e consulta agendada",
+        "verdictText": "O Connect entende a pergunta livre, consulta as informações reais da clínica, passa o valor da consulta particular e agenda no Google Calendar sem ninguém da equipe acordado.",
+        "messages": [
+          { "who": "client", "text": "Oi! Vocês atendem cardiologia? Preciso marcar uma consulta.", "time": "23h47" },
+          { "who": "bot", "text": "Atendemos sim! Temos cardiologia de segunda a sexta. Você tem algum convênio ou seria particular?", "time": "23h47" },
+          { "who": "client", "text": "Particular. Quanto fica e tem horário essa semana?", "time": "23h48" },
+          { "who": "bot", "text": "A consulta particular de cardiologia fica <b>R$ 280</b>. Temos <b>quinta às 14h30</b> e <b>sexta às 9h</b>. Quer que eu reserve um deles?", "time": "23h48" },
+          { "who": "client", "text": "Pode ser quinta às 14h30.", "time": "23h49" },
+          { "who": "bot", "text": "Perfeito, agendei sua consulta para <b>quinta, às 14h30</b>. Já está na agenda e a confirmação vai por aqui, com as orientações de preparo.", "time": "23h49" }
+        ]
+      }
+    }
+  },
+  "segments": {
+    "label": "Para quem é",
+    "title": "Para quem é o Connect",
+    "sub": "Para qualquer empresa que atende pelo WhatsApp e/ou pelo site, com prioridade para clínicas médicas, nesta ordem:",
+    "talkWhatsApp": "Falar no WhatsApp",
+    "items": [
+      { "id": "clinic", "num": "01", "title": "Clínicas médicas", "text": "Responde sobre especialidades, médicos, convênios aceitos, valor da consulta particular, preparo de exames e horários livres. E agenda a consulta direto na agenda, sem a recepção parar o que está fazendo." },
+      { "id": "hotel", "num": "02", "title": "Hotéis", "text": "Informa diárias, tipos de quarto, café da manhã, estacionamento, check-in/check-out e disponibilidade, e conduz o hóspede até a reserva, inclusive de madrugada e em feriado." },
+      { "id": "inn", "num": "03", "title": "Pousadas", "text": "Atende quem está planejando a viagem no fim de semana: valores por período, o que está incluso, passeios, regras para pets e reserva de datas, sem depender só do dono no celular." },
+      { "id": "school", "num": "04", "title": "Escolas", "text": "Tira dúvidas de pais e responsáveis sobre mensalidades, turmas e idades, documentos para matrícula, horários e calendário, e agenda a visita à escola." },
+      { "id": "buffet", "num": "05", "title": "Buffets e eventos", "text": "Passa pacotes e valores por número de convidados, verifica datas livres e agenda a visita ao espaço. É o exemplo clássico de quem decide a festa à noite." },
+      { "id": "other", "num": "+", "title": "Outro segmento?", "text": "Se o seu negócio recebe as mesmas perguntas todos os dias no WhatsApp e trabalha com agenda, o Connect se adapta aos seus documentos. Fale com a gente na demonstração." }
+    ],
+    "footer": "E para <b>qualquer empresa que atende pelo WhatsApp e/ou pelo site</b>: os segmentos acima são onde o Connect tem mais força hoje, mas não são um limite. Se a sua empresa responde perguntas repetidas e agenda atendimentos, a base é montada com os seus documentos."
+  },
+  "pains": {
+    "label": "O problema",
+    "title": "Quem precisa de atendimento não espera o horário comercial.",
+    "sub": "A decisão acontece à noite e no fim de semana. Quem responde primeiro, com a informação certa, sai na frente.",
+    "items": [
+      { "num": "01", "title": "Mensagem de madrugada, resposta só no dia seguinte", "text": "Até lá, o cliente já fechou com outro. Cada conversa sem resposta é uma venda que você nem soube que perdeu." },
+      { "num": "02", "title": "As mesmas perguntas, o dia inteiro", "text": "Convênio, diária, mensalidade, data livre… Sua equipe passa o dia respondendo o repetido." },
+      { "num": "03", "title": "Menu de robô afasta quem quer resolver", "text": "“Digite 1 para agendamento…” A pessoa quer resposta, não labirinto, e fecha a conversa." }
+    ]
+  },
+  "how": {
+    "label": "Como funciona",
+    "title": "Do envio dos documentos ao atendimento no ar em 4 passos",
+    "sub": "Ele aprende com a sua empresa, não com a internet, e só fala dentro dos limites que você definir.",
+    "steps": [
+      { "title": "Você envia os documentos", "text": "Tabelas, preços, regras e perguntas frequentes, tudo em um único envio, no formato que você já usa." },
+      { "title": "Conecta o WhatsApp", "text": "Você lê o QR Code no portal e conecta o WhatsApp Business da empresa, no seu número." },
+      { "title": "Agente montado e testado", "text": "Montamos o agente com o seu tom e os seus limites e testamos antes de ir ao ar." },
+      { "title": "No ar, com 1 revisão", "text": "Publicamos no WhatsApp e/ou no site. Depois da entrega, 1 revisão com todos os ajustes juntos, em até 7 dias." }
+    ]
+  },
+  "photo": {
+    "alt": "Salão de buffet decorado para casamento, um dos segmentos atendidos pelo Connect, além de clínicas, hotéis, pousadas e escolas",
+    "title": "Feito para quem vive de agenda, reserva e atendimento",
+    "text": "Perguntas repetidas, valor que depende da tabela e gente decidindo fora do horário comercial: é esse atendimento que o Connect automatiza."
+  },
+  "compare": {
+    "label": "Comparativo",
+    "title": "Chatbot comum × InterasisAI Connect",
+    "ariaLabel": "Comparativo entre chatbot comum e InterasisAI Connect",
+    "headers": { "criterion": "Critério", "common": "Chatbot comum", "connect": "InterasisAI Connect" },
+    "rows": [
+      { "criterion": "Como responde", "common": "Frases cadastradas e botões de menu", "connect": "A partir dos documentos reais da sua empresa" },
+      { "criterion": "Pergunta fora do roteiro", "common": "Trava, repete o menu ou encerra a conversa", "connect": "Entende a intenção e responde dentro do autorizado" },
+      { "criterion": "Valores e informações", "common": "Não informa e manda “falar com atendente”", "connect": "Passa o valor pela sua tabela: consulta, diária, mensalidade ou pacote" },
+      { "criterion": "Agendamento", "common": "Não agenda", "connect": "Marca consulta, reserva ou visita direto no Google Calendar" },
+      { "criterion": "Horário", "common": "Limitado à equipe disponível", "connect": "24h, no WhatsApp e/ou no site" },
+      { "criterion": "Quando não sabe", "common": "Responde qualquer coisa ou some", "connect": "Não inventa: registra e passa para um humano" },
+      { "criterion": "Integrações", "common": "Fechado, sem integração", "connect": "CRM leve no Gestão Ativa; banco de dados e APIs sob medida" }
+    ]
+  },
+  "plans": {
+    "label": "Planos e preços",
+    "title": "Escolha o plano pelo que a IA precisa fazer",
+    "sub": "Mensalidade + implantação única. Escolha o plano e continue pelo WhatsApp. Esta página nunca pede o seu cartão.",
+    "rules": [
+      "Implantação única, paga uma só vez.",
+      "O prazo começa a contar depois que o cliente enviar todos os documentos em um único envio e concluir a conexão do WhatsApp Business, com a leitura do QR Code no portal.",
+      "Depois da entrega, 1 revisão, com todos os ajustes juntos, em até 7 dias. Mudança depois disso é upgrade de plano ou cobrança à parte."
+    ],
+    "perMonth": "/mês",
+    "setup": "Implantação única: {amount}, paga uma só vez.",
+    "delivery": "Prazo: até {days} {unit} após o envio completo da documentação e a leitura do QR Code no WhatsApp Business.",
+    "businessDay": "dia útil",
+    "businessDays": "dias úteis",
+    "trial": "Teste: {days} dias ou {conversations} conversas, o que acabar primeiro. Depois, {price}/mês ou a IA para de responder. O teste é da mensalidade, não da implantação.",
+    "revision": "1 revisão em até 7 dias após a entrega, com todos os ajustes juntos.",
+    "notIncludedLabel": "Não inclui:",
+    "ctaSubscribe": "Assinar pelo WhatsApp",
+    "items": {
+      "essential": {
+        "name": "Essencial",
+        "features": [
+          "1 número de WhatsApp, atendimento no WhatsApp",
+          "Agente treinado com os documentos e textos da empresa",
+          "Responde dúvidas, passa valores e informações certas",
+          "Passa para um humano quando precisa, com histórico",
+          "Até <b>300 conversas/mês</b>"
+        ],
+        "notIncluded": "agenda no Google Calendar, confirmação, remarcação ou antecipação de horários, integração com CRM, banco de dados ou API."
+      },
+      "professional": {
+        "name": "Profissional",
+        "features": [
+          "Tudo do Essencial",
+          "Agenda no Google Calendar: marca consulta, reserva ou visita de verdade",
+          "Até <b>500 conversas/mês</b>",
+          "WhatsApp e/ou site"
+        ],
+        "notIncluded": "confirmação ativa, remarcação ou antecipação de horários, integração com CRM."
+      },
+      "active": {
+        "name": "Gestão Ativa",
+        "features": [
+          "Tudo do Profissional",
+          "Gestão ativa da agenda: a IA confirma no WhatsApp se o cliente vai comparecer, oferece remarcar e, se um horário liberar, chama quem está marcado para depois para ver se quer adiantar",
+          "Integração leve com CRM",
+          "Até <b>1.500 conversas/mês</b>"
+        ],
+        "notIncluded": "integração com banco de dados, API ou sistema interno (sob medida, abaixo)."
+      }
+    },
+    "custom": {
+      "line": "Precisa de integração sob medida com banco de dados, API ou sistema interno? Fale no WhatsApp. A partir de {price}/mês + projeto a partir de {setup}, escopo fechado por escrito.",
+      "cta": "Falar no WhatsApp"
+    },
+    "metaNote": "<b>Mensalidade da InterasisAI ≠ custos da Meta:</b> são duas cobranças separadas. A mensalidade acima é só da InterasisAI. As mensagens iniciadas pela sua empresa no WhatsApp são cobradas <b>pela Meta, direto no cartão da sua empresa</b>. Esse custo não está incluído na mensalidade e não passa pela InterasisAI. Por isso cada plano tem um limite de conversas, para você acompanhar o volume sem surpresa.",
+    "paymentNote": "<b>Pagamento seguro, fora desta página:</b> nenhum dado de cartão é digitado aqui. A assinatura é concluída no checkout do Asaas; enquanto ele não estiver no ar, cada plano começa pela conversa no WhatsApp, no botão do próprio card."
+  },
+  "faq": {
+    "label": "Perguntas frequentes",
+    "title": "Antes de você perguntar no WhatsApp…",
+    "items": [
+      { "question": "Ele pode inventar um preço ou dar orientação médica?", "answer": "Não. Ele só responde com o que está nos documentos que você autorizou. O que não está na base, ele registra e passa para a sua equipe. Em clínica, não dá diagnóstico nem orientação médica." },
+      { "question": "Serve para o meu segmento?", "answer": "Clínicas médicas, hotéis, pousadas, escolas e buffets são alguns exemplos. Se a sua empresa recebe mensagens repetidas no WhatsApp (preço, horário, agenda, reserva) ou vende produtos por cardápio ou catálogo, o Connect serve. E dá para integrar com o seu sistema também (banco de dados, API ou sistema interno), na integração sob medida." },
+      { "question": "Preciso trocar meu número de WhatsApp?", "answer": "Não. Ele usa o WhatsApp Business da sua empresa, no seu número. O widget no site é opcional: só o WhatsApp já basta." },
+      { "question": "Posso atualizar tabelas e informações depois?", "answer": "Sim. Mudou preço, convênio, diária ou cardápio? Envie o documento atualizado e a base é revisada. Fora da revisão da entrega, vale upgrade de plano ou cobrança à parte." },
+      { "question": "Existe fidelidade ou multa?", "answer": "As condições são apresentadas por escrito antes de qualquer pagamento: mensalidade + implantação única, conforme o plano." }
+    ]
+  },
+  "final": {
+    "title": "Na próxima vez que chamarem às 23h47, quem responde?",
+    "text": "Chame no WhatsApp e fale com o próprio Connect: ele tira suas dúvidas e agenda a implantação com a nossa equipe.",
+    "ctaTest": "Quero testar: falar no WhatsApp",
+    "ctaDemo": "Rever a demonstração"
   }
 }

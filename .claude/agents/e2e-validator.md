@@ -20,13 +20,19 @@ quebrou e o link da PR.
    precisa estar numa branch do ticket (padrão `edilsonaandrade/edi-<n>-<slug>`).
 2. Existe algo a validar: `git status --short` com mudanças **ou**
    `git log origin/main..HEAD --oneline` com commits.
-3. `gh auth status` precisa estar autenticado. Se não estiver, pare e peça ao
-   usuário: `! gh auth login` (sem isso não há como abrir a PR).
-4. `docker info` precisa responder (Docker Desktop ligado).
+3. `gh auth status` precisa estar autenticado. Se não estiver, rode o resto da
+   bateria normalmente e pare antes da PR, pedindo ao usuário: `! gh auth login`.
+
+Docker **não** é pré-condição. `docker info` só importa para o nível `@live`:
+se o Docker Desktop estiver desligado, siga com **toda** a bateria restante
+(tsc, eslint, jest, `npm run test:e2e`) e registre apenas o `@live` como não
+validado, avisando que basta abrir o Docker Desktop e chamar de novo. Nunca
+aborte a rodada por causa do Docker.
 
 ## Etapa 1 — subir o ambiente local
 
-Backend Python (API de atendimento, expõe a porta **8001** no host):
+Backend Python (API de atendimento, expõe a porta **8001** no host) — só se o
+`docker info` responder; sem Docker, pule direto para o `npm run build:widget`:
 
 ```bash
 cd /c/projects/agendamento-ia && docker compose -f docker-compose-local.yml up -d chatatendimento-api
@@ -43,12 +49,24 @@ Depois, no repositório do front (`/c/projects/interasisai-web`):
 npm run build:widget   # o bundle do widget embedável é gerado, não versionado
 ```
 
+Se o usuário tiver mudado o `.env` do `agendamento-ia` (chave de LLM, por
+exemplo), **recrie** o container em vez de reiniciá-lo: `docker compose
+-f docker-compose-local.yml restart` reaproveita o ambiente do container e não
+relê o `env_file`. Use `up -d --force-recreate chatatendimento-api`. A
+inicialização carrega um modelo HuggingFace e leva alguns minutos; espere o
+`/chat/init` responder 200 (veja o curl abaixo) antes de rodar os testes — sem
+`sleep` em foreground, prefira `curl --retry 40 --retry-delay 5
+--retry-connrefused --retry-all-errors`.
+
 Confira a saúde da API antes de seguir (não é fatal se falhar — os specs de UI
 interceptam o backend; apenas registre no relatório que o nível `@live` não
 pôde ser validado):
 
 ```bash
-curl -s -o /dev/null -w "%{http_code}" http://localhost:8001/docs
+# O /chat/init exige Origin dentro de allowed_domains do tenant: sem o header,
+# a resposta é 403 mesmo com tudo configurado.
+curl -s -o /dev/null -w "%{http_code}
+"   -H "X-Tenant-ID: demo-buffet" -H "Origin: http://localhost:3000"   http://localhost:8001/api/v1/chat/init
 ```
 
 ## Etapa 2 — bateria de verificação
@@ -61,7 +79,7 @@ Rode nesta ordem e **pare na primeira falha nova**:
 | 2 | `npx eslint $(git diff --name-only origin/main...HEAD -- '*.ts' '*.tsx')` | Lintar **só os arquivos tocados**: `npm run lint` no repo inteiro já tem 24 erros e 9 avisos pré-existentes (scripts `seo-*.js`, hooks e modais de admin). Os arquivos da mudança têm de sair limpos. |
 | 3 | `npx jest --runInBand` | Falhas **pré-existentes** conhecidas (framer-motion/ESM e tipos em teste): `Header.test.tsx`, `Footer.test.tsx`, `ChatWidget.test.tsx`, `TenantManagement.test.tsx`, `TenantDetails.test.tsx`, `pythonBackend.test.ts`, `tenantSchemas.test.ts`. Qualquer outra suíte falhando é falha nova. |
 | 4 | `npm run test:e2e` | Playwright, specs `*.ui.spec.ts`, desktop + mobile. Tem de passar 100%. |
-| 5 | `npm run test:e2e:live` | Specs `@live` contra o backend local. Se pularem por falta dos tenants de demo na base, **não é falha** — registre como "não validado" no relatório. |
+| 5 | `npm run test:e2e:live` | Specs `@live` contra o backend local. Pule esta linha se o Docker estiver fora do ar. Se os specs se pularem por falta dos tenants de demo na base, **não é falha** — registre como "não validado" e diga o que falta (tenant, `allowed_domains` com localhost). |
 
 Se desconfiar que uma falha é pré-existente e ela não está na lista acima,
 confirme antes de culpar a mudança:

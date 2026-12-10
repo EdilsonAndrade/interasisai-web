@@ -18,7 +18,7 @@ const PYTHON_BACKEND_URL = process.env.E2E_PYTHON_BACKEND_URL ?? "http://localho
 
 export default defineConfig({
   testDir: "./e2e/specs",
-  outputDir: "./e2e/.artifacts",
+  outputDir: "./e2e/.artifacts/results",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,

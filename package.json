@@ -11,7 +11,7 @@
     "lint": "eslint .",
     "test": "jest --runInBand",
     "test:e2e": "playwright test --grep-invert @live",
-    "test:e2e:live": "playwright test --grep @live",
+    "test:e2e:live": "playwright test --grep @live --workers=1",
     "test:e2e:all": "playwright test",
     "test:e2e:report": "playwright show-report e2e/.artifacts/html",
     "seo:compare": "node seo-compare.js",

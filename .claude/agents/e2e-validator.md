@@ -49,12 +49,24 @@ Depois, no repositório do front (`/c/projects/interasisai-web`):
 npm run build:widget   # o bundle do widget embedável é gerado, não versionado
 ```
 
+Se o usuário tiver mudado o `.env` do `agendamento-ia` (chave de LLM, por
+exemplo), **recrie** o container em vez de reiniciá-lo: `docker compose
+-f docker-compose-local.yml restart` reaproveita o ambiente do container e não
+relê o `env_file`. Use `up -d --force-recreate chatatendimento-api`. A
+inicialização carrega um modelo HuggingFace e leva alguns minutos; espere o
+`/chat/init` responder 200 (veja o curl abaixo) antes de rodar os testes — sem
+`sleep` em foreground, prefira `curl --retry 40 --retry-delay 5
+--retry-connrefused --retry-all-errors`.
+
 Confira a saúde da API antes de seguir (não é fatal se falhar — os specs de UI
 interceptam o backend; apenas registre no relatório que o nível `@live` não
 pôde ser validado):
 
 ```bash
-curl -s -o /dev/null -w "%{http_code}" http://localhost:8001/docs
+# O /chat/init exige Origin dentro de allowed_domains do tenant: sem o header,
+# a resposta é 403 mesmo com tudo configurado.
+curl -s -o /dev/null -w "%{http_code}
+"   -H "X-Tenant-ID: demo-buffet" -H "Origin: http://localhost:3000"   http://localhost:8001/api/v1/chat/init
 ```
 
 ## Etapa 2 — bateria de verificação

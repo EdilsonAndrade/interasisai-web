@@ -1,6 +1,7 @@
 {
   "eyebrowPrefix": "Demo",
-  "instruction": "Click the chat icon in the bottom-right corner to talk to the assistant.",
+  "instruction": "The chat is already open in the bottom-right corner: type your question there and the assistant answers right away.",
+  "widgetGreeting": "Hi! I am the assistant in this {nicho} demo. Type your question below and I will answer right away.",
   "refreshHint": "If the chat doesn't appear, click here to refresh the page",
   "metadataTitle": "Demo · {nicho} | Interasis AI",
   "metadataNotFoundTitle": "Demo not found",

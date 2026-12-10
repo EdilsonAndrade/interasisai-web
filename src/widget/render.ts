@@ -13,6 +13,13 @@ export type WidgetAppearance = {
   primaryColor?: string;
   greetingMessage?: string;
   tenantName?: string;
+  /**
+   * Monta o painel já aberto, em vez de só o balão. Usado pelas páginas de
+   * demonstração (/[locale]/demo/[slug]) para a pessoa ver onde testar sem
+   * precisar clicar. O widget instalado no site do cliente não usa isso —
+   * lá o padrão continua fechado (EDI-146).
+   */
+  openOnLoad?: boolean;
 };
 
 const INTERASIS_BRAND_URL = "https://interasisai.com.br";
@@ -128,11 +135,11 @@ export function mountWidget(appearance: WidgetAppearance = {}): void {
 
   let isOpen = false;
 
-  function setOpen(next: boolean): void {
+  function setOpen(next: boolean, focusInput = true): void {
     isOpen = next;
     panel.hidden = !isOpen;
     bubble.hidden = isOpen;
-    if (isOpen) {
+    if (isOpen && focusInput) {
       setTimeout(() => textarea.focus(), 50);
     }
   }
@@ -201,4 +208,10 @@ export function mountWidget(appearance: WidgetAppearance = {}): void {
 
   renderMessages(getState());
   subscribe(renderMessages);
+
+  // Sem focar o input: em celular o foco automático abre o teclado e esconde
+  // metade da página da demo.
+  if (appearance.openOnLoad) {
+    setOpen(true, false);
+  }
 }

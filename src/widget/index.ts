@@ -10,6 +10,27 @@ import { mountWidget } from "./render";
 declare const __INTERASIS_TENANT_ID__: string;
 declare const __INTERASIS_TENANT_NAME__: string;
 
+// Sinalizadores opcionais que a página hospedeira define em `window` ANTES de
+// injetar o <script> do widget. Só as páginas de demonstração do produto os
+// usam (src/components/chat/DemoWidgetLoader.tsx) — no site do cliente eles
+// não existem e o widget carrega fechado, como sempre (EDI-146).
+type WidgetHostFlags = {
+  __INTERASIS_WIDGET_OPEN_ON_LOAD__?: boolean;
+  __INTERASIS_WIDGET_GREETING__?: string;
+};
+
+function readHostFlags(): WidgetHostFlags {
+  if (typeof window === "undefined") return {};
+  const host = window as unknown as WidgetHostFlags;
+  return {
+    __INTERASIS_WIDGET_OPEN_ON_LOAD__: host.__INTERASIS_WIDGET_OPEN_ON_LOAD__ === true,
+    __INTERASIS_WIDGET_GREETING__:
+      typeof host.__INTERASIS_WIDGET_GREETING__ === "string"
+        ? host.__INTERASIS_WIDGET_GREETING__.trim()
+        : undefined,
+  };
+}
+
 async function bootstrap(): Promise<void> {
   const tenantId =
     typeof __INTERASIS_TENANT_ID__ === "string" ? __INTERASIS_TENANT_ID__.trim() : "";
@@ -24,7 +45,13 @@ async function bootstrap(): Promise<void> {
   // Per FR-004 / contracts/widget-loader-contract.md.
   if (!ok) return;
 
-  mountWidget({ tenantName: tenantName || undefined });
+  const flags = readHostFlags();
+
+  mountWidget({
+    tenantName: tenantName || undefined,
+    openOnLoad: flags.__INTERASIS_WIDGET_OPEN_ON_LOAD__ === true ? true : undefined,
+    greetingMessage: flags.__INTERASIS_WIDGET_GREETING__ || undefined,
+  });
 }
 
 void bootstrap();

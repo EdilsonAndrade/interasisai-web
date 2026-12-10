@@ -29,18 +29,12 @@ test.describe("smoke das páginas públicas", () => {
     expect(response?.status()).toBe(404);
   });
 
-  // Ruído conhecido e já rastreado de scripts de terceiros — não é erro da
-  // aplicação, então não derruba o smoke. O relatório do /start-e2e lista
-  // tudo o que foi ignorado aqui.
-  const KNOWN_CONSOLE_NOISE = [/googletagmanager/i, /connect\.facebook\.net/i];
-
-  test("o console não acusa erro da aplicação ao abrir a home", async ({ page }) => {
+  // Sem filtro de ruído: o CSP que bloqueava o Google Analytics foi corrigido
+  // no EDI-147, então qualquer erro de console na home é erro de verdade.
+  test("o console não acusa nenhum erro ao abrir a home", async ({ page }) => {
     const errors: string[] = [];
     page.on("console", (message) => {
-      if (message.type() !== "error") return;
-      const text = message.text();
-      if (KNOWN_CONSOLE_NOISE.some((pattern) => pattern.test(text))) return;
-      errors.push(text);
+      if (message.type() === "error") errors.push(message.text());
     });
 
     await page.goto("/pt-BR");

@@ -30,15 +30,30 @@ const facebookScriptSrc = "https://connect.facebook.net";
 const facebookFrameSrc = "https://www.facebook.com https://web.facebook.com https://staticxx.facebook.com";
 // Portal do cliente (EDI-139): busca do endereço pelo CEP na aba Assinatura.
 const viaCepOrigin = "https://viacep.com.br";
-const connectSrc = ["'self'", bffOrigin, pythonOrigin, "https://graph.facebook.com https://www.facebook.com", viaCepOrigin]
+// Google Analytics 4 (EDI-147): o gtag.js é carregado em
+// src/app/[locale]/layout.tsx. Sem estes domínios o próprio CSP bloqueia o
+// script e o site não coleta nada.
+const googleTagScriptSrc = "https://www.googletagmanager.com";
+const googleAnalyticsConnectSrc =
+  "https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
+const googleAnalyticsImgSrc =
+  "https://*.google-analytics.com https://*.googletagmanager.com";
+const connectSrc = [
+  "'self'",
+  bffOrigin,
+  pythonOrigin,
+  "https://graph.facebook.com https://www.facebook.com",
+  viaCepOrigin,
+  googleAnalyticsConnectSrc,
+]
   .filter(Boolean)
   .join(" ");
 
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${facebookScriptSrc}`,
+  `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${facebookScriptSrc} ${googleTagScriptSrc}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://*.facebook.com https://*.fbcdn.net",
+  `img-src 'self' data: blob: https://*.facebook.com https://*.fbcdn.net ${googleAnalyticsImgSrc}`,
   "media-src 'self' blob:",
   "font-src 'self' data:",
   `connect-src ${connectSrc}`,

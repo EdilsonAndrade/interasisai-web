@@ -50,3 +50,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# playwright (relatorios, traces e screenshots dos testes e2e)
+/e2e/.artifacts/
+/playwright-report/
+/test-results/

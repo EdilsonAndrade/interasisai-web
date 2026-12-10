@@ -12,7 +12,7 @@ const config = {
     "^@/(.*)$": "<rootDir>/src/$1",
   },
   setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],
-  testPathIgnorePatterns: ["<rootDir>/.next/", "<rootDir>/node_modules/"],
+  testPathIgnorePatterns: ["<rootDir>/.next/", "<rootDir>/node_modules/", "<rootDir>/e2e/"],
   transformIgnorePatterns: [
     "node_modules/(?!(next-intl|use-intl|intl-messageformat|@formatjs)/)",
   ],

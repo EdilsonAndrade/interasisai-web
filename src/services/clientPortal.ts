@@ -190,6 +190,51 @@ export function disconnectWhatsAppOfficial() {
   return request<null>("/api/portal/client/whatsapp-official", { method: "DELETE" });
 }
 
+// ---------------------------------------------------------------------------
+// Painel de resultados (D5) — números de D1 a D4 do próprio tenant
+// ---------------------------------------------------------------------------
+
+export type ClientResults = {
+  periodo: { start: string; end: string; timezone: string };
+  /** Primeiro registro do tenant nas tabelas da agenda inteligente. */
+  dados_desde: string | null;
+  /** Decimal em string ("150.00"); null quando o dono não cadastrou. */
+  ticket_medio: string | null;
+  confirmacao: { pedidos_enviados: number; confirmados: number; cancelados_antecipado: number; nao_confirmou: number };
+  fila_espera: { vagas_abertas: number; preenchidas_fila: number; preenchidas_adiantar: number };
+  recuperacao_leads: { leads_contatados: number; responderam: number; agendaram: number };
+  retorno: { lembretes_enviados: number; agendaram: number };
+  horarios_recuperados: {
+    total: number;
+    preenchimentos: number;
+    recuperacao_leads: number;
+    retorno: number;
+    /** Só vem preenchido com ticket médio cadastrado. */
+    valor: string | null;
+  };
+  semanal: { semana_inicio: string; recuperados: number; confirmados: number }[];
+};
+
+export type ClientResultsSettings = { average_ticket: string | null };
+
+export function getClientResults(period?: { start?: string; end?: string }) {
+  const params = new URLSearchParams();
+  if (period?.start) params.set("start", period.start);
+  if (period?.end) params.set("end", period.end);
+  const query = params.toString();
+  return request<ClientResults>(`/api/portal/client/results${query ? `?${query}` : ""}`);
+}
+
+export function getClientResultsSettings() {
+  return request<ClientResultsSettings>("/api/portal/client/results/settings");
+}
+
+export function updateClientResultsSettings(averageTicket: number | null) {
+  return request<ClientResultsSettings>("/api/portal/client/results/settings", {
+    method: "PATCH",
+    body: JSON.stringify({ average_ticket: averageTicket }),
+  });
+}
 // --------------------------------------------------------- assinatura (EDI-139)
 
 export type ClientSubscriptionStatus =

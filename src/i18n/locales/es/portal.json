@@ -216,6 +216,67 @@
       "range": "{field}: usa un valor entre {min} y {max}."
     }
   },
+  "results": {
+    "menu": "Resultados",
+    "title": "Resultados de la agenda",
+    "subtitle": "Lo que la confirmación de asistencia, la lista de espera, la recuperación de contactos y el recordatorio de regreso trajeron en el período.",
+    "loading": "Cargando resultados...",
+    "retry": "Intentar de nuevo",
+    "dataSince": "Datos disponibles desde {date}. Antes de eso el sistema aún no registraba estos números.",
+    "noDataYet": "Aún no hay datos registrados para este período.",
+    "period": {
+      "start": "Desde",
+      "end": "Hasta",
+      "apply": "Aplicar",
+      "currentMonth": "Mes actual",
+      "showing": "Período: {start} a {end}"
+    },
+    "recovered": {
+      "title": "Horarios recuperados",
+      "breakdown": "{fills} cupos ocupados, {leads} de contactos recuperados y {returns} de recordatorios de regreso",
+      "value": "Valor estimado recuperado: {value}",
+      "noTicket": "Registra el ticket promedio abajo para ver el valor estimado."
+    },
+    "groups": {
+      "confirmation": "Confirmación de asistencia",
+      "waitlist": "Lista de espera",
+      "leads": "Recuperación de contactos",
+      "returns": "Recordatorio de regreso"
+    },
+    "metrics": {
+      "requestsSent": "Solicitudes enviadas",
+      "confirmed": "Confirmados",
+      "cancelledEarly": "Cancelados con anticipación",
+      "notConfirmed": "No confirmaron",
+      "slotsOpened": "Cupos abiertos",
+      "filledWaitlist": "Ocupados por la lista",
+      "filledEarlier": "Ocupados adelantando horario",
+      "leadsContacted": "Contactos buscados",
+      "leadsReplied": "Respondieron",
+      "leadsBooked": "Agendaron",
+      "remindersSent": "Recordatorios enviados",
+      "returnsBooked": "Agendaron"
+    },
+    "weekly": {
+      "title": "Por semana",
+      "recovered": "Recuperados",
+      "confirmed": "Confirmados",
+      "bar": "Semana del {week}: {recovered} recuperados, {confirmed} confirmados"
+    },
+    "ticket": {
+      "label": "Ticket promedio (R$)",
+      "hint": "Valor promedio de una atención. Solo se usa para estimar el valor recuperado. Déjalo vacío para no mostrar valores.",
+      "save": "Guardar",
+      "saved": "Ticket promedio guardado.",
+      "cleared": "Ticket promedio eliminado.",
+      "invalid": "Ingresa un valor entre 0 y 999.999,99."
+    },
+    "errors": {
+      "load": "No se pudieron cargar los resultados.",
+      "save": "No se pudo guardar. Inténtalo de nuevo.",
+      "period": "La fecha final no puede ser anterior a la inicial."
+    }
+  },
   "subscription": {
     "menu": "Suscripción",
     "title": "Tu suscripción",

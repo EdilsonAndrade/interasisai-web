@@ -1,6 +1,6 @@
 "use client";
 
-import { CreditCard, Hand, Loader2, LogOut, MessageCircle } from "lucide-react";
+import { BarChart3, CreditCard, Hand, Loader2, LogOut, MessageCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useClientPortalSession } from "@/hooks/useClientPortalSession";
@@ -8,14 +8,16 @@ import { PortalChangePasswordForm } from "./PortalChangePasswordForm";
 import { PortalHumanHandoffPanel } from "./PortalHumanHandoffPanel";
 import { PortalLoginForm } from "./PortalLoginForm";
 import { PortalOfficialWhatsAppPanel } from "./PortalOfficialWhatsAppPanel";
+import { PortalResultsPanel } from "./PortalResultsPanel";
 import { PortalSubscriptionPanel } from "./PortalSubscriptionPanel";
 import { PortalWhatsAppQrPanel } from "./PortalWhatsAppQrPanel";
 
-type PortalSection = "whatsapp" | "handoff" | "subscription";
+type PortalSection = "whatsapp" | "handoff" | "results" | "subscription";
 
 const MENU: { id: PortalSection; icon: typeof MessageCircle; label: string }[] = [
   { id: "whatsapp", icon: MessageCircle, label: "whatsapp.menu" },
   { id: "handoff", icon: Hand, label: "handoff.menu" },
+  { id: "results", icon: BarChart3, label: "results.menu" },
   { id: "subscription", icon: CreditCard, label: "subscription.menu" },
 ];
 
@@ -27,7 +29,8 @@ function initialSection(): PortalSection {
 
 /**
  * Portal do cliente (EDI-131/133/134): login → troca obrigatória de senha → menu
- * "Conectar WhatsApp" (QR e Oficial) e "Atendimento humano" e "Assinatura".
+ * "Conectar WhatsApp" (QR e Oficial), "Atendimento humano", "Resultados" (D5)
+ * e "Assinatura".
  */
 export function ClientPortal() {
   const t = useTranslations("portal");
@@ -100,6 +103,7 @@ export function ClientPortal() {
         </>
       )}
       {section === "handoff" && <PortalHumanHandoffPanel onSessionExpired={expire} />}
+      {section === "results" && <PortalResultsPanel onSessionExpired={expire} />}
       {section === "subscription" && <PortalSubscriptionPanel onSessionExpired={expire} />}
     </section>
   );

@@ -22,6 +22,8 @@ const PORTAL_ROUTES: Record<string, readonly string[]> = {
     "client/whatsapp-official/templates",
     "client/whatsapp-official/template-suggestions",
     "client/conversation-settings",
+    "client/results",
+    "client/results/settings",
     "client/subscription",
     "client/plans",
   ],
@@ -38,7 +40,7 @@ const PORTAL_ROUTES: Record<string, readonly string[]> = {
     "client/subscription/setup-fee/checkout",
     "client/subscription/cancel",
   ],
-  PATCH: ["client/conversation-settings"],
+  PATCH: ["client/conversation-settings", "client/results/settings"],
   DELETE: ["client/whatsapp-official"],
 };
 

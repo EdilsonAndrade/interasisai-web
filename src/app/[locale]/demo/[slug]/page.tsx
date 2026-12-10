@@ -57,7 +57,10 @@ export default async function DemoPage({
         <RefreshChatHintButton label={t("refreshHint")} />
       </div>
 
-      <DemoWidgetLoader tenantId={tenantId} />
+      <DemoWidgetLoader
+        tenantId={tenantId}
+        greetingMessage={t("widgetGreeting", { nicho: t(`tenants.${slug}.nicho`) })}
+      />
     </div>
   );
 }

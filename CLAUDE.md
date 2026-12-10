@@ -21,7 +21,15 @@ at specs/030-ingestao-multiplos-arquivos/plan.md
 4. O nome da branch sempre levará o NOME da ISSUE do Linear, se não houver, pergunte.
 5. CASO não haja ticket no linear, atuar pontualmente após entendimento
 6. Não inicie o container, ou suba instancia para testar o site ou backend, sempre peça ao usuário para seguir conforme plano de Test Guide, não queria ler o navegador , exceto se solicitado
+  - **EXCEÇÃO Única:** o comando `/start-e2e` (ver `.claude/commands/start-e2e.md` e o agente `.claude/agents/e2e-validator.md`). Quando o usuário invoca esse comando, pode subir a API em docker (`chatatendimento-api`, porta 8001), rodar `npm run dev` e dirigir o navegador via Playwright. Fora dele, o padrão continua valendo: Test Guide manual.
 7. O projeto é multi-lingua, então sempre que for colocar textos, siga o padrão já existente I18N.
+
+## Testes end-to-end
+
+* `npm run test:e2e` — Playwright, specs `e2e/specs/*.ui.spec.ts` (backend de chat interceptado), desktop + mobile.
+* `npm run test:e2e:live` — specs `@live` contra o backend Python local (:8001); pulam sozinhas se os tenants de demo não existirem na base.
+* `npm run test:e2e:report` — abre o último relatório (screenshots e traces em `e2e/.artifacts/`).
+* Fluxo completo (ambiente + bateria + PR): `/start-e2e`.
 
 ## Test Guide
 1. At the end of all implementation, describe how to test following the example

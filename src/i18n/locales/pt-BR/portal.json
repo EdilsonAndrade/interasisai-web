@@ -418,5 +418,117 @@
       "notConnected": "Conecte o WhatsApp Oficial para gerenciar templates.",
       "unavailable": "A Meta não respondeu. Tente novamente em instantes."
     }
+  },
+  "appointmentConfirmation": {
+    "menu": "Agenda",
+    "title": "Confirmação automática de agendamento",
+    "subtitle": "Lembretes pelo WhatsApp com os botões Confirmar, Remarcar e Cancelar, e o que fazer quando o paciente não responde.",
+    "loading": "Carregando configuração...",
+    "retry": "Tentar novamente",
+    "enabled": "Ligar a confirmação automática",
+    "officialHint": "Os botões só funcionam no WhatsApp Oficial, com um template aprovado pela Meta. Sem template, o lembrete sai como texto quando a conversa está aberta (últimas 24h), pelo WhatsApp por QR Code ou por e-mail.",
+    "save": "Salvar",
+    "saved": "Configuração salva.",
+    "units": {
+      "label": "Unidade",
+      "hours": "horas",
+      "minutes": "minutos"
+    },
+    "reminders": {
+      "title": "Lembretes",
+      "hint": "Cada lembrete sai com a antecedência escolhida, uma vez só. Agendamentos marcados depois desse horário pulam o lembrete.",
+      "empty": "Nenhum lembrete cadastrado.",
+      "offset": "Lembrete {number}: antecedência",
+      "template": "Template",
+      "noTemplate": "Sem template (texto livre)",
+      "variablesHint": "O que vai em cada variável do template:",
+      "add": "Adicionar lembrete",
+      "remove": "Remover lembrete {number}"
+    },
+    "variables": {
+      "nome": "Primeiro nome",
+      "nome_completo": "Nome completo",
+      "servico": "Serviço",
+      "empresa": "Nome da empresa",
+      "profissional": "Profissional",
+      "data": "Data",
+      "hora": "Hora",
+      "data_hora": "Data e hora",
+      "instrucoes": "Instruções pré-consulta"
+    },
+    "noResponse": {
+      "title": "Sem resposta",
+      "followupToggle": "Enviar um segundo aviso",
+      "followup": "Segundo aviso depois de",
+      "deadline": "Marcar \"não confirmou\" quando faltar",
+      "action": "Depois de marcar \"não confirmou\"",
+      "actions": {
+        "notify": {
+          "label": "Só avisar a clínica",
+          "hint": "A clínica recebe um e-mail e o horário continua na agenda."
+        },
+        "release_slot": {
+          "label": "Liberar a vaga",
+          "hint": "Cancela na agenda, avisa o paciente e oferece o horário para a lista de espera. Exige prazo de pelo menos 2h30."
+        }
+      }
+    },
+    "quiet": {
+      "title": "Horário de silêncio",
+      "start": "Não enviar a partir de",
+      "end": "Voltar a enviar às",
+      "hint": "Fuso: {timezone}. Envios que caírem no silêncio saem no fim dele."
+    },
+    "instructions": {
+      "title": "Instruções pré-consulta",
+      "placeholder": "Ex.: venha em jejum de 8 horas e traga um documento com foto.",
+      "counter": "{count}/{max} caracteres"
+    },
+    "validation": {
+      "offset": "A antecedência de cada lembrete deve ficar entre 30 minutos e 7 dias.",
+      "duplicate": "Dois lembretes estão com a mesma antecedência.",
+      "noReminders": "Cadastre pelo menos um lembrete para ligar a confirmação.",
+      "followup": "O segundo aviso deve ficar entre 30 minutos e 48 horas.",
+      "deadline": "O prazo para \"não confirmou\" deve ficar entre 0 e 48 horas.",
+      "deadlineBeforeReminder": "O prazo para \"não confirmou\" deve ser menor que a antecedência do último lembrete.",
+      "quiet": "Informe o horário de silêncio no formato HH:MM.",
+      "releaseSlotDeadline": "Para liberar a vaga, o prazo de \"não confirmou\" deve ser de pelo menos 2h30 (a lista de espera só oferece horários com mais de 2 horas de antecedência)."
+    },
+    "errors": {
+      "load": "Não foi possível carregar a configuração.",
+      "save": "Não foi possível salvar. Tente novamente.",
+      "list": "Não foi possível carregar as confirmações."
+    },
+    "list": {
+      "title": "Confirmações",
+      "from": "De",
+      "to": "Até",
+      "status": "Status",
+      "allStatuses": "Todos",
+      "refresh": "Atualizar lista",
+      "empty": "Nenhum agendamento neste período.",
+      "columns": {
+        "startsAt": "Horário",
+        "patient": "Paciente",
+        "professional": "Profissional",
+        "source": "Origem",
+        "status": "Status",
+        "lastMessage": "Última mensagem"
+      }
+    },
+    "sources": {
+      "agendamentos": "IA",
+      "google_calendar": "Google Agenda"
+    },
+    "statuses": {
+      "scheduled": "Agendado",
+      "sent": "Lembrete enviado",
+      "confirmed": "Confirmado",
+      "cancel_requested": "Pediu cancelamento",
+      "cancelled": "Cancelado",
+      "reschedule_requested": "Pediu remarcação",
+      "rescheduled": "Remarcado",
+      "no_response": "Não confirmou"
+    }
   }
 }

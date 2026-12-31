@@ -1,9 +1,12 @@
 "use client";
 
-import { BarChart3, CreditCard, Hand, Loader2, LogOut, MessageCircle } from "lucide-react";
+import { BarChart3, CalendarCheck, CreditCard, Hand, Loader2, LogOut, MessageCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { AppointmentConfirmationManager } from "@/components/appointment-confirmation/AppointmentConfirmationManager";
 import { useClientPortalSession } from "@/hooks/useClientPortalSession";
+import { portalConfirmationApi } from "@/services/appointmentConfirmation";
+import { portalTemplatesApi } from "@/services/whatsappTemplates";
 import { PortalChangePasswordForm } from "./PortalChangePasswordForm";
 import { PortalHumanHandoffPanel } from "./PortalHumanHandoffPanel";
 import { PortalLoginForm } from "./PortalLoginForm";
@@ -12,11 +15,12 @@ import { PortalResultsPanel } from "./PortalResultsPanel";
 import { PortalSubscriptionPanel } from "./PortalSubscriptionPanel";
 import { PortalWhatsAppQrPanel } from "./PortalWhatsAppQrPanel";
 
-type PortalSection = "whatsapp" | "handoff" | "results" | "subscription";
+type PortalSection = "whatsapp" | "handoff" | "agenda" | "results" | "subscription";
 
 const MENU: { id: PortalSection; icon: typeof MessageCircle; label: string }[] = [
   { id: "whatsapp", icon: MessageCircle, label: "whatsapp.menu" },
   { id: "handoff", icon: Hand, label: "handoff.menu" },
+  { id: "agenda", icon: CalendarCheck, label: "appointmentConfirmation.menu" },
   { id: "results", icon: BarChart3, label: "results.menu" },
   { id: "subscription", icon: CreditCard, label: "subscription.menu" },
 ];
@@ -29,7 +33,7 @@ function initialSection(): PortalSection {
 
 /**
  * Portal do cliente (EDI-131/133/134): login → troca obrigatória de senha → menu
- * "Conectar WhatsApp" (QR e Oficial), "Atendimento humano", "Resultados" (D5)
+ * "Conectar WhatsApp" (QR e Oficial), "Atendimento humano", "Agenda" (EDI-141), "Resultados" (D5)
  * e "Assinatura".
  */
 export function ClientPortal() {
@@ -103,6 +107,13 @@ export function ClientPortal() {
         </>
       )}
       {section === "handoff" && <PortalHumanHandoffPanel onSessionExpired={expire} />}
+      {section === "agenda" && (
+        <AppointmentConfirmationManager
+          api={portalConfirmationApi}
+          templatesApi={portalTemplatesApi}
+          onSessionExpired={expire}
+        />
+      )}
       {section === "results" && <PortalResultsPanel onSessionExpired={expire} />}
       {section === "subscription" && <PortalSubscriptionPanel onSessionExpired={expire} />}
     </section>

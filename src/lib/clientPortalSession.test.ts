@@ -19,3 +19,17 @@ describe("isAllowedPortalRoute — templates do WhatsApp (EDI-140)", () => {
     expect(isAllowedPortalRoute("DELETE", "client/subscription")).toBe(false);
   });
 });
+
+describe("isAllowedPortalRoute — confirmação de agendamento (EDI-141)", () => {
+  it("allows reading and saving the settings and listing the confirmations", () => {
+    expect(isAllowedPortalRoute("GET", "client/appointment-confirmation/settings")).toBe(true);
+    expect(isAllowedPortalRoute("PUT", "client/appointment-confirmation/settings")).toBe(true);
+    expect(isAllowedPortalRoute("GET", "client/appointment-confirmations")).toBe(true);
+  });
+
+  it("does not open other methods", () => {
+    expect(isAllowedPortalRoute("DELETE", "client/appointment-confirmation/settings")).toBe(false);
+    expect(isAllowedPortalRoute("PUT", "client/appointment-confirmations")).toBe(false);
+    expect(isAllowedPortalRoute("PUT", "client/results/settings")).toBe(false);
+  });
+});

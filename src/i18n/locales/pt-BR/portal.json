@@ -422,7 +422,7 @@
   "appointmentConfirmation": {
     "menu": "Agenda",
     "title": "Confirmação automática de agendamento",
-    "subtitle": "Lembretes pelo WhatsApp com os botões Confirmar, Remarcar e Cancelar, e o que fazer quando o paciente não responde.",
+    "subtitle": "Lembretes pelo WhatsApp com os botões Confirmar, Remarcar e Cancelar, e o que fazer quando o cliente não responde.",
     "loading": "Carregando configuração...",
     "retry": "Tentar novamente",
     "enabled": "Ligar a confirmação automática",
@@ -454,7 +454,7 @@
       "data": "Data",
       "hora": "Hora",
       "data_hora": "Data e hora",
-      "instrucoes": "Instruções pré-consulta"
+      "instrucoes": "Instruções antes do atendimento"
     },
     "noResponse": {
       "title": "Sem resposta",
@@ -464,12 +464,12 @@
       "action": "Depois de marcar \"não confirmou\"",
       "actions": {
         "notify": {
-          "label": "Só avisar a clínica",
-          "hint": "A clínica recebe um e-mail e o horário continua na agenda."
+          "label": "Só avisar a empresa",
+          "hint": "A empresa recebe um e-mail e o horário continua na agenda."
         },
         "release_slot": {
           "label": "Liberar a vaga",
-          "hint": "Cancela na agenda, avisa o paciente e oferece o horário para a lista de espera. Exige prazo de pelo menos 2h30."
+          "hint": "Cancela na agenda, avisa o cliente e oferece o horário para a lista de espera. Exige prazo de pelo menos 2h30."
         }
       }
     },
@@ -480,8 +480,8 @@
       "hint": "Fuso: {timezone}. Envios que caírem no silêncio saem no fim dele."
     },
     "instructions": {
-      "title": "Instruções pré-consulta",
-      "placeholder": "Ex.: venha em jejum de 8 horas e traga um documento com foto.",
+      "title": "Instruções antes do atendimento",
+      "placeholder": "Ex.: chegue 10 minutos antes e traga um documento com foto.",
       "counter": "{count}/{max} caracteres"
     },
     "validation": {
@@ -509,7 +509,7 @@
       "empty": "Nenhum agendamento neste período.",
       "columns": {
         "startsAt": "Horário",
-        "patient": "Paciente",
+        "patient": "Cliente",
         "professional": "Profissional",
         "source": "Origem",
         "status": "Status",

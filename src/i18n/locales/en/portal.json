@@ -418,5 +418,117 @@
       "notConnected": "Connect the Official WhatsApp to manage templates.",
       "unavailable": "Meta didn't respond. Please try again shortly."
     }
+  },
+  "appointmentConfirmation": {
+    "menu": "Schedule",
+    "title": "Automatic appointment confirmation",
+    "subtitle": "WhatsApp reminders with Confirm, Reschedule and Cancel buttons, and what to do when the patient doesn't reply.",
+    "loading": "Loading settings...",
+    "retry": "Try again",
+    "enabled": "Turn on automatic confirmation",
+    "officialHint": "Buttons only work on the Official WhatsApp, with a template approved by Meta. Without a template, the reminder goes as text while the conversation is open (last 24h), through QR Code WhatsApp or by e-mail.",
+    "save": "Save",
+    "saved": "Settings saved.",
+    "units": {
+      "label": "Unit",
+      "hours": "hours",
+      "minutes": "minutes"
+    },
+    "reminders": {
+      "title": "Reminders",
+      "hint": "Each reminder is sent once, at the chosen lead time. Appointments booked after that time skip the reminder.",
+      "empty": "No reminders yet.",
+      "offset": "Reminder {number}: lead time",
+      "template": "Template",
+      "noTemplate": "No template (free text)",
+      "variablesHint": "What goes in each template variable:",
+      "add": "Add reminder",
+      "remove": "Remove reminder {number}"
+    },
+    "variables": {
+      "nome": "First name",
+      "nome_completo": "Full name",
+      "servico": "Service",
+      "empresa": "Business name",
+      "profissional": "Professional",
+      "data": "Date",
+      "hora": "Time",
+      "data_hora": "Date and time",
+      "instrucoes": "Pre-appointment instructions"
+    },
+    "noResponse": {
+      "title": "No reply",
+      "followupToggle": "Send a second notice",
+      "followup": "Second notice after",
+      "deadline": "Mark as \"not confirmed\" when this much time is left",
+      "action": "After marking \"not confirmed\"",
+      "actions": {
+        "notify": {
+          "label": "Only notify the clinic",
+          "hint": "The clinic gets an e-mail and the appointment stays on the calendar."
+        },
+        "release_slot": {
+          "label": "Release the slot",
+          "hint": "Cancels it on the calendar, tells the patient and offers the slot to the waitlist. Requires a deadline of at least 2h30."
+        }
+      }
+    },
+    "quiet": {
+      "title": "Quiet hours",
+      "start": "Stop sending at",
+      "end": "Resume sending at",
+      "hint": "Time zone: {timezone}. Messages due during quiet hours go out when they end."
+    },
+    "instructions": {
+      "title": "Pre-appointment instructions",
+      "placeholder": "E.g.: fast for 8 hours and bring a photo ID.",
+      "counter": "{count}/{max} characters"
+    },
+    "validation": {
+      "offset": "Each reminder's lead time must be between 30 minutes and 7 days.",
+      "duplicate": "Two reminders have the same lead time.",
+      "noReminders": "Add at least one reminder to turn confirmation on.",
+      "followup": "The second notice must be between 30 minutes and 48 hours.",
+      "deadline": "The \"not confirmed\" deadline must be between 0 and 48 hours.",
+      "deadlineBeforeReminder": "The \"not confirmed\" deadline must be shorter than the last reminder's lead time.",
+      "quiet": "Enter quiet hours as HH:MM.",
+      "releaseSlotDeadline": "To release the slot, the \"not confirmed\" deadline must be at least 2h30 (the waitlist only offers slots more than 2 hours ahead)."
+    },
+    "errors": {
+      "load": "Could not load the settings.",
+      "save": "Could not save. Please try again.",
+      "list": "Could not load the confirmations."
+    },
+    "list": {
+      "title": "Confirmations",
+      "from": "From",
+      "to": "To",
+      "status": "Status",
+      "allStatuses": "All",
+      "refresh": "Refresh list",
+      "empty": "No appointments in this period.",
+      "columns": {
+        "startsAt": "Time",
+        "patient": "Patient",
+        "professional": "Professional",
+        "source": "Source",
+        "status": "Status",
+        "lastMessage": "Last message"
+      }
+    },
+    "sources": {
+      "agendamentos": "AI",
+      "google_calendar": "Google Calendar"
+    },
+    "statuses": {
+      "scheduled": "Scheduled",
+      "sent": "Reminder sent",
+      "confirmed": "Confirmed",
+      "cancel_requested": "Asked to cancel",
+      "cancelled": "Cancelled",
+      "reschedule_requested": "Asked to reschedule",
+      "rescheduled": "Rescheduled",
+      "no_response": "Not confirmed"
+    }
   }
 }

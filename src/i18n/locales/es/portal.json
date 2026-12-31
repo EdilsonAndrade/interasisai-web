@@ -418,5 +418,117 @@
       "notConnected": "Conecta el WhatsApp Oficial para gestionar plantillas.",
       "unavailable": "Meta no respondió. Inténtalo de nuevo en unos instantes."
     }
+  },
+  "appointmentConfirmation": {
+    "menu": "Agenda",
+    "title": "Confirmación automática de citas",
+    "subtitle": "Recordatorios por WhatsApp con los botones Confirmar, Reprogramar y Cancelar, y qué hacer cuando el paciente no responde.",
+    "loading": "Cargando configuración...",
+    "retry": "Intentar de nuevo",
+    "enabled": "Activar la confirmación automática",
+    "officialHint": "Los botones solo funcionan en WhatsApp Oficial, con una plantilla aprobada por Meta. Sin plantilla, el recordatorio sale como texto cuando la conversación está abierta (últimas 24 h), por WhatsApp con código QR o por correo.",
+    "save": "Guardar",
+    "saved": "Configuración guardada.",
+    "units": {
+      "label": "Unidad",
+      "hours": "horas",
+      "minutes": "minutos"
+    },
+    "reminders": {
+      "title": "Recordatorios",
+      "hint": "Cada recordatorio sale una sola vez, con la antelación elegida. Las citas agendadas después de ese momento lo saltan.",
+      "empty": "No hay recordatorios.",
+      "offset": "Recordatorio {number}: antelación",
+      "template": "Plantilla",
+      "noTemplate": "Sin plantilla (texto libre)",
+      "variablesHint": "Qué va en cada variable de la plantilla:",
+      "add": "Agregar recordatorio",
+      "remove": "Quitar recordatorio {number}"
+    },
+    "variables": {
+      "nome": "Nombre",
+      "nome_completo": "Nombre completo",
+      "servico": "Servicio",
+      "empresa": "Nombre de la empresa",
+      "profissional": "Profesional",
+      "data": "Fecha",
+      "hora": "Hora",
+      "data_hora": "Fecha y hora",
+      "instrucoes": "Instrucciones previas"
+    },
+    "noResponse": {
+      "title": "Sin respuesta",
+      "followupToggle": "Enviar un segundo aviso",
+      "followup": "Segundo aviso después de",
+      "deadline": "Marcar \"no confirmó\" cuando falten",
+      "action": "Después de marcar \"no confirmó\"",
+      "actions": {
+        "notify": {
+          "label": "Solo avisar a la clínica",
+          "hint": "La clínica recibe un correo y la cita sigue en la agenda."
+        },
+        "release_slot": {
+          "label": "Liberar el horario",
+          "hint": "Cancela en la agenda, avisa al paciente y ofrece el horario a la lista de espera. Requiere un plazo de al menos 2h30."
+        }
+      }
+    },
+    "quiet": {
+      "title": "Horario de silencio",
+      "start": "No enviar desde",
+      "end": "Volver a enviar a las",
+      "hint": "Zona horaria: {timezone}. Los envíos que caigan en el silencio salen al terminar."
+    },
+    "instructions": {
+      "title": "Instrucciones previas a la cita",
+      "placeholder": "Ej.: venga en ayunas de 8 horas y traiga un documento con foto.",
+      "counter": "{count}/{max} caracteres"
+    },
+    "validation": {
+      "offset": "La antelación de cada recordatorio debe estar entre 30 minutos y 7 días.",
+      "duplicate": "Dos recordatorios tienen la misma antelación.",
+      "noReminders": "Agregue al menos un recordatorio para activar la confirmación.",
+      "followup": "El segundo aviso debe estar entre 30 minutos y 48 horas.",
+      "deadline": "El plazo para \"no confirmó\" debe estar entre 0 y 48 horas.",
+      "deadlineBeforeReminder": "El plazo para \"no confirmó\" debe ser menor que la antelación del último recordatorio.",
+      "quiet": "Indique el horario de silencio en formato HH:MM.",
+      "releaseSlotDeadline": "Para liberar el horario, el plazo de \"no confirmó\" debe ser de al menos 2h30 (la lista de espera solo ofrece horarios con más de 2 horas de antelación)."
+    },
+    "errors": {
+      "load": "No se pudo cargar la configuración.",
+      "save": "No se pudo guardar. Intente de nuevo.",
+      "list": "No se pudieron cargar las confirmaciones."
+    },
+    "list": {
+      "title": "Confirmaciones",
+      "from": "Desde",
+      "to": "Hasta",
+      "status": "Estado",
+      "allStatuses": "Todos",
+      "refresh": "Actualizar lista",
+      "empty": "No hay citas en este período.",
+      "columns": {
+        "startsAt": "Horario",
+        "patient": "Paciente",
+        "professional": "Profesional",
+        "source": "Origen",
+        "status": "Estado",
+        "lastMessage": "Último mensaje"
+      }
+    },
+    "sources": {
+      "agendamentos": "IA",
+      "google_calendar": "Google Calendar"
+    },
+    "statuses": {
+      "scheduled": "Agendada",
+      "sent": "Recordatorio enviado",
+      "confirmed": "Confirmada",
+      "cancel_requested": "Pidió cancelar",
+      "cancelled": "Cancelada",
+      "reschedule_requested": "Pidió reprogramar",
+      "rescheduled": "Reprogramada",
+      "no_response": "No confirmó"
+    }
   }
 }

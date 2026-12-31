@@ -158,7 +158,7 @@
     },
     "test": {
       "label": "Enviar mensaje de prueba",
-      "hint": "Número con código de país y área, solo dígitos (ej.: 5511999998888). Enviamos la plantilla \"hello_world\" de Meta.",
+      "hint": "Número con código de país y área, solo dígitos (ej.: 5511999998888). Enviamos una de sus plantillas aprobadas, con datos de ejemplo.",
       "submit": "Enviar prueba",
       "sent": "¡Mensaje de prueba enviado!"
     },

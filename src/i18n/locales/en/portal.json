@@ -158,7 +158,7 @@
     },
     "test": {
       "label": "Send a test message",
-      "hint": "Number with country and area code, digits only (e.g. 5511999998888). We send Meta's \"hello_world\" template.",
+      "hint": "Number with country and area code, digits only (e.g. 5511999998888). We send one of your approved templates, with sample data.",
       "submit": "Send test",
       "sent": "Test message sent!"
     },

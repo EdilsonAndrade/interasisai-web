@@ -158,7 +158,7 @@
     },
     "test": {
       "label": "Enviar mensagem de teste",
-      "hint": "Número com DDI e DDD, só dígitos (ex.: 5511999998888). Enviamos o modelo \"hello_world\" da Meta.",
+      "hint": "Número com DDI e DDD, só dígitos (ex.: 5511999998888). Enviamos um dos seus templates aprovados, com dados de exemplo.",
       "submit": "Enviar teste",
       "sent": "Mensagem de teste enviada!"
     },

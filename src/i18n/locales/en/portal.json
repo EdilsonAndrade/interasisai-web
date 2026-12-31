@@ -422,7 +422,7 @@
   "appointmentConfirmation": {
     "menu": "Schedule",
     "title": "Automatic appointment confirmation",
-    "subtitle": "WhatsApp reminders with Confirm, Reschedule and Cancel buttons, and what to do when the patient doesn't reply.",
+    "subtitle": "WhatsApp reminders with Confirm, Reschedule and Cancel buttons, and what to do when the customer doesn't reply.",
     "loading": "Loading settings...",
     "retry": "Try again",
     "enabled": "Turn on automatic confirmation",
@@ -464,12 +464,12 @@
       "action": "After marking \"not confirmed\"",
       "actions": {
         "notify": {
-          "label": "Only notify the clinic",
-          "hint": "The clinic gets an e-mail and the appointment stays on the calendar."
+          "label": "Only notify the business",
+          "hint": "The business gets an e-mail and the appointment stays on the calendar."
         },
         "release_slot": {
           "label": "Release the slot",
-          "hint": "Cancels it on the calendar, tells the patient and offers the slot to the waitlist. Requires a deadline of at least 2h30."
+          "hint": "Cancels it on the calendar, tells the customer and offers the slot to the waitlist. Requires a deadline of at least 2h30."
         }
       }
     },
@@ -481,7 +481,7 @@
     },
     "instructions": {
       "title": "Pre-appointment instructions",
-      "placeholder": "E.g.: fast for 8 hours and bring a photo ID.",
+      "placeholder": "E.g.: arrive 10 minutes early and bring a photo ID.",
       "counter": "{count}/{max} characters"
     },
     "validation": {
@@ -509,7 +509,7 @@
       "empty": "No appointments in this period.",
       "columns": {
         "startsAt": "Time",
-        "patient": "Patient",
+        "patient": "Customer",
         "professional": "Professional",
         "source": "Source",
         "status": "Status",

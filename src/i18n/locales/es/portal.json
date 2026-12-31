@@ -422,7 +422,7 @@
   "appointmentConfirmation": {
     "menu": "Agenda",
     "title": "Confirmación automática de citas",
-    "subtitle": "Recordatorios por WhatsApp con los botones Confirmar, Reprogramar y Cancelar, y qué hacer cuando el paciente no responde.",
+    "subtitle": "Recordatorios por WhatsApp con los botones Confirmar, Reprogramar y Cancelar, y qué hacer cuando el cliente no responde.",
     "loading": "Cargando configuración...",
     "retry": "Intentar de nuevo",
     "enabled": "Activar la confirmación automática",
@@ -464,12 +464,12 @@
       "action": "Después de marcar \"no confirmó\"",
       "actions": {
         "notify": {
-          "label": "Solo avisar a la clínica",
-          "hint": "La clínica recibe un correo y la cita sigue en la agenda."
+          "label": "Solo avisar a la empresa",
+          "hint": "La empresa recibe un correo y la cita sigue en la agenda."
         },
         "release_slot": {
           "label": "Liberar el horario",
-          "hint": "Cancela en la agenda, avisa al paciente y ofrece el horario a la lista de espera. Requiere un plazo de al menos 2h30."
+          "hint": "Cancela en la agenda, avisa al cliente y ofrece el horario a la lista de espera. Requiere un plazo de al menos 2h30."
         }
       }
     },
@@ -481,7 +481,7 @@
     },
     "instructions": {
       "title": "Instrucciones previas a la cita",
-      "placeholder": "Ej.: venga en ayunas de 8 horas y traiga un documento con foto.",
+      "placeholder": "Ej.: llegue 10 minutos antes y traiga un documento con foto.",
       "counter": "{count}/{max} caracteres"
     },
     "validation": {
@@ -509,7 +509,7 @@
       "empty": "No hay citas en este período.",
       "columns": {
         "startsAt": "Horario",
-        "patient": "Paciente",
+        "patient": "Cliente",
         "professional": "Profesional",
         "source": "Origen",
         "status": "Estado",

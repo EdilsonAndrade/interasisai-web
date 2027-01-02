@@ -40,6 +40,10 @@ export type ConfirmationSettings = {
   timezone: string;
   /** Chat do site para o link "remarcar" do e-mail; não aparece na tela (o PUT parcial preserva). */
   site_chat_url?: string | null;
+  /** Template aprovado do aviso de vaga liberada; sem ele a Meta recusa o aviso fora da janela de 24h. */
+  release_template_name: string | null;
+  /** Valor de cada {{n}} do template do aviso, na ordem. */
+  release_template_variables: TemplateVariableKey[];
 };
 
 export const CONFIRMATION_STATUSES = [

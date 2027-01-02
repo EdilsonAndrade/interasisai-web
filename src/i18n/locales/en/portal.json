@@ -473,6 +473,11 @@
         }
       }
     },
+    "releaseNotice": {
+      "template": "Cancellation notice template",
+      "hint": "Customers who did not reply get this notice on WhatsApp. E.g. \"Hi '{{1}}'! We did not get your confirmation, so your appointment on '{{2}}' was cancelled.\"",
+      "missing": "Without a template, official WhatsApp does not deliver the notice to anyone who has not written in the last 24 hours. The customer is only told if they have an e-mail; otherwise the business gets an e-mail asking it to contact them."
+    },
     "quiet": {
       "title": "Quiet hours",
       "start": "Stop sending at",

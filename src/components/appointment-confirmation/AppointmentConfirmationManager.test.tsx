@@ -24,6 +24,8 @@ const settings: ConfirmationSettings = {
   quiet_hours: { start: "21:00", end: "08:00" },
   pre_appointment_instructions: null,
   timezone: "America/Sao_Paulo",
+  release_template_name: null,
+  release_template_variables: [],
 };
 
 const approved: WhatsAppTemplate = {
@@ -124,6 +126,28 @@ describe("AppointmentConfirmationManager", () => {
     fireEvent.click(screen.getByRole("button", { name: `${T}.save` }));
     expect(await screen.findByText(`${T}.validation.releaseSlotDeadline`)).toBeInTheDocument();
     expect(api.saveSettings).not.toHaveBeenCalled();
+  });
+
+  it("asks for the cancellation notice template when releasing the slot", async () => {
+    const api = makeApi();
+    render(<AppointmentConfirmationManager api={api} templatesApi={makeTemplatesApi()} />);
+    await screen.findByText(`${T}.enabled`);
+    expect(screen.queryByLabelText(`${T}.releaseNotice.template`)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText(new RegExp(`${T}.noResponse.actions.release_slot.label`)));
+    expect(screen.getByText(`${T}.releaseNotice.missing`)).toBeInTheDocument();
+    await screen.findAllByRole("option", { name: "confirmacao_consulta (pt_BR)" });
+    fireEvent.change(screen.getByLabelText(`${T}.releaseNotice.template`), {
+      target: { value: "confirmacao_consulta" },
+    });
+    expect(screen.queryByText(`${T}.releaseNotice.missing`)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: `${T}.save` }));
+
+    await waitFor(() => expect(api.saveSettings).toHaveBeenCalled());
+    expect(api.saveSettings.mock.calls[0][0]).toMatchObject({
+      no_response_action: "release_slot",
+      release_template_name: "confirmacao_consulta",
+      release_template_variables: ["nome", "empresa", "data_hora"],
+    });
   });
 
   it("shows the backend 422 detail", async () => {

@@ -3,7 +3,6 @@
 import {
   BadgeCheck,
   CheckCircle2,
-  CreditCard,
   ExternalLink,
   Info,
   Loader2,
@@ -14,6 +13,7 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { WhatsAppBillingCard } from "@/components/whatsapp-billing/WhatsAppBillingCard";
 import { WhatsAppTemplatesManager } from "@/components/whatsapp-templates/WhatsAppTemplatesManager";
 import { useClientWhatsAppOfficial } from "@/hooks/useClientWhatsAppOfficial";
 import type { WhatsAppOnboardingType } from "@/services/clientPortal";
@@ -23,8 +23,6 @@ const FACEBOOK_SIGNUP_URL = "https://www.facebook.com/r.php";
 const ONBOARDING_OPTIONS: WhatsAppOnboardingType[] = ["coexistence", "cloud_api"];
 const CHECKLIST = ["facebook", "phone", "card", "company"] as const;
 const QUALITY_RATINGS = ["GREEN", "YELLOW", "RED"];
-/** Cartão é sempre cadastrado na Meta (Billing Hub); o portal nunca coleta dados de pagamento. */
-const META_BILLING_URL = "https://business.facebook.com/billing_hub/payment_settings";
 // Passo a passo real da coexistência (EDI-136, testado em 2026-12-07).
 const COEXISTENCE_STEPS = ["connect", "portfolio", "number", "qr", "history", "finish"] as const;
 const COEXISTENCE_TIPS = ["page", "portfolio", "sms"] as const;
@@ -115,21 +113,7 @@ export function PortalOfficialWhatsAppPanel({
             </div>
           </div>
 
-          <div className="flex gap-3 rounded-card border border-amber-400/30 bg-amber-400/10 p-4 text-sm">
-            <CreditCard className="h-5 w-5 shrink-0 text-amber-400" aria-hidden="true" />
-            <div className="space-y-2">
-              <p className="text-text-body">{t("billing.notice")}</p>
-              <a
-                href={META_BILLING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-brand-primary hover:underline"
-              >
-                {t("billing.link")}
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
+          <WhatsAppBillingCard onSessionExpired={onSessionExpired} />
 
           <form
             className="space-y-2"

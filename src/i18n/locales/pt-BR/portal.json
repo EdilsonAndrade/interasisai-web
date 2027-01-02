@@ -180,8 +180,62 @@
       "generic": "Não foi possível concluir. Tente novamente."
     },
     "billing": {
-      "notice": "Sem cartão cadastrado na Meta, sua conta pode enviar até 1.000 respostas por mês. Responder clientes em até 24h da última mensagem deles é gratuito; o cartão remove esse limite e é necessário para a empresa iniciar conversas (modelos de mensagem).",
-      "link": "Cadastrar cartão na Meta"
+      "loading": "Consultando o cartão na Meta...",
+      "link": "Cadastrar cartão na Meta",
+      "recheck": "Verificar de novo",
+      "configured": {
+        "title": "Cartão cadastrado",
+        "description": "A Meta confirmou a forma de pagamento desta conta do WhatsApp."
+      },
+      "missing": {
+        "title": "Falta cadastrar o cartão",
+        "description": "Sem cartão cadastrado na Meta, sua conta pode enviar até 1.000 respostas por mês. Responder clientes em até 24h da última mensagem deles é gratuito; o cartão remove esse limite e é necessário para a empresa iniciar conversas (modelos de mensagem)."
+      },
+      "unknown": {
+        "title": "Não foi possível verificar o cartão",
+        "description": "Isso é comum antes da primeira mensagem cobrada. Se você já cadastrou o cartão nesta conta do WhatsApp, não precisa fazer nada. Se não, cadastre na Meta para poder iniciar conversas (modelos de mensagem)."
+      },
+      "failure": {
+        "title": "A Meta recusou uma mensagem por falta de pagamento",
+        "description": "Última recusa em {date}. Confira o cartão na Meta. Este aviso some depois que uma nova mensagem cobrada for entregue."
+      },
+      "account": {
+        "name": "Conta do WhatsApp na Meta: {name}",
+        "id": "Identificação: {id}",
+        "copy": "Copiar identificação",
+        "copied": "Identificação copiada"
+      },
+      "guide": {
+        "title": "Ver o passo a passo",
+        "adAccountWarning": "Não cadastre na conta de anúncios: o cartão de lá não vale para o WhatsApp. Confira se o nome e a identificação são os mostrados aqui.",
+        "intro": "O botão acima abre direto na sua conta do WhatsApp. Nesse caso, comece pela etapa 2. Se abrir outra tela, use a",
+        "accountsLink": "lista de contas da Meta",
+        "steps": {
+          "accounts": "Na lista, troque de \"Contas de anúncios\" para \"Contas de mensagens\" e abra a sua conta do WhatsApp.",
+          "account": "Confira se a identificação é a mesma mostrada aqui no portal.",
+          "add": "Clique em \"Adicionar forma de pagamento\".",
+          "card": "Preencha os dados do cartão na tela da Meta e salve.",
+          "back": "Volte para esta página e clique em \"Verificar de novo\"."
+        },
+        "portfolioNote": "Um cartão cadastrado só no portfólio empresarial pode não bastar: ele precisa aparecer na conta do WhatsApp.",
+        "screen": {
+          "header": "Cobrança e pagamentos",
+          "adAccounts": "Contas de anúncios",
+          "messagingAccounts": "Contas de mensagens",
+          "company": "Empresa Exemplo",
+          "whatsappAccount": "Conta do WhatsApp",
+          "paymentMethods": "Formas de pagamento",
+          "addPayment": "Adicionar forma de pagamento",
+          "cardNumber": "Número do cartão",
+          "save": "Salvar"
+        },
+        "alt": {
+          "accounts": "Lista de contas da Meta com \"Contas de mensagens\" selecionada e uma conta de exemplo em destaque",
+          "account": "Tela da conta do WhatsApp de exemplo com a identificação em destaque",
+          "add": "Tela de formas de pagamento com o botão \"Adicionar forma de pagamento\"",
+          "card": "Janela para preencher os dados do cartão, com um número de exemplo"
+        }
+      }
     }
   },
   "handoff": {

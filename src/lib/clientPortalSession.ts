@@ -19,6 +19,7 @@ const PORTAL_ROUTES: Record<string, readonly string[]> = {
     "client/whatsapp-qr/qrcode",
     "client/whatsapp-official/config",
     "client/whatsapp-official/status",
+    "client/whatsapp-official/billing",
     "client/whatsapp-official/templates",
     "client/whatsapp-official/template-suggestions",
     "client/conversation-settings",

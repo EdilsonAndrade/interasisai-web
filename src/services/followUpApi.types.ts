@@ -40,6 +40,8 @@ export type ConversationMessage = {
   role: ConversationMessageRole;
   content: string;
   created_at: string;
+  /** "payment_failed" = a Meta recusou por pagamento (EDI-161); ausente ou null = sem recusa. */
+  delivery_status?: "payment_failed" | null;
 };
 
 export type ConversationHistoryResponse = {

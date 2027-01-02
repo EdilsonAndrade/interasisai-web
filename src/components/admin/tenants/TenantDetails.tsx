@@ -17,6 +17,7 @@ import { TenantConversationControlCard } from "./TenantConversationControlCard";
 import { TenantPortalSettingsCard } from "./TenantPortalSettingsCard";
 import { TenantSubscriptionCard } from "@/components/admin/billing/TenantSubscriptionCard";
 import { TenantUsersCard } from "./TenantUsersCard";
+import { TenantWhatsAppBillingCard } from "./TenantWhatsAppBillingCard";
 import { TenantWhatsAppTemplatesCard } from "./TenantWhatsAppTemplatesCard";
 import { TenantAppointmentConfirmationCard } from "./TenantAppointmentConfirmationCard";
 
@@ -183,6 +184,7 @@ export function TenantDetails({
       {active && <TenantSubscriptionCard key={`subscription-${tenant.id}`} tenantId={tenant.id} />}
       {active && <TenantPortalSettingsCard key={`portal-${tenant.id}`} tenantId={tenant.id} />}
       {active && <TenantConversationControlCard key={`conv-${tenant.id}`} tenantId={tenant.id} />}
+      {active && <TenantWhatsAppBillingCard key={`billing-${tenant.id}`} tenantId={tenant.id} />}
       {active && <TenantWhatsAppTemplatesCard key={`templates-${tenant.id}`} tenantId={tenant.id} />}
       {active && <TenantAppointmentConfirmationCard key={`confirmation-${tenant.id}`} tenantId={tenant.id} />}
       {active && <TenantSnippet tenant={tenant} />}

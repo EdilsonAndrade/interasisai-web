@@ -180,8 +180,62 @@
       "generic": "No se pudo completar. Inténtalo de nuevo."
     },
     "billing": {
-      "notice": "Sin tarjeta registrada en Meta, tu cuenta puede enviar hasta 1.000 respuestas por mes. Responder a clientes dentro de las 24 h de su último mensaje es gratis; la tarjeta elimina ese límite y es necesaria para que la empresa inicie conversaciones (plantillas de mensaje).",
-      "link": "Registrar tarjeta en Meta"
+      "loading": "Consultando la tarjeta en Meta...",
+      "link": "Registrar tarjeta en Meta",
+      "recheck": "Verificar de nuevo",
+      "configured": {
+        "title": "Tarjeta registrada",
+        "description": "Meta confirmó la forma de pago de esta cuenta de WhatsApp."
+      },
+      "missing": {
+        "title": "Falta registrar la tarjeta",
+        "description": "Sin tarjeta registrada en Meta, tu cuenta puede enviar hasta 1.000 respuestas por mes. Responder a clientes dentro de las 24 h de su último mensaje es gratis; la tarjeta elimina ese límite y es necesaria para que la empresa inicie conversaciones (plantillas de mensaje)."
+      },
+      "unknown": {
+        "title": "No se pudo verificar la tarjeta",
+        "description": "Es común antes del primer mensaje cobrado. Si ya registraste la tarjeta en esta cuenta de WhatsApp, no tienes que hacer nada. Si no, regístrala en Meta para poder iniciar conversaciones (plantillas de mensaje)."
+      },
+      "failure": {
+        "title": "Meta rechazó un mensaje por falta de pago",
+        "description": "Último rechazo: {date}. Revisa la tarjeta en Meta. Este aviso desaparece cuando se entregue un nuevo mensaje cobrado."
+      },
+      "account": {
+        "name": "Cuenta de WhatsApp en Meta: {name}",
+        "id": "Identificación: {id}",
+        "copy": "Copiar identificación",
+        "copied": "Identificación copiada"
+      },
+      "guide": {
+        "title": "Ver el paso a paso",
+        "adAccountWarning": "No registres la tarjeta en la cuenta publicitaria: no sirve para WhatsApp. Comprueba que el nombre y la identificación sean los que se muestran aquí.",
+        "intro": "El botón de arriba abre directamente tu cuenta de WhatsApp. En ese caso, empieza por el paso 2. Si se abre otra pantalla, usa la",
+        "accountsLink": "lista de cuentas de Meta",
+        "steps": {
+          "accounts": "En la lista, cambia de \"Cuentas publicitarias\" a \"Cuentas de mensajes\" y abre tu cuenta de WhatsApp.",
+          "account": "Comprueba que la identificación sea la misma que se muestra aquí en el portal.",
+          "add": "Haz clic en \"Agregar método de pago\".",
+          "card": "Completa los datos de la tarjeta en la pantalla de Meta y guarda.",
+          "back": "Vuelve a esta página y haz clic en \"Verificar de nuevo\"."
+        },
+        "portfolioNote": "Una tarjeta registrada solo en el portafolio comercial puede no ser suficiente: tiene que aparecer en la cuenta de WhatsApp.",
+        "screen": {
+          "header": "Facturación y pagos",
+          "adAccounts": "Cuentas publicitarias",
+          "messagingAccounts": "Cuentas de mensajes",
+          "company": "Empresa Ejemplo",
+          "whatsappAccount": "Cuenta de WhatsApp",
+          "paymentMethods": "Métodos de pago",
+          "addPayment": "Agregar método de pago",
+          "cardNumber": "Número de tarjeta",
+          "save": "Guardar"
+        },
+        "alt": {
+          "accounts": "Lista de cuentas de Meta con \"Cuentas de mensajes\" seleccionada y una cuenta de ejemplo destacada",
+          "account": "Pantalla de la cuenta de WhatsApp de ejemplo con la identificación destacada",
+          "add": "Pantalla de métodos de pago con el botón \"Agregar método de pago\"",
+          "card": "Ventana para completar los datos de la tarjeta, con un número de ejemplo"
+        }
+      }
     }
   },
   "handoff": {

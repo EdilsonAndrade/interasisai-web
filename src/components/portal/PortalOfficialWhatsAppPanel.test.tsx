@@ -1,16 +1,20 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { PortalOfficialWhatsAppPanel } from "./PortalOfficialWhatsAppPanel";
 import * as clientPortal from "@/services/clientPortal";
+import * as whatsappBilling from "@/services/whatsappBilling";
 import * as embeddedSignup from "@/lib/metaEmbeddedSignup";
 
 jest.mock("next-intl", () => ({
+  useLocale: () => "pt-BR",
   useTranslations: (namespace?: string) => (key: string) => (namespace ? `${namespace}.${key}` : key),
 }));
 
 jest.mock("@/services/clientPortal");
+jest.mock("@/services/whatsappBilling");
 jest.mock("@/lib/metaEmbeddedSignup");
 
 const services = clientPortal as jest.Mocked<typeof clientPortal>;
+const billingServices = whatsappBilling as jest.Mocked<typeof whatsappBilling>;
 const signup = embeddedSignup as jest.Mocked<typeof embeddedSignup>;
 
 const sdk = { init: jest.fn(), login: jest.fn() };
@@ -35,6 +39,17 @@ const connected: clientPortal.WhatsAppOfficialStatus = {
   error_message: null,
 };
 
+const billing = (payment_status: whatsappBilling.WhatsAppPaymentStatus): whatsappBilling.WhatsAppBillingResult => ({
+  ok: true,
+  data: {
+    payment_status,
+    account_name: "Clínica Demo",
+    account_id: "000000000000000",
+    billing_url: "https://business.facebook.com/latest/billing_hub/accounts/details/?asset_id=000000000000000",
+    last_payment_failure_at: null,
+  },
+});
+
 describe("PortalOfficialWhatsAppPanel", () => {
   beforeEach(() => {
     jest.resetAllMocks();
@@ -44,6 +59,7 @@ describe("PortalOfficialWhatsAppPanel", () => {
       data: { app_id: "app-1", config_id: "cfg-1", graph_api_version: "v23.0" },
     });
     signup.loadFacebookSdk.mockResolvedValue(sdk);
+    billingServices.getPortalWhatsAppBilling.mockResolvedValue(billing("configured"));
   });
 
   it("guides the client and connects through Meta with the chosen number type", async () => {
@@ -93,15 +109,26 @@ describe("PortalOfficialWhatsAppPanel", () => {
     expect(screen.queryByText("portal.official.wizard.coexistence.title")).not.toBeInTheDocument();
   });
 
-  it("points the connected client to Meta to add a payment card", async () => {
+  it("points the connected client to Meta when the card is missing", async () => {
+    billingServices.getPortalWhatsAppBilling.mockResolvedValue(billing("missing"));
     services.getWhatsAppOfficialStatus.mockResolvedValue({ ok: true, status: 200, data: connected });
 
     render(<PortalOfficialWhatsAppPanel onSessionExpired={jest.fn()} />);
 
-    expect(await screen.findByText("portal.official.billing.notice")).toBeInTheDocument();
+    expect(await screen.findByText("portal.official.billing.missing.title")).toBeInTheDocument();
     const link = screen.getByRole("link", { name: /portal.official.billing.link/ });
-    expect(link).toHaveAttribute("href", "https://business.facebook.com/billing_hub/payment_settings");
+    expect(link).toHaveAttribute("href", expect.stringContaining("asset_id=000000000000000"));
     expect(link).toHaveAttribute("target", "_blank");
+  });
+
+  it("does not ask for a card that is already registered", async () => {
+    services.getWhatsAppOfficialStatus.mockResolvedValue({ ok: true, status: 200, data: connected });
+
+    render(<PortalOfficialWhatsAppPanel onSessionExpired={jest.fn()} />);
+
+    expect(await screen.findByText("portal.official.billing.configured.title")).toBeInTheDocument();
+    expect(screen.queryByText("portal.official.billing.missing.title")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /portal.official.billing.link/ })).not.toBeInTheDocument();
   });
 
   it("explains when the Meta window is closed before finishing", async () => {

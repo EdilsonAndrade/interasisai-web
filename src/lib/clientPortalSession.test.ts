@@ -33,3 +33,10 @@ describe("isAllowedPortalRoute — confirmação de agendamento (EDI-141)", () =
     expect(isAllowedPortalRoute("PUT", "client/results/settings")).toBe(false);
   });
 });
+
+describe("isAllowedPortalRoute — cartão da Meta (EDI-161)", () => {
+  it("only allows reading the payment status", () => {
+    expect(isAllowedPortalRoute("GET", "client/whatsapp-official/billing")).toBe(true);
+    expect(isAllowedPortalRoute("POST", "client/whatsapp-official/billing")).toBe(false);
+  });
+});

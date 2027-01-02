@@ -25,6 +25,9 @@ export function MessageRenderer({ message }: MessageRendererProps) {
         <div className="text-sm [&_p]:mb-2 [&_p:last-child]:mb-0 [&_a]:underline [&_ul]:list-disc [&_ul]:pl-4 [&_ol]:list-decimal [&_ol]:pl-4 [&_strong]:font-semibold">
           <ReactMarkdown rehypePlugins={[rehypeSanitize]}>{message.content}</ReactMarkdown>
         </div>
+        {message.delivery_status === "payment_failed" && (
+          <p className="mt-2 text-xs font-semibold">Não entregue: a Meta recusou por falta de pagamento</p>
+        )}
       </div>
     </div>
   );

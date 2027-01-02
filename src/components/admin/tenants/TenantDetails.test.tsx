@@ -6,6 +6,12 @@ const push = jest.fn();
 jest.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
 
 jest.mock("@/hooks/useTenantUsage", () => ({ useTenantUsage: jest.fn() }));
+// next-intl é ESM-only; os templates e a confirmação têm testes próprios.
+jest.mock("./TenantWhatsAppTemplatesCard", () => ({ TenantWhatsAppTemplatesCard: () => null }));
+jest.mock("./TenantAppointmentConfirmationCard", () => ({ TenantAppointmentConfirmationCard: () => null }));
+jest.mock("./TenantWhatsAppBillingCard", () => ({
+  TenantWhatsAppBillingCard: ({ tenantId }: { tenantId: string }) => <div>cartão da Meta de {tenantId}</div>,
+}));
 const useTenantUsageMock = jest.mocked(useTenantUsage);
 
 const tenant = {
@@ -77,6 +83,7 @@ describe("TenantDetails", () => {
     expect(screen.getByText("calendar")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Editar" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Excluir" })).toBeInTheDocument();
+    expect(screen.getByText("cartão da Meta de tenant-1")).toBeInTheDocument();
   });
 
   it("triggers onDelete when the discreet DeleteAction is clicked", () => {

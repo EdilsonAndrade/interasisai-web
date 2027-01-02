@@ -180,8 +180,62 @@
       "generic": "Couldn't complete. Please try again."
     },
     "billing": {
-      "notice": "Without a card on Meta, your account can send up to 1,000 replies per month. Replying to customers within 24h of their last message is free; a card removes this limit and is required for the business to start conversations (message templates).",
-      "link": "Add a card on Meta"
+      "loading": "Checking the card with Meta...",
+      "link": "Add a card on Meta",
+      "recheck": "Check again",
+      "configured": {
+        "title": "Card registered",
+        "description": "Meta confirmed the payment method for this WhatsApp account."
+      },
+      "missing": {
+        "title": "Card not registered yet",
+        "description": "Without a card on Meta, your account can send up to 1,000 replies per month. Replying to customers within 24h of their last message is free; a card removes this limit and is required for the business to start conversations (message templates)."
+      },
+      "unknown": {
+        "title": "We couldn't check the card",
+        "description": "This is common before the first charged message. If you already added a card to this WhatsApp account, there is nothing to do. If not, add it on Meta so you can start conversations (message templates)."
+      },
+      "failure": {
+        "title": "Meta refused a message because of payment",
+        "description": "Last refusal on {date}. Check the card on Meta. This warning goes away after a new charged message is delivered."
+      },
+      "account": {
+        "name": "WhatsApp account on Meta: {name}",
+        "id": "ID: {id}",
+        "copy": "Copy ID",
+        "copied": "ID copied"
+      },
+      "guide": {
+        "title": "See the step-by-step guide",
+        "adAccountWarning": "Don't add the card to the ad account: it doesn't work for WhatsApp. Check that the name and ID match the ones shown here.",
+        "intro": "The button above opens your WhatsApp account directly. If it does, start at step 2. If another page opens, use the",
+        "accountsLink": "Meta account list",
+        "steps": {
+          "accounts": "In the list, switch from \"Ad accounts\" to \"Messaging accounts\" and open your WhatsApp account.",
+          "account": "Check that the ID is the same one shown here in the portal.",
+          "add": "Click \"Add payment method\".",
+          "card": "Fill in the card details on Meta's page and save.",
+          "back": "Come back to this page and click \"Check again\"."
+        },
+        "portfolioNote": "A card added only to the business portfolio may not be enough: it has to appear in the WhatsApp account.",
+        "screen": {
+          "header": "Billing & payments",
+          "adAccounts": "Ad accounts",
+          "messagingAccounts": "Messaging accounts",
+          "company": "Example Company",
+          "whatsappAccount": "WhatsApp account",
+          "paymentMethods": "Payment methods",
+          "addPayment": "Add payment method",
+          "cardNumber": "Card number",
+          "save": "Save"
+        },
+        "alt": {
+          "accounts": "Meta account list with \"Messaging accounts\" selected and an example account highlighted",
+          "account": "Example WhatsApp account page with the ID highlighted",
+          "add": "Payment methods page with the \"Add payment method\" button",
+          "card": "Window for entering the card details, with an example number"
+        }
+      }
     }
   },
   "handoff": {

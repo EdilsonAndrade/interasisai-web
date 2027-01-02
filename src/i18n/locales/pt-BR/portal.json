@@ -473,6 +473,11 @@
         }
       }
     },
+    "releaseNotice": {
+      "template": "Template do aviso de cancelamento",
+      "hint": "O cliente que não respondeu recebe este aviso pelo WhatsApp. Ex.: \"Olá, '{{1}}'! Como não recebemos sua confirmação, seu horário de '{{2}}' foi cancelado.\"",
+      "missing": "Sem template, o WhatsApp Oficial não entrega o aviso a quem não escreveu nas últimas 24h. O cliente só será avisado se tiver e-mail; senão, a empresa recebe um e-mail para entrar em contato."
+    },
     "quiet": {
       "title": "Horário de silêncio",
       "start": "Não enviar a partir de",

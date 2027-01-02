@@ -38,6 +38,8 @@ type FormState = {
   followup: Duration;
   deadline: Duration;
   action: NoResponseAction;
+  releaseTemplate: string;
+  releaseVariables: TemplateVariableKey[];
   quietStart: string;
   quietEnd: string;
   instructions: string;
@@ -92,6 +94,8 @@ function formFromSettings(settings: ConfirmationSettings): FormState {
     followup: toDuration(settings.no_response_followup_minutes ?? 240),
     deadline: toDuration(settings.no_response_deadline_minutes),
     action: settings.no_response_action,
+    releaseTemplate: settings.release_template_name ?? "",
+    releaseVariables: [...(settings.release_template_variables ?? [])],
     quietStart: settings.quiet_hours.start,
     quietEnd: settings.quiet_hours.end,
     instructions: settings.pre_appointment_instructions ?? "",
@@ -152,6 +156,87 @@ function DurationInput({
           <option value="hours">{t("units.hours")}</option>
           <option value="minutes">{t("units.minutes")}</option>
         </select>
+      </div>
+    </div>
+  );
+}
+
+/** Template aprovado + o valor de cada {{n}} (lembretes e aviso de vaga liberada). */
+function TemplateSelect({
+  id,
+  label,
+  value,
+  templates,
+  onChange,
+  t,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  templates: WhatsAppTemplate[];
+  onChange: (name: string) => void;
+  t: ReturnType<typeof useTranslations>;
+}) {
+  return (
+    <div className="space-y-1">
+      <label htmlFor={id} className="text-xs text-text-body">
+        {label}
+      </label>
+      <select id={id} value={value} onChange={(event) => onChange(event.target.value)} className={INPUT}>
+        <option value="">{t("reminders.noTemplate")}</option>
+        {value && !templates.some((tpl) => tpl.name === value) && <option value={value}>{value}</option>}
+        {templates.map((tpl) => (
+          <option key={`${tpl.name}-${tpl.language}`} value={tpl.name}>
+            {tpl.name} ({tpl.language})
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+function TemplateVariablesInput({
+  idPrefix,
+  count,
+  variables,
+  onChange,
+  t,
+}: {
+  idPrefix: string;
+  count: number;
+  variables: TemplateVariableKey[];
+  onChange: (variables: TemplateVariableKey[]) => void;
+  t: ReturnType<typeof useTranslations>;
+}) {
+  if (count === 0) return null;
+  return (
+    <div className="space-y-2">
+      <p className="text-xs text-text-weak">{t("reminders.variablesHint")}</p>
+      <div className="flex flex-wrap gap-3">
+        {Array.from({ length: count }, (_, position) => (
+          <div key={position} className="space-y-1">
+            <label htmlFor={`${idPrefix}-var-${position}`} className="text-xs text-text-body">
+              {`{{${position + 1}}}`}
+            </label>
+            <select
+              id={`${idPrefix}-var-${position}`}
+              value={variables[position] ?? "nome"}
+              onChange={(event) => {
+                const next = [...variables];
+                while (next.length < count) next.push("nome");
+                next[position] = event.target.value as TemplateVariableKey;
+                onChange(next.slice(0, count));
+              }}
+              className={INPUT}
+            >
+              {TEMPLATE_VARIABLE_KEYS.map((key) => (
+                <option key={key} value={key}>
+                  {t(`variables.${key}`)}
+                </option>
+              ))}
+            </select>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -305,6 +390,8 @@ export function AppointmentConfirmationManager({ api, templatesApi, onSessionExp
       no_response_followup_minutes: followup,
       no_response_deadline_minutes: deadline as number,
       no_response_action: state.action,
+      release_template_name: state.releaseTemplate || null,
+      release_template_variables: state.releaseTemplate ? state.releaseVariables : [],
       quiet_hours: { start: state.quietStart, end: state.quietEnd },
       pre_appointment_instructions: state.instructions.trim() || null,
       timezone: state.timezone,
@@ -413,27 +500,14 @@ export function AppointmentConfirmationManager({ api, templatesApi, onSessionExp
                       onChange={(offset) => updateReminder(reminder.key, { offset })}
                       t={t}
                     />
-                    <div className="space-y-1">
-                      <label htmlFor={`reminder-template-${reminder.key}`} className="text-xs text-text-body">
-                        {t("reminders.template")}
-                      </label>
-                      <select
-                        id={`reminder-template-${reminder.key}`}
-                        value={reminder.template}
-                        onChange={(event) => chooseTemplate(reminder.key, event.target.value)}
-                        className={INPUT}
-                      >
-                        <option value="">{t("reminders.noTemplate")}</option>
-                        {reminder.template && !templatesByName.has(reminder.template) && (
-                          <option value={reminder.template}>{reminder.template}</option>
-                        )}
-                        {templates.map((tpl) => (
-                          <option key={`${tpl.name}-${tpl.language}`} value={tpl.name}>
-                            {tpl.name} ({tpl.language})
-                          </option>
-                        ))}
-                      </select>
-                    </div>
+                    <TemplateSelect
+                      id={`reminder-template-${reminder.key}`}
+                      label={t("reminders.template")}
+                      value={reminder.template}
+                      templates={templates}
+                      onChange={(name) => chooseTemplate(reminder.key, name)}
+                      t={t}
+                    />
                     <button
                       type="button"
                       onClick={() => removeReminder(reminder.key)}
@@ -443,40 +517,13 @@ export function AppointmentConfirmationManager({ api, templatesApi, onSessionExp
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
-                  {count > 0 && (
-                    <div className="space-y-2">
-                      <p className="text-xs text-text-weak">{t("reminders.variablesHint")}</p>
-                      <div className="flex flex-wrap gap-3">
-                        {Array.from({ length: count }, (_, position) => (
-                          <div key={position} className="space-y-1">
-                            <label
-                              htmlFor={`reminder-${reminder.key}-var-${position}`}
-                              className="text-xs text-text-body"
-                            >
-                              {`{{${position + 1}}}`}
-                            </label>
-                            <select
-                              id={`reminder-${reminder.key}-var-${position}`}
-                              value={reminder.variables[position] ?? "nome"}
-                              onChange={(event) => {
-                                const variables = [...reminder.variables];
-                                while (variables.length < count) variables.push("nome");
-                                variables[position] = event.target.value as TemplateVariableKey;
-                                updateReminder(reminder.key, { variables: variables.slice(0, count) });
-                              }}
-                              className={INPUT}
-                            >
-                              {TEMPLATE_VARIABLE_KEYS.map((key) => (
-                                <option key={key} value={key}>
-                                  {t(`variables.${key}`)}
-                                </option>
-                              ))}
-                            </select>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                  <TemplateVariablesInput
+                    idPrefix={`reminder-${reminder.key}`}
+                    count={count}
+                    variables={reminder.variables}
+                    onChange={(variables) => updateReminder(reminder.key, { variables })}
+                    t={t}
+                  />
                 </div>
               );
             })}
@@ -539,6 +586,37 @@ export function AppointmentConfirmationManager({ api, templatesApi, onSessionExp
                 </label>
               ))}
             </div>
+            {form.action === "release_slot" && (
+              <div className="space-y-3 rounded-card border border-border-subtle p-4">
+                <TemplateSelect
+                  id="release-template"
+                  label={t("releaseNotice.template")}
+                  value={form.releaseTemplate}
+                  templates={templates}
+                  onChange={(name) =>
+                    update({
+                      releaseTemplate: name,
+                      releaseVariables: name ? defaultVariables(variableCount(name)) : [],
+                    })
+                  }
+                  t={t}
+                />
+                <TemplateVariablesInput
+                  idPrefix="release"
+                  count={form.releaseTemplate ? variableCount(form.releaseTemplate) : 0}
+                  variables={form.releaseVariables}
+                  onChange={(releaseVariables) => update({ releaseVariables })}
+                  t={t}
+                />
+                <p className="text-xs text-text-weak">{t("releaseNotice.hint")}</p>
+                {!form.releaseTemplate && (
+                  <p className="flex items-start gap-2 text-xs text-text-body" role="note">
+                    <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    {t("releaseNotice.missing")}
+                  </p>
+                )}
+              </div>
+            )}
           </fieldset>
 
           <fieldset className="space-y-3">

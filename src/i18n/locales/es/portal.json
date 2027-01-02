@@ -473,6 +473,11 @@
         }
       }
     },
+    "releaseNotice": {
+      "template": "Plantilla del aviso de cancelación",
+      "hint": "El cliente que no respondió recibe este aviso por WhatsApp. Ej.: \"¡Hola, '{{1}}'! Como no recibimos tu confirmación, tu cita del '{{2}}' fue cancelada.\"",
+      "missing": "Sin plantilla, WhatsApp Oficial no entrega el aviso a quien no escribió en las últimas 24 horas. El cliente solo será avisado si tiene correo; si no, la empresa recibe un correo para contactarlo."
+    },
     "quiet": {
       "title": "Horario de silencio",
       "start": "No enviar desde",
